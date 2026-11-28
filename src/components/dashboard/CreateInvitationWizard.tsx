@@ -52,6 +52,10 @@ export function CreateInvitationWizard({
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [weddingDate, setWeddingDate] = useState("");
+  const [akadStartTime, setAkadStartTime] = useState("08:30");
+  const [akadEndTime, setAkadEndTime] = useState("10:30");
+  const [resepsiStartTime, setResepsiStartTime] = useState("18:30");
+  const [resepsiEndTime, setResepsiEndTime] = useState("21:30");
   const [templateSlug, setTemplateSlug] = useState<TemplateSlug>(
     initialTemplate ?? "eternal-classic"
   );
@@ -156,13 +160,12 @@ export function CreateInvitationWizard({
         .eq("slug", parsed.data.templateSlug)
         .maybeSingle();
 
-      // The wedding day starts with the Akad Nikah (seeded below at
-      // 08:30 WIB); anchor the date to its start time, falling back to
-      // midnight WIB if the Akad has no start time.
-      const AKAD_START_TIME = "08:30";
+      // The wedding day starts with the Akad Nikah; anchor the date to
+      // the Akad start time chosen in the wizard (default 08:30 WIB).
+      const akadStart = akadStartTime || "08:30";
       const weddingIso = parsed.data.weddingDate
         ? new Date(
-            `${parsed.data.weddingDate}T${AKAD_START_TIME}:00+07:00`
+            `${parsed.data.weddingDate}T${akadStart}:00+07:00`
           ).toISOString()
         : null;
 
@@ -223,8 +226,8 @@ export function CreateInvitationWizard({
             event_type: "akad",
             title: "Akad Nikah",
             event_date: defaultDate,
-            start_time: AKAD_START_TIME,
-            end_time: "10:30",
+            start_time: akadStartTime || "08:30",
+            end_time: akadEndTime || "10:30",
             timezone: "WIB",
             venue_name: "Nama Gedung / Masjid",
             venue_address: "Alamat lengkap lokasi akad nikah",
@@ -235,8 +238,8 @@ export function CreateInvitationWizard({
             event_type: "resepsi",
             title: "Resepsi Pernikahan",
             event_date: defaultDate,
-            start_time: "18:30",
-            end_time: "21:30",
+            start_time: resepsiStartTime || "18:30",
+            end_time: resepsiEndTime || "21:30",
             timezone: "WIB",
             venue_name: "Nama Ballroom / Venue Resepsi",
             venue_address: "Alamat lengkap lokasi resepsi pernikahan",
@@ -447,6 +450,52 @@ export function CreateInvitationWizard({
                 </p>
               )}
             </div>
+          </div>
+
+          <div>
+            <p className="label-luxury">Jam Acara (WIB)</p>
+            <div className="grid gap-4 sm:grid-cols-4">
+              <div>
+                <label className="label-luxury">Akad Mulai</label>
+                <input
+                  type="time"
+                  value={akadStartTime}
+                  onChange={(e) => setAkadStartTime(e.target.value)}
+                  className="input-luxury"
+                />
+              </div>
+              <div>
+                <label className="label-luxury">Akad Selesai</label>
+                <input
+                  type="time"
+                  value={akadEndTime}
+                  onChange={(e) => setAkadEndTime(e.target.value)}
+                  className="input-luxury"
+                />
+              </div>
+              <div>
+                <label className="label-luxury">Resepsi Mulai</label>
+                <input
+                  type="time"
+                  value={resepsiStartTime}
+                  onChange={(e) => setResepsiStartTime(e.target.value)}
+                  className="input-luxury"
+                />
+              </div>
+              <div>
+                <label className="label-luxury">Resepsi Selesai</label>
+                <input
+                  type="time"
+                  value={resepsiEndTime}
+                  onChange={(e) => setResepsiEndTime(e.target.value)}
+                  className="input-luxury"
+                />
+              </div>
+            </div>
+            <p className="mt-1.5 text-xs text-dark-brown-muted">
+              Jam default Akad 08:30–10:30 dan Resepsi 18:30–21:30. Masih
+              bisa diubah lagi di editor.
+            </p>
           </div>
 
           <div>
