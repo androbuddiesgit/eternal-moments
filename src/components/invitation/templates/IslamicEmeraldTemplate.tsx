@@ -13,6 +13,7 @@ import {
 import type { PublicInvitationData } from "@/types/database";
 import {
   buildGoogleCalendarUrl,
+  formatEventTimeRange,
   formatIndonesianDate,
   safeExternalUrl,
 } from "@/lib/utils";
@@ -329,9 +330,7 @@ export function IslamicEmeraldTemplate({
                         </p>
                         <p className="mt-1.5 inline-flex items-center justify-center gap-1.5 text-sm text-[#4A685F]">
                           <Clock className="h-4 w-4 text-[#C7A562]" />
-                          {evt.start_time}
-                          {evt.end_time ? ` — ${evt.end_time}` : " — Selesai"}{" "}
-                          {evt.timezone}
+                          {formatEventTimeRange(evt)}
                         </p>
                         <div className="my-5 h-px bg-[#E8F1ED]" />
                         <p className="font-semibold text-[#14332B]">

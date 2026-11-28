@@ -12,6 +12,7 @@ import {
 import type { PublicInvitationData } from "@/types/database";
 import {
   buildGoogleCalendarUrl,
+  formatEventTimeRange,
   formatIndonesianDate,
   safeExternalUrl,
 } from "@/lib/utils";
@@ -347,9 +348,7 @@ export function ModernMinimalistTemplate({
                         </p>
                         <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-neutral-500">
                           <Clock className="h-3.5 w-3.5" />
-                          {evt.start_time}
-                          {evt.end_time ? ` — ${evt.end_time}` : " — Selesai"}{" "}
-                          {evt.timezone}
+                          {formatEventTimeRange(evt)}
                         </p>
 
                         <div className="my-6 h-px bg-neutral-200" />

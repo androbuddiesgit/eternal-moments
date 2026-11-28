@@ -190,8 +190,18 @@ export function FloatingMusicPlayer({
           onClick={() => setExpanded((prev) => !prev)}
           className="flex items-center gap-2 pr-3 text-left"
         >
-          <div className="max-w-[150px] sm:max-w-[200px]">
-            <p className="truncate text-xs font-medium leading-tight">
+          <div
+            className={cn(
+              expanded ? "max-w-none" : "max-w-[220px] sm:max-w-[280px]"
+            )}
+          >
+            <p
+              title={musicTitle ?? undefined}
+              className={cn(
+                "text-xs font-medium leading-tight",
+                expanded ? "whitespace-normal" : "truncate"
+              )}
+            >
               {musicTitle || "Wedding Instrumental"}
             </p>
             <p className="mt-0.5 flex items-center gap-1 text-[10px] opacity-70">

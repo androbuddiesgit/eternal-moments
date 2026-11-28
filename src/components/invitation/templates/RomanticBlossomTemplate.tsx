@@ -14,6 +14,7 @@ import {
 import type { PublicInvitationData } from "@/types/database";
 import {
   buildGoogleCalendarUrl,
+  formatEventTimeRange,
   formatIndonesianDate,
   safeExternalUrl,
 } from "@/lib/utils";
@@ -358,9 +359,7 @@ export function RomanticBlossomTemplate({
                       </p>
                       <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-[#7B6262]">
                         <Clock className="h-4 w-4 text-[#C99A9A]" />
-                        {evt.start_time}
-                        {evt.end_time ? ` — ${evt.end_time}` : " — Selesai"}{" "}
-                        {evt.timezone}
+                        {formatEventTimeRange(evt)}
                       </p>
 
                       <div className="my-5 h-px bg-[#F7ECEC]" />

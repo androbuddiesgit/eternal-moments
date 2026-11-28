@@ -143,7 +143,7 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     description:
       "Desain Islami kontemporer yang teduh dengan lengkung Mihrab elegan, pola bintang geometris, sentuhan zamrud lembut dan emas.",
     preview_image_url:
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1634858216175-188c6b2f9ac8?auto=format&fit=crop&w=1200&q=80",
     accent_color: "#1D473C",
     is_active: true,
     sort_order: 5,
@@ -185,7 +185,7 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     description:
       "Kemegahan adat Sunda dengan mahkota Siger emas, motif Mega Mendung khas Cirebon, dan nuansa merah marun hangat yang berwibawa.",
     preview_image_url:
-      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1629200108624-8abe3ef549e8?auto=format&fit=crop&w=1200&h=900&q=80",
     accent_color: "#C9A227",
     is_active: true,
     sort_order: 7,
@@ -227,7 +227,7 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     description:
       "Elegansi black-tie dengan latar hitam pekat, garis emas tipis, dan tipografi serif mewah untuk perayaan malam yang berkelas.",
     preview_image_url:
-      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1696263077745-fe2fc15b94a7?auto=format&fit=crop&w=1200&q=80",
     accent_color: "#C6A15B",
     is_active: true,
     sort_order: 9,

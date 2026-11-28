@@ -48,6 +48,16 @@ export function formatShortDate(dateStr: string | null | undefined): string {
   }).format(parsed);
 }
 
+export function formatEventTimeRange(evt: {
+  start_time: string;
+  end_time?: string | null;
+  timezone?: string | null;
+}): string {
+  const end = evt.end_time ? evt.end_time : "Selesai";
+  const range = `${evt.start_time} — ${end}`;
+  return evt.timezone ? `${range} ${evt.timezone}` : range;
+}
+
 export function formatRelativeTime(dateStr: string): string {
   const date = new Date(dateStr);
   if (Number.isNaN(date.getTime())) return "";

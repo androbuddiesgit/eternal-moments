@@ -13,6 +13,7 @@ import {
 import type { PublicInvitationData } from "@/types/database";
 import {
   buildGoogleCalendarUrl,
+  formatEventTimeRange,
   formatIndonesianDate,
   safeExternalUrl,
 } from "@/lib/utils";
@@ -353,9 +354,7 @@ export function RoyalJavaneseTemplate({
                         </p>
                         <p className="mt-1.5 inline-flex items-center justify-center gap-1.5 text-sm text-[#F5ECD7]/80">
                           <Clock className="h-4 w-4 text-[#D4AF37]" />
-                          {evt.start_time}
-                          {evt.end_time ? ` — ${evt.end_time}` : " — Selesai"}{" "}
-                          {evt.timezone}
+                          {formatEventTimeRange(evt)}
                         </p>
                         <div className="my-5 h-px bg-[#D4AF37]/25" />
                         <p className="font-serif text-lg font-semibold text-[#F5ECD7]">
