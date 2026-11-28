@@ -2,25 +2,44 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
 import type { InvitationTemplate, PlanType, TemplateSlug } from "@/types/database";
 import { TEMPLATE_SLUGS } from "@/lib/templates";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { buildAdminWhatsAppUrl } from "@/lib/plans";
+import { buildAdminWhatsAppUrl, COMMERCIAL_PACKAGES } from "@/lib/plans";
 import { createInvitationSchema } from "@/lib/validation";
-import { slugify } from "@/lib/utils";
+import { getSiteUrl, slugify } from "@/lib/utils";
+
+// Real site host for the slug preview (e.g. "www.eternalmoments.web.id").
+// getSiteUrl() returns window.location.origin on the client, so new URL()
+// is safe there; fall back to the production host if it ever returns a
+// relative/invalid value.
+function getSiteHost(): string {
+  try {
+    return new URL(getSiteUrl()).host;
+  } catch {
+    return "eternalmoments.web.id";
+  }
+}
+
+function getPackageByPlanType(planType: PlanType) {
+  return COMMERCIAL_PACKAGES.find((pkg) => pkg.planType === planType);
+}
 
 export function CreateInvitationWizard({
   templates,
   eligibility,
   planType,
   userEmail,
+  initialTemplate,
 }: {
   templates: InvitationTemplate[];
   eligibility?: { allowed: boolean; reason?: string; limit: number };
   planType?: PlanType;
   userEmail?: string;
+  initialTemplate?: TemplateSlug;
 }) {
   const router = useRouter();
   // Trial/Draft accounts may build an invitation but it stays a draft until
@@ -33,13 +52,16 @@ export function CreateInvitationWizard({
   const [title, setTitle] = useState("");
   const [slug, setSlug] = useState("");
   const [weddingDate, setWeddingDate] = useState("");
-  const [templateSlug, setTemplateSlug] =
-    useState<TemplateSlug>("eternal-classic");
+  const [templateSlug, setTemplateSlug] = useState<TemplateSlug>(
+    initialTemplate ?? "eternal-classic"
+  );
 
   // Honor a template picked on the homepage ("Pilih Tema" →
   // /register?template=<slug>), stored by the register page in
   // sessionStorage. Invalid values are ignored (schema validates anyway).
+  // Skipped when the template came from the URL (?template=) instead.
   useEffect(() => {
+    if (initialTemplate) return;
     try {
       const stored = sessionStorage.getItem("eternal-moments-template");
       if (stored && (TEMPLATE_SLUGS as string[]).includes(stored)) {
@@ -49,7 +71,7 @@ export function CreateInvitationWizard({
     } catch {
       // sessionStorage unavailable — keep the default template.
     }
-  }, []);
+  }, [initialTemplate]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -134,8 +156,14 @@ export function CreateInvitationWizard({
         .eq("slug", parsed.data.templateSlug)
         .maybeSingle();
 
+      // The wedding day starts with the Akad Nikah (seeded below at
+      // 08:30 WIB); anchor the date to its start time, falling back to
+      // midnight WIB if the Akad has no start time.
+      const AKAD_START_TIME = "08:30";
       const weddingIso = parsed.data.weddingDate
-        ? new Date(`${parsed.data.weddingDate}T09:00:00+07:00`).toISOString()
+        ? new Date(
+            `${parsed.data.weddingDate}T${AKAD_START_TIME}:00+07:00`
+          ).toISOString()
         : null;
 
       const { data: createdInv, error: invErr } = await supabase
@@ -195,7 +223,7 @@ export function CreateInvitationWizard({
             event_type: "akad",
             title: "Akad Nikah",
             event_date: defaultDate,
-            start_time: "08:30",
+            start_time: AKAD_START_TIME,
             end_time: "10:30",
             timezone: "WIB",
             venue_name: "Nama Gedung / Masjid",
@@ -247,6 +275,9 @@ export function CreateInvitationWizard({
   }
 
   if (eligibility && !eligibility.allowed) {
+    const partnerPkg = getPackageByPlanType("agency");
+    const partnerPrice =
+      partnerPkg?.priceLabel ?? "Rp 79.000";
     return (
       <div className="mx-auto max-w-2xl editorial-card space-y-4 p-8 text-center">
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-soft-gold-dark">
@@ -261,7 +292,7 @@ export function CreateInvitationWizard({
         <div className="flex flex-wrap justify-center gap-3 pt-3">
           <a
             href={buildAdminWhatsAppUrl(
-              `Halo Admin Eternal Moments, akun saya (${userEmail || ""}) sudah mencapai batas kuota undangan. Saya ingin upgrade/perpanjang ke Paket Partner Jasa (Rp 79.000/bulan).`
+              `Halo Admin Eternal Moments, akun saya (${userEmail || ""}) sudah mencapai batas kuota undangan. Saya ingin upgrade/perpanjang ke Paket Partner Jasa (${partnerPrice}/bulan).`
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -298,7 +329,7 @@ export function CreateInvitationWizard({
             via{" "}
             <a
               href={buildAdminWhatsAppUrl(
-                `Halo Admin Eternal Moments, saya (${userEmail || ""}) ingin mengaktifkan Paket Mempelai Mandiri (Rp 49.000) agar undangan saya bisa dipublikasikan.`
+                `Halo Admin Eternal Moments, saya (${userEmail || ""}) ingin mengaktifkan Paket Mempelai Mandiri (${getPackageByPlanType("personal")?.priceLabel ?? "Rp 49.000"}) agar undangan saya bisa dipublikasikan.`
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -398,6 +429,23 @@ export function CreateInvitationWizard({
                 onChange={(e) => setWeddingDate(e.target.value)}
                 className="input-luxury"
               />
+              {weddingDate ? (
+                <p className="mt-1.5 text-xs text-dark-brown-muted">
+                  {new Intl.DateTimeFormat("id-ID", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "Asia/Jakarta",
+                  }).format(
+                    new Date(`${weddingDate}T00:00:00+07:00`)
+                  )}
+                </p>
+              ) : (
+                <p className="mt-1.5 text-xs text-dark-brown-muted">
+                  Format tanggal mengikuti pengaturan browser Anda.
+                </p>
+              )}
             </div>
           </div>
 
@@ -405,7 +453,7 @@ export function CreateInvitationWizard({
             <label className="label-luxury">URL Slug Unik *</label>
             <div className="flex items-center overflow-hidden rounded-xl border border-champagne-dark/70 bg-white">
               <span className="border-r border-champagne bg-ivory px-3.5 py-2.5 text-xs text-dark-brown-muted">
-                domain.com/
+                {getSiteHost()}/
               </span>
               <input
                 type="text"
@@ -472,7 +520,13 @@ export function CreateInvitationWizard({
           </div>
         </div>
 
-        <div className="flex justify-end">
+        <div className="flex items-center justify-between">
+          <Link
+            href="/dashboard/invitations"
+            className="text-sm font-medium text-dark-brown-muted underline-offset-4 transition hover:text-dark-brown hover:underline"
+          >
+            Batal
+          </Link>
           <button type="submit" disabled={saving} className="btn-luxury px-8">
             {saving ? (
               <>

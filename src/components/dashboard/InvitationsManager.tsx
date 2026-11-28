@@ -154,9 +154,11 @@ export function InvitationsManager({
             Kelola seluruh undangan pernikahan digital, atur status publikasi, dan salin URL.
           </p>
         </div>
-        <Link href="/dashboard/invitations/new" className="btn-luxury py-2.5 text-xs">
-          <FilePlus2 className="h-4 w-4" /> Buat Undangan Baru
-        </Link>
+        {filtered.length > 0 && (
+          <Link href="/dashboard/invitations/new" className="btn-luxury py-2.5 text-xs">
+            <FilePlus2 className="h-4 w-4" /> Buat Undangan Baru
+          </Link>
+        )}
       </div>
 
       {isTrial && (
@@ -199,18 +201,39 @@ export function InvitationsManager({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="editorial-card flex flex-col items-center justify-center py-16 text-center">
-          <p className="font-display text-xl text-dark-brown">
-            Belum ada undangan yang sesuai
-          </p>
-          <p className="mt-1.5 text-sm text-dark-brown-light">
-            Mulai dengan membuat undangan pernikahan baru untuk pasangan Anda.
-          </p>
-          <Link href="/dashboard/invitations/new" className="btn-gold mt-5 text-xs">
-            <FilePlus2 className="h-4 w-4" />
-            Buat Undangan Sekarang
-          </Link>
-        </div>
+        invitations.length === 0 ? (
+          <div className="editorial-card flex flex-col items-center justify-center py-16 text-center">
+            <p className="font-display text-xl text-dark-brown">
+              Belum ada undangan yang sesuai
+            </p>
+            <p className="mt-1.5 text-sm text-dark-brown-light">
+              Mulai dengan membuat undangan pernikahan baru untuk pasangan Anda.
+            </p>
+            <Link href="/dashboard/invitations/new" className="btn-gold mt-5 text-xs">
+              <FilePlus2 className="h-4 w-4" />
+              Buat Undangan Sekarang
+            </Link>
+          </div>
+        ) : (
+          <div className="editorial-card flex flex-col items-center justify-center py-16 text-center">
+            <p className="font-display text-xl text-dark-brown">
+              Tidak ada undangan yang cocok dengan pencarian Anda.
+            </p>
+            <p className="mt-1.5 text-sm text-dark-brown-light">
+              Coba ubah kata kunci atau filter status.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setStatusFilter("all");
+              }}
+              className="btn-gold mt-5 text-xs"
+            >
+              Hapus filter
+            </button>
+          </div>
+        )
       ) : (
         <div className="grid gap-5 md:grid-cols-2">
           {filtered.map((inv) => {
