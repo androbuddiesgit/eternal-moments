@@ -6,6 +6,41 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.6.0] — 2026-11-28
+
+Perbaikan menyeluruh dari audit situs 28 Nov 2026 (14 item: 6 P0 + 8 P1), diverifikasi lokal (tsc 0, lint 0, build lolos, render halaman kunci 200).
+
+### Added
+- **Sistem pesanan manual (tanpa payment gateway)**: tombol "Pesan" di pricing membuat order (ID, paket, harga, status `pending`) dan membuka halaman instruksi bayar (`/dashboard/orders/[id]`) dengan pesan WA yang sudah terisi ID order + paket; admin menandai lunas dari panel "Pesanan Masuk" dan paket langsung aktif otomatis (Mempelai +180 hari, VIP +365 hari, Partner +30 hari). Migrasi `0010_create_orders.sql` (tabel `orders` + RLS). Pembayaran tetap manual via transfer/e-wallet/Lynk.id + konfirmasi WA — **tidak ada QRIS** (keputusan user 28 Nov). Halaman "Pesanan Saya" (`/dashboard/orders`) untuk pengguna.
+- **Lupa kata sandi**: halaman `/forgot-password` (reset via email Supabase) + `/update-password`, dan allow-list `next` di `/auth/callback` (`/dashboard`, `/dashboard/*`, `/update-password`).
+- **Halaman Syarat & Ketentuan** (`/terms`, Bahasa Indonesia, struktur sama seperti Privacy Policy) + entri sitemap; tautan di footer + checkbox register.
+- **FAQ** di homepage (5 Q&A: Trial gratis, cara aktivasi, masa aktif, ganti tema, keamanan data) + penjelasan Trial gratis yang jujur di dekat pricing (daftar → 1 undangan draft; publikasi setelah aktivasi paket).
+- **Kontrol admin baru**: konfirmasi untuk perubahan paket; larangan ubah paket sendiri (API 403); tombol "Nonaktifkan" (kembali ke Trial + undangan yang sudah publish ikut jadi draft); kontrol tanggal kadaluarsa per pengguna (input tanggal, `setExpiry`); filter paket; baris detail pengguna (tanggal daftar, brand, daftar undangan); kolom "Pembayaran" (status order terakhir).
+- **Template Settings**: banner penjelasan saat belum ada undangan ("Buat undangan dulu untuk menerapkan tema") + tooltip pada tombol "Terapkan" yang nonaktif.
+
+### Fixed
+- **Sidebar editor tidak lagi diam-diam**: saat belum ada undangan, tampil petunjuk "Buat undangan dulu untuk mengedit" dan link mengarah ke pembuatan undangan; drawer mobile kini selalu tertutup saat navigasi (dulu logo/switcher/WA/sign-out tidak menutupnya).
+- **Hitungan admin tidak lagi bohong**: "Total 0 akun" saat loading diganti "Memuat…"; total diambil dari server; tombol Muat Ulang nonaktif saat ada aksi berjalan; API users memakai kolom eksplisit (bukan `select("*")`); `getAuthenticatedDashboardContext` di-cache per request (layout + halaman admin tidak lagi fetch dua kali).
+- **"Pilih Tema" untuk pengguna login** kini ke `/dashboard/invitations/new?template=X` dengan tema langsung terpilih (wizard membaca `?template=`); pengguna logout tetap ke `/register?template=X`.
+- **Header homepage sadar login**: menampilkan nama pengguna + tombol Dashboard saat sudah masuk (sebelumnya selalu "Masuk" / "Mulai Gratis").
+- **Register**: field konfirmasi kata sandi + checkbox persetujuan Syarat & Ketentuan / Kebijakan Privasi (wajib dicentang). **Ganti kata sandi** di settings kini wajib kata sandi saat ini (re-autentikasi server-side) + konfirmasi kata sandi baru; pesan status profil dan kata sandi dipisah.
+- **Wizard**: prefix slug `domain.com/` → host asli situs; preview tanggal Bahasa Indonesia di bawah field tanggal; tombol "Batal" kembali ke daftar undangan; harga di pesan WA diambil dari `COMMERCIAL_PACKAGES` (bukan hardcode).
+- **Harga tampil berurutan**: badge paket diperbaiki jadi Paket 1/2/3 sesuai urutan tampil (sebelumnya 2, 3, 1); jargon developer dihapus dari homepage ("Multi-Tenant RLS Isolation", "Luxury Editorial Wedding SaaS", "< 1.2s", "100% RLS", `domain.com/andi-sarah`) dan ditulis ulang dengan bahasa calon mempelai.
+- **Footer lengkap**: semua 9 tema, tautan /terms, FAQ, kontak (email + WA admin).
+- **Foto tema diperbaiki**: Sundanese (pengantin Siger), Dark Luxury (pasangan senja), Islamic Emerald (tangan henna + kaligrafi) — foto terverifikasi via Unsplash; foto lama yang salah/duplikat (ballroom kosong, meja banquet, foto Barat) diganti di katalog + registry + hero. Foto sisi login/register diganti foto editorial mewah. **Royal Javanese belum diganti** — tidak ditemukan foto Jawa autentik terverifikasi di Unsplash.
+- **Konten demo tiap tema kini berbeda**: tanggal, venue, kisah cinta, ucapan, dan orang tua/biografi berbeda per tema (sebelumnya semua sama; `groom_parents` Hendra Wijaya/Ratna Dewi yang salah di semua tema sudah diperbaiki).
+- **Format jam acara**: "08:30 — 10:30 WIB" (spasi sebelum WIB) lewat helper `formatEventTimeRange` yang dipakai 9 template; label musik tidak lagi terpotong saat diputar (tooltip + judul penuh saat expanded).
+- **Responsif ~950px**: nav homepage pindah ke `lg`, menu hamburger di bawah itu; tombol header tidak wrap.
+- **White-label**: field hanya bisa diedit akun Partner — migrasi `0011_whitelabel_write_gate.sql` (menggantikan definisi fungsi 0007; file 0007 tidak diubah) memblokir penulisan `custom_brand_name` oleh non-Partner di level database.
+- **Redundansi**: empty state undangan kini satu tombol buat (sebelumnya tiga); pesan error status profil/kata sandi tidak lagi tampil dengan ikon sukses.
+
+### Notes
+- **Migrasi 0010 dan 0011 harus dijalankan di Supabase SQL Editor** (seperti 0007/0008/0009) agar tabel orders dan write-gate white-label aktif. Kode aman di-deploy duluan: API orders mengembalikan pesan jelas bila tabel belum ada.
+- **Redirect URL reset password harus ada di Supabase** → Authentication → URL Configuration → Redirect URLs: `https://www.eternalmoments.web.id/auth/callback` (dan varian apex) — URL yang sama sudah dipakai Google OAuth; verifikasi sebelum mengumumkan fitur lupa kata sandi.
+- **Belum dikerjakan (di luar audit ini)**: payment gateway (ditunda sampai order ramai, 10–20/bulan); foto Royal Javanese autentik (butuh sumber selain Unsplash); isi editor dalam belum diaudit end-to-end (butuh draft undangan).
+
+---
+
 ## [1.5.3] — 2026-11-28
 
 ### Fixed
