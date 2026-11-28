@@ -6,6 +6,17 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.6.1] — 2026-11-28
+
+Notifikasi email ke pemilik + bell di dashboard (RSVP baru, ucapan baru, pesanan baru).
+
+### Added
+- **Email pemilik via Resend** (`src/lib/email.ts`, `src/lib/notify-owner.ts`, dep `resend`): setiap RSVP baru, ucapan baru, dan pesanan baru memicu email Bahasa Indonesia ke pemilik (RSVP/ucapan → email pemilik undangan; pesanan → email semua super_admin, karena merekalah yang memverifikasi pembayaran di "Pesanan Masuk" `/dashboard/admin`). Subjek + isi jelas (nama tamu/pengirim, kehadiran/jumlah tamu, isi ucapan, paket + harga + ID pesanan + email pembeli) + tombol ke dashboard. Pengiriman **fire-and-forget**: helper tidak pernah throw — email gagal (tanpa API key, jaringan, penolakan Resend) hanya dicatat di log, response RSVP/ucapan/pesanan tidak pernah gagal karenanya.
+- **Bell notifikasi di dashboard** (`src/components/dashboard/NotificationBell.tsx`, terpasang di DashboardShell — baris header sidebar desktop + top bar mobile): ikon lonceng + badge jumlah belum dibaca, dropdown daftar notifikasi (judul, isi singkat, waktu relatif Bahasa Indonesia, ikon per tipe), klik → tandai dibaca + buka halaman terkait, tombol "Tandai semua dibaca". Polling ringan tiap 60 detik + refetch saat dropdown dibuka.
+- **Tabel `notifications` + API** (migrasi `0012_create_notifications.sql`, API `GET/POST /api/dashboard/notifications`): kolom owner_id, invitation_id (nullable), type (`rsvp`/`wish`/`order`), title, body, link, is_read, created_at; RLS aktif — pemilik hanya bisa SELECT/UPDATE miliknya sendiri; TIDAK ADA policy INSERT/DELETE (insert hanya dari service role). API auth via sesi login; GET mengembalikan daftar terbaru (maks 50) + `unread_count`; POST menandai satu dibaca atau semua dibaca.
+- **Catatan Resend free tier (penting):** tanpa domain terverifikasi, Resend HANYA boleh kirim ke alamat email pemilik akun Resend — jadi **akun Resend HARUS didaftarkan dengan yogihermawan0721@gmail.com**. Sampai domain sendiri diverifikasi, email ke alamat lain akan ditolak Resend (403). Env: `RESEND_API_KEY` (wajib), `RESEND_FROM` (default `Eternal Moments <onboarding@resend.dev>`) — lihat `.env.example`.
+- **Catatan migrasi 0012:** jalankan `supabase/migrations/0012_create_notifications.sql` di Supabase SQL Editor (seperti 0007–0011). Kode aman di-deploy SEBELUM migrasi dijalankan: insert notifikasi gagal dengan log saja dan email tetap terkirim; API GET mengembalikan 503 dengan pesan jelas; bell tetap tampil tanpa badge.
+
 ## [1.6.0] — 2026-11-28
 
 Perbaikan menyeluruh dari audit situs 28 Nov 2026 (14 item: 6 P0 + 8 P1), diverifikasi lokal (tsc 0, lint 0, build lolos, render halaman kunci 200).

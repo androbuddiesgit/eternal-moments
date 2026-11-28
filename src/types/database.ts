@@ -228,3 +228,17 @@ export interface DashboardStats {
   totalAttendingHeadcount: number;
   totalWishes: number;
 }
+
+export type NotificationType = "rsvp" | "wish" | "order";
+
+export interface Notification {
+  id: string;
+  owner_id: string;
+  invitation_id: string | null;
+  type: NotificationType;
+  title: string;
+  body: string;
+  link: string | null;
+  is_read: boolean;
+  created_at: string;
+}

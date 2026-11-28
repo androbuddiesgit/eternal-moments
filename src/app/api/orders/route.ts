@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  isServiceRoleConfigured,
+  isSupabaseConfigured,
+} from "@/lib/supabase/config";
 import { COMMERCIAL_PACKAGES } from "@/lib/plans";
+import { buildOrderEmail } from "@/lib/email";
+import { notifyOwnerEvent } from "@/lib/notify-owner";
 
 const MISSING_TABLE_MESSAGE =
   "Tabel pesanan belum dibuat — jalankan migrasi 0010 di Supabase.";
@@ -75,6 +81,45 @@ export async function POST(request: Request) {
         { error: "Gagal membuat pesanan. Silakan coba lagi." },
         { status: 500 }
       );
+    }
+
+    // Beritahu SETIAP super_admin (bell + email) — merekalah yang
+    // memverifikasi pembayaran dan menandai pesanan lunas di
+    // /dashboard/admin ("Pesanan Masuk"). Blok ini tidak pernah
+    // menggagalkan response: notifyOwnerEvent tidak pernah throw,
+    // dan createAdminClient dibungkus try/catch.
+    if (isServiceRoleConfigured()) {
+      try {
+        const admin = createAdminClient();
+        const { data: superAdmins } = await admin
+          .from("profiles")
+          .select("id, email")
+          .eq("role", "super_admin");
+        const email = buildOrderEmail({
+          packageName: pkg.name,
+          priceLabel: pkg.priceLabel,
+          orderId: order.id,
+          buyerEmail: user.email ?? "-",
+        });
+        for (const superAdmin of superAdmins ?? []) {
+          await notifyOwnerEvent(admin, {
+            kind: "order",
+            ownerId: superAdmin.id,
+            title: `Pesanan baru: ${pkg.name} (${pkg.priceLabel})`,
+            body: `Pembeli ${user.email ?? "-"} — ID pesanan ${order.id}.`,
+            link: "/dashboard/admin",
+            emailSubject: email.subject,
+            emailHtml: email.html,
+            emailText: email.text,
+            emailTo: superAdmin.email ?? undefined,
+          });
+        }
+      } catch (notifyError) {
+        console.error(
+          "[orders] Gagal memberitahu super_admin:",
+          notifyError
+        );
+      }
     }
 
     return NextResponse.json({ ok: true, order }, { status: 201 });

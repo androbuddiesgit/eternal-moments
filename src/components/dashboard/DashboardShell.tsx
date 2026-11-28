@@ -26,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/Logo";
+import { NotificationBell } from "@/components/dashboard/NotificationBell";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
@@ -204,14 +205,17 @@ export function DashboardShell({
         <span onClick={() => setMobileOpen(false)}>
           <BrandLogo href="/dashboard" />
         </span>
-        <button
-          type="button"
-          onClick={() => setMobileOpen(false)}
-          className="rounded-lg p-1.5 text-dark-brown-light hover:bg-champagne/40 lg:hidden"
-          aria-label="Tutup menu"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-2">
+          <NotificationBell />
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            className="rounded-lg p-1.5 text-dark-brown-light hover:bg-champagne/40 lg:hidden"
+            aria-label="Tutup menu"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       {/* Active Invitation Switcher */}
@@ -387,12 +391,15 @@ export function DashboardShell({
             <Menu className="h-5 w-5" />
           </button>
           <BrandLogo href="/dashboard" />
-          <Link
-            href="/dashboard/invitations/new"
-            className="rounded-full bg-dark-brown px-3 py-1.5 text-xs font-medium text-ivory"
-          >
-            + Baru
-          </Link>
+          <div className="flex items-center gap-2">
+            <NotificationBell />
+            <Link
+              href="/dashboard/invitations/new"
+              className="rounded-full bg-dark-brown px-3 py-1.5 text-xs font-medium text-ivory"
+            >
+              + Baru
+            </Link>
+          </div>
         </header>
 
         {!configured && (

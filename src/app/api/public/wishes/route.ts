@@ -3,6 +3,8 @@ import { publicWishSchema } from "@/lib/validation";
 import { checkRateLimit, extractClientIp, hashIp } from "@/lib/security";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isServiceRoleConfigured } from "@/lib/supabase/config";
+import { buildWishEmail } from "@/lib/email";
+import { notifyOwnerEvent } from "@/lib/notify-owner";
 
 export async function POST(request: Request) {
   try {
@@ -69,7 +71,7 @@ export async function POST(request: Request) {
 
     const { data: invitation, error: invError } = await admin
       .from("invitations")
-      .select("id, is_active, status, show_wishes_section")
+      .select("id, owner_id, title, is_active, status, show_wishes_section")
       .eq("id", invitationId)
       .maybeSingle();
 
@@ -121,6 +123,34 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    // Beritahu pemilik undangan (bell + email) meski ucapan masih
+    // is_approved=false — supaya pemilik bisa segera memoderasi.
+    // Helper tidak pernah throw, jadi response sukses tidak pernah
+    // gagal karena notifikasi.
+    const { data: ownerProfile } = await admin
+      .from("profiles")
+      .select("email")
+      .eq("id", invitation.owner_id)
+      .maybeSingle();
+    const email = buildWishEmail({
+      senderName,
+      message,
+      invitationTitle: invitation.title,
+    });
+    await notifyOwnerEvent(admin, {
+      kind: "wish",
+      invitationId: invitation.id,
+      ownerId: invitation.owner_id,
+      title: `Ucapan baru dari ${senderName}`,
+      body:
+        message.length > 200 ? `${message.slice(0, 200)}…` : message,
+      link: "/dashboard/wishes",
+      emailSubject: email.subject,
+      emailHtml: email.html,
+      emailText: email.text,
+      emailTo: ownerProfile?.email ?? undefined,
+    });
 
     return NextResponse.json(
       { ok: true, wish: createdWish },

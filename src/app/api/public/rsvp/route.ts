@@ -8,6 +8,8 @@ import {
 } from "@/lib/security";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isServiceRoleConfigured } from "@/lib/supabase/config";
+import { buildRsvpEmail } from "@/lib/email";
+import { notifyOwnerEvent } from "@/lib/notify-owner";
 
 export async function POST(request: Request) {
   try {
@@ -77,7 +79,7 @@ export async function POST(request: Request) {
     // Ensure invitation is active & published
     const { data: invitation, error: invError } = await admin
       .from("invitations")
-      .select("id, is_active, status, show_rsvp_section")
+      .select("id, owner_id, title, is_active, status, show_rsvp_section")
       .eq("id", invitationId)
       .maybeSingle();
 
@@ -192,6 +194,36 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    // Beritahu pemilik undangan (bell + email). Helper tidak pernah
+    // throw, jadi response sukses tidak pernah gagal karena notifikasi.
+    const { data: ownerProfile } = await admin
+      .from("profiles")
+      .select("email")
+      .eq("id", invitation.owner_id)
+      .maybeSingle();
+    const attending = attendance === "attending";
+    const email = buildRsvpEmail({
+      guestName,
+      attendance,
+      guestCount,
+      message: message ?? null,
+      invitationTitle: invitation.title,
+    });
+    await notifyOwnerEvent(admin, {
+      kind: "rsvp",
+      invitationId: invitation.id,
+      ownerId: invitation.owner_id,
+      title: `RSVP baru: ${guestName}`,
+      body: attending
+        ? `${guestName} akan hadir (${guestCount} orang)${message ? ` — "${message}"` : ""}`
+        : `${guestName} tidak bisa hadir${message ? ` — "${message}"` : ""}`,
+      link: "/dashboard/rsvps",
+      emailSubject: email.subject,
+      emailHtml: email.html,
+      emailText: email.text,
+      emailTo: ownerProfile?.email ?? undefined,
+    });
 
     return NextResponse.json(
       {
