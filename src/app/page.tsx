@@ -619,6 +619,9 @@ export default function LandingPage() {
             <Link href="/login" className="hover:text-dark-brown">
               Admin Login
             </Link>
+            <Link href="/privacy-policy" className="hover:text-dark-brown">
+              Kebijakan Privasi
+            </Link>
           </div>
           <p className="text-xs text-dark-brown-muted">
             © {new Date().getFullYear()} Eternal Moments. All rights reserved.
