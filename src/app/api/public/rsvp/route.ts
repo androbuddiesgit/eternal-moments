@@ -1,0 +1,174 @@
+import { NextResponse } from "next/server";
+import { publicRsvpSchema } from "@/lib/validation";
+import {
+  checkRateLimit,
+  createSubmissionFingerprint,
+  extractClientIp,
+  hashIp,
+} from "@/lib/security";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { isServiceRoleConfigured } from "@/lib/supabase/config";
+
+export async function POST(request: Request) {
+  try {
+    if (!isServiceRoleConfigured()) {
+      return NextResponse.json(
+        {
+          error:
+            "Server database belum dikonfigurasi. Lengkapi SUPABASE_SERVICE_ROLE_KEY di .env.local.",
+        },
+        { status: 503 }
+      );
+    }
+
+    const ip = extractClientIp(request);
+    const ipHash = hashIp(ip);
+
+    // Rate limit: max 6 RSVP attempts per IP per 10 minutes
+    const rl = checkRateLimit(`rsvp:${ipHash}`, 6, 10 * 60 * 1000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Terlalu banyak permintaan. Mohon tunggu ${rl.retryAfterSec} detik sebelum mencoba lagi.`,
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSec) },
+        }
+      );
+    }
+
+    const body = await request.json();
+    const parsed = publicRsvpSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error:
+            parsed.error.issues[0]?.message ||
+            "Data RSVP tidak valid. Mohon periksa kembali.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const { invitationId, guestToken, guestName, attendance, guestCount, message } =
+      parsed.data;
+
+    const admin = createAdminClient();
+
+    // Ensure invitation is active & published
+    const { data: invitation, error: invError } = await admin
+      .from("invitations")
+      .select("id, is_active, status, show_rsvp_section")
+      .eq("id", invitationId)
+      .maybeSingle();
+
+    if (
+      invError ||
+      !invitation ||
+      !invitation.is_active ||
+      invitation.status !== "published" ||
+      !invitation.show_rsvp_section
+    ) {
+      return NextResponse.json(
+        { error: "Undangan ini tidak menerima konfirmasi RSVP saat ini." },
+        { status: 404 }
+      );
+    }
+
+    // Resolve guest if a valid personal guestToken is provided
+    let resolvedGuestId: string | null = null;
+    if (guestToken) {
+      const { data: guestRow } = await admin
+        .from("guests")
+        .select("id")
+        .eq("invitation_id", invitationId)
+        .eq("guest_token", guestToken)
+        .maybeSingle();
+
+      if (guestRow?.id) {
+        resolvedGuestId = guestRow.id;
+      }
+    }
+
+    const fingerprint = createSubmissionFingerprint(
+      invitationId,
+      ipHash,
+      guestName
+    );
+
+    // Prevent duplicate RSVP submissions
+    if (resolvedGuestId) {
+      const { data: existingByGuest } = await admin
+        .from("rsvps")
+        .select("id")
+        .eq("invitation_id", invitationId)
+        .eq("guest_id", resolvedGuestId)
+        .maybeSingle();
+
+      if (existingByGuest) {
+        return NextResponse.json(
+          { error: "Anda sudah mengirimkan konfirmasi kehadiran sebelumnya." },
+          { status: 409 }
+        );
+      }
+    }
+
+    const { data: existingByFp } = await admin
+      .from("rsvps")
+      .select("id")
+      .eq("invitation_id", invitationId)
+      .eq("submission_fingerprint", fingerprint)
+      .maybeSingle();
+
+    if (existingByFp) {
+      return NextResponse.json(
+        {
+          error:
+            "Konfirmasi atas nama tersebut sudah tercatat untuk undangan ini.",
+        },
+        { status: 409 }
+      );
+    }
+
+    const { error: insertError } = await admin.from("rsvps").insert({
+      invitation_id: invitationId,
+      guest_id: resolvedGuestId,
+      guest_name: guestName,
+      attendance,
+      guest_count: attendance === "attending" ? guestCount : 1,
+      message,
+      ip_hash: ipHash,
+      submission_fingerprint: fingerprint,
+    });
+
+    if (insertError) {
+      if (insertError.code === "23505") {
+        return NextResponse.json(
+          { error: "Konfirmasi kehadiran Anda sudah tercatat sebelumnya." },
+          { status: 409 }
+        );
+      }
+      return NextResponse.json(
+        { error: "Gagal menyimpan konfirmasi kehadiran." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        ok: true,
+        message:
+          attendance === "attending"
+            ? "Terima kasih! Kehadiran Anda telah terkonfirmasi."
+            : "Terima kasih atas konfirmasinya. Doa restu Anda sangat berarti bagi kami.",
+      },
+      { status: 201 }
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "Permintaan tidak dapat diproses." },
+      { status: 400 }
+    );
+  }
+}

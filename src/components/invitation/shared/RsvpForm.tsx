@@ -1,0 +1,273 @@
+"use client";
+
+import React, { useState } from "react";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
+import type { PublicGuestContext } from "@/types/database";
+import { cn } from "@/lib/utils";
+
+export function RsvpForm({
+  invitationId,
+  guestContext,
+  isDemo = false,
+  variant = "classic",
+}: {
+  invitationId: string;
+  guestContext: PublicGuestContext;
+  isDemo?: boolean;
+  variant?: "classic" | "blossom" | "minimalist";
+}) {
+  const defaultName =
+    guestContext.display_name &&
+    guestContext.display_name !== "Bapak/Ibu/Saudara/i"
+      ? guestContext.display_name
+      : "";
+
+  const [guestName, setGuestName] = useState(defaultName);
+  const [attendance, setAttendance] = useState<"attending" | "not_attending">(
+    "attending"
+  );
+  const [guestCount, setGuestCount] = useState(1);
+  const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(guestContext.has_rsvped);
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setFeedback(null);
+
+    if (submitted) return;
+    if (guestName.trim().length < 2) {
+      setError("Mohon masukkan nama lengkap Anda.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      if (isDemo) {
+        await new Promise((res) => setTimeout(res, 500));
+        setSubmitted(true);
+        setFeedback(
+          "Terima kasih! Konfirmasi kehadiran Anda telah tercatat (Mode Demo Pratinjau)."
+        );
+        return;
+      }
+
+      const res = await fetch("/api/public/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          invitationId,
+          guestToken: guestContext.guest_token ?? null,
+          guestName: guestName.trim(),
+          attendance,
+          guestCount: attendance === "attending" ? guestCount : 1,
+          message: message.trim() || null,
+          website,
+        }),
+      });
+
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload.error || "Gagal menyimpan RSVP. Silakan coba lagi.");
+        return;
+      }
+
+      setSubmitted(true);
+      setFeedback(
+        payload.message ||
+          "Terima kasih! Konfirmasi kehadiran Anda telah berhasil disimpan."
+      );
+    } catch {
+      setError("Koneksi terganggu. Silakan coba beberapa saat lagi.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (submitted) {
+    return (
+      <div
+        className={cn(
+          "p-7 text-center",
+          variant === "classic" &&
+            "rounded-3xl border border-soft-gold/35 bg-white/85 shadow-card",
+          variant === "blossom" &&
+            "rounded-[2rem] border border-dusty-rose/35 bg-white/90 shadow-card",
+          variant === "minimalist" &&
+            "border border-neutral-200 bg-neutral-50/80"
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto flex h-12 w-12 items-center justify-center rounded-full",
+            variant === "classic" && "bg-champagne/60 text-soft-gold-dark",
+            variant === "blossom" && "bg-dusty-rose-soft text-dusty-rose-dark",
+            variant === "minimalist" && "bg-neutral-900 text-white"
+          )}
+        >
+          <CheckCircle2 className="h-6 w-6" />
+        </div>
+        <h4 className="mt-4 font-display text-2xl font-medium">
+          Konfirmasi Diterima
+        </h4>
+        <p className="mt-2 text-sm leading-relaxed opacity-80">
+          {feedback ||
+            "Terima kasih atas konfirmasi kehadiran Anda. Kami sangat menantikan momen kebersamaan ini."}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className={cn(
+        "space-y-5 p-6 sm:p-8",
+        variant === "classic" &&
+          "rounded-3xl border border-soft-gold/30 bg-white/85 shadow-card",
+        variant === "blossom" &&
+          "rounded-[2rem] border border-dusty-rose/35 bg-white/90 shadow-card",
+        variant === "minimalist" && "border border-neutral-200 bg-white"
+      )}
+    >
+      {/* Honeypot anti-spam field */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="rsvp-website">Website</label>
+        <input
+          id="rsvp-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
+      <div>
+        <label className="label-luxury">Nama Tamu</label>
+        <input
+          type="text"
+          required
+          value={guestName}
+          onChange={(e) => setGuestName(e.target.value)}
+          placeholder="Masukkan nama lengkap Anda"
+          className={cn(
+            "input-luxury",
+            variant === "minimalist" &&
+              "rounded-none border-0 border-b border-neutral-300 bg-transparent px-0 focus:ring-0 focus:border-neutral-900"
+          )}
+        />
+      </div>
+
+      <div>
+        <label className="label-luxury">Konfirmasi Kehadiran</label>
+        <div className="grid grid-cols-2 gap-3">
+          {(
+            [
+              { value: "attending", label: "Hadir" },
+              { value: "not_attending", label: "Tidak Hadir" },
+            ] as const
+          ).map((opt) => {
+            const active = attendance === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setAttendance(opt.value)}
+                className={cn(
+                  "px-4 py-3 text-sm font-medium transition-all",
+                  variant === "minimalist" ? "rounded-none border" : "rounded-xl border",
+                  active && variant === "classic" &&
+                    "border-soft-gold bg-dark-brown text-ivory",
+                  active && variant === "blossom" &&
+                    "border-dusty-rose-dark bg-dusty-rose-dark text-white",
+                  active && variant === "minimalist" &&
+                    "border-neutral-900 bg-neutral-900 text-white",
+                  !active &&
+                    "border-champagne-dark/60 bg-white/70 text-dark-brown-light hover:border-soft-gold"
+                )}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {attendance === "attending" && (
+        <div>
+          <label className="label-luxury">Jumlah Tamu</label>
+          <select
+            value={guestCount}
+            onChange={(e) => setGuestCount(Number(e.target.value))}
+            className={cn(
+              "input-luxury",
+              variant === "minimalist" &&
+                "rounded-none border-0 border-b border-neutral-300 bg-transparent px-0 focus:ring-0 focus:border-neutral-900"
+            )}
+          >
+            {Array.from(
+              { length: Math.min(Math.max(guestContext.max_guests || 2, 4), 10) },
+              (_, i) => i + 1
+            ).map((num) => (
+              <option key={num} value={num}>
+                {num} Orang
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      <div>
+        <label className="label-luxury">Catatan Opsional</label>
+        <textarea
+          rows={3}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="Contoh: Hadir bersama pasangan / permintaan khusus..."
+          className={cn(
+            "input-luxury resize-none",
+            variant === "minimalist" &&
+              "rounded-none border-0 border-b border-neutral-300 bg-transparent px-0 focus:ring-0 focus:border-neutral-900"
+          )}
+        />
+      </div>
+
+      {error && (
+        <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+          {error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={submitting}
+        className={cn(
+          "inline-flex w-full items-center justify-center gap-2 py-3.5 text-sm font-medium tracking-wide transition-all disabled:opacity-50",
+          variant === "classic" &&
+            "rounded-full bg-dark-brown text-ivory hover:bg-dark-brown-deep",
+          variant === "blossom" &&
+            "rounded-full bg-dusty-rose-dark text-white hover:bg-[#8E5F5F]",
+          variant === "minimalist" &&
+            "rounded-none bg-neutral-900 text-white hover:bg-neutral-800 uppercase tracking-[0.18em] text-xs"
+        )}
+      >
+        {submitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Mengirim Konfirmasi...
+          </>
+        ) : (
+          <>
+            <Send className="h-4 w-4" />
+            Kirim Konfirmasi Kehadiran
+          </>
+        )}
+      </button>
+    </form>
+  );
+}

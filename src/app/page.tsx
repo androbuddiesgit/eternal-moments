@@ -1,0 +1,470 @@
+import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarHeart,
+  CheckCircle2,
+  Eye,
+  Gift,
+  Lock,
+  MessageSquareHeart,
+  Music2,
+  QrCode,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { BrandLogo } from "@/components/shared/Logo";
+import { FloralDivider } from "@/components/shared/FloralOrnaments";
+import { TEMPLATE_CATALOG } from "@/lib/demo-data";
+
+const FEATURES = [
+  {
+    icon: Users,
+    title: "Personalized Guest Links & QR",
+    description:
+      "Setiap tamu menerima URL personal terenkripsi token unik dan QR Code yang menampilkan nama mereka di amplop pembuka.",
+  },
+  {
+    icon: CalendarHeart,
+    title: "Real-Time RSVP & Analytics",
+    description:
+      "Pantau konfirmasi hadir, jumlah tamu, dan grafik kehadiran langsung dari dashboard dengan perlindungan anti-duplikasi.",
+  },
+  {
+    icon: MessageSquareHeart,
+    title: "Moderated Wedding Wishes",
+    description:
+      "Kumpulkan doa restu dari orang terkasih lengkap dengan moderasi ucapan, filter spam, dan rate limiting sisi server.",
+  },
+  {
+    icon: Gift,
+    title: "Digital Gift & QRIS",
+    description:
+      "Tampilkan nomor rekening bank, e-wallet, gambar QRIS, hingga alamat kado fisik dengan tombol salin instan satu klik.",
+  },
+  {
+    icon: Music2,
+    title: "Gentle Background Audio",
+    description:
+      "Pemutar musik elegan yang hanya aktif setelah interaksi pengguna, ringan dibuka di WhatsApp Browser dan jaringan seluler.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Multi-Tenant RLS Isolation",
+    description:
+      "Dibangun di atas Supabase PostgreSQL dengan Row Level Security ketat sehingga data tiap pasangan terisolasi sempurna.",
+  },
+];
+
+const WORKFLOW_STEPS = [
+  {
+    step: "01",
+    title: "Pilih Tema Editorial",
+    desc: "Pilih dari 3 tema berkarakter unik — Eternal Classic, Romantic Blossom, atau Modern Minimalist — dan pratinjau seketika.",
+  },
+  {
+    step: "02",
+    title: "Lengkapi Cerita & Galeri",
+    desc: "Atur profil mempelai, kisah cinta, jadwal Akad & Resepsi, galeri prewedding, amplop digital, hingga musik latar.",
+  },
+  {
+    step: "03",
+    title: "Bagikan Link Personal",
+    desc: "Impor daftar tamu CSV, hasilkan tautan unik & QR Code otomatis, lalu bagikan via WhatsApp dengan preview Open Graph menawan.",
+  },
+];
+
+export default function LandingPage() {
+  return (
+    <div className="min-h-screen bg-ivory text-dark-brown">
+      {/* Top Editorial Navigation */}
+      <header className="sticky top-0 z-40 border-b border-champagne/70 bg-ivory/85 backdrop-blur-md">
+        <div className="editorial-container flex h-20 items-center justify-between">
+          <BrandLogo href="/" />
+
+          <nav className="hidden items-center gap-8 text-sm text-dark-brown-light md:flex">
+            <a href="#templates" className="transition-colors hover:text-dark-brown">
+              Koleksi Tema
+            </a>
+            <a href="#features" className="transition-colors hover:text-dark-brown">
+              Fitur Platform
+            </a>
+            <a href="#workflow" className="transition-colors hover:text-dark-brown">
+              Cara Kerja
+            </a>
+            <Link
+              href="/demo/eternal-classic"
+              className="transition-colors hover:text-dark-brown"
+            >
+              Live Demo
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="hidden rounded-full px-4 py-2 text-sm font-medium text-dark-brown-light transition-colors hover:text-dark-brown sm:inline-flex"
+            >
+              Masuk
+            </Link>
+            <Link href="/register" className="btn-luxury px-5 py-2.5 text-xs sm:text-sm">
+              Mulai Gratis
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Editorial Section */}
+      <section className="relative overflow-hidden pb-20 pt-14 sm:pb-28 sm:pt-20">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-gradient-to-b from-champagne/35 via-ivory to-transparent" />
+        <div className="editorial-container relative">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-soft-gold/40 bg-white/80 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-soft-gold-dark shadow-sm">
+                <Sparkles className="h-3.5 w-3.5" />
+                Luxury Editorial Wedding SaaS
+              </div>
+
+              <h1 className="mt-6 font-display text-4xl font-medium leading-[1.12] tracking-tight text-dark-brown sm:text-5xl lg:text-6xl">
+                Abadikan Kisah Cinta dalam{" "}
+                <span className="italic text-soft-gold-dark">Undangan Digital</span>{" "}
+                Berkelas Editorial
+              </h1>
+
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-dark-brown-light sm:text-lg">
+                Platform undangan pernikahan multi-tenant siap komersial dengan desain
+                romantis minimalis, manajemen tamu personal, QR Code, RSVP real-time,
+                dan keamanan tingkat enterprise.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link href="/register" className="btn-luxury px-7 py-3.5">
+                  Buat Undangan Sekarang
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/demo/eternal-classic"
+                  className="btn-outline-luxury px-7 py-3.5"
+                >
+                  <Eye className="h-4 w-4" />
+                  Lihat Demo Undangan
+                </Link>
+              </div>
+
+              <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-champagne pt-7">
+                <div>
+                  <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
+                    3 Tema
+                  </p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
+                    Desain Eksklusif
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
+                    &lt; 1.2s
+                  </p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
+                    Optimal WA Browser
+                  </p>
+                </div>
+                <div>
+                  <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
+                    100% RLS
+                  </p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
+                    Data Terisolasi
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Editorial Framed Showcase Card */}
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-md">
+                <div className="absolute -inset-4 rounded-[2.2rem] border border-soft-gold/30 bg-champagne/20" />
+                <div className="relative overflow-hidden rounded-[1.8rem] border border-champagne bg-white p-3 shadow-editorial">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[1.35rem]">
+                    <img
+                      src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
+                      alt="Andi & Sarah Luxury Wedding Editorial"
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B221C]/80 via-[#2B221C]/15 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 text-center text-ivory">
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-champagne">
+                        The Wedding Of
+                      </p>
+                      <p className="mt-1 font-display text-3xl italic">
+                        Andi &amp; Sarah
+                      </p>
+                      <p className="mt-1 text-xs tracking-[0.18em] text-ivory/85">
+                        domain.com/andi-sarah
+                      </p>
+                      <Link
+                        href="/demo/eternal-classic"
+                        className="mt-4 inline-flex items-center gap-2 rounded-full border border-ivory/40 bg-white/15 px-5 py-2 text-xs font-medium tracking-wider text-ivory backdrop-blur-md transition hover:bg-white/25"
+                      >
+                        Buka Pratinjau Interaktif
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating QR Badge */}
+                <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-champagne bg-white/95 px-4 py-3 shadow-card backdrop-blur sm:flex">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-champagne/40 text-soft-gold-dark">
+                    <QrCode className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-dark-brown">
+                      Tamu Personal &amp; QR
+                    </p>
+                    <p className="text-[11px] text-dark-brown-muted">
+                      Otomatis per nama tamu
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Template Collection Showcase */}
+      <section id="templates" className="border-y border-champagne/70 bg-white/60 py-20 sm:py-24">
+        <div className="editorial-container">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.26em] text-soft-gold-dark">
+              Curated Editorial Themes
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
+              Tiga Karakter Desain yang Sepenuhnya Berbeda
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-dark-brown-light sm:text-base">
+              Bukan sekadar ganti palet warna — setiap tema memiliki komposisi opening,
+              tipografi, tata letak galeri, dan atmosfer romantis tersendiri.
+            </p>
+            <FloralDivider className="mt-6" />
+          </div>
+
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {TEMPLATE_CATALOG.map((tpl) => {
+              const palette =
+                (tpl.config?.palette as string[] | undefined) ?? [];
+              const highlights =
+                (tpl.config?.highlights as string[] | undefined) ?? [];
+
+              return (
+                <article
+                  key={tpl.slug}
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-champagne/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-editorial"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-champagne/30">
+                    <img
+                      src={tpl.preview_image_url || ""}
+                      alt={tpl.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-brown-deep/65 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                      <div>
+                        <p className="text-[11px] uppercase tracking-[0.2em] text-champagne">
+                          {tpl.subtitle}
+                        </p>
+                        <h3 className="font-display text-2xl font-medium text-white">
+                          {tpl.name}
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1.5 backdrop-blur-sm">
+                        {palette.map((hex) => (
+                          <span
+                            key={hex}
+                            className="h-3 w-3 rounded-full border border-black/10"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="text-sm leading-relaxed text-dark-brown-light">
+                      {tpl.description}
+                    </p>
+                    <ul className="mt-5 space-y-2 border-t border-champagne/60 pt-4 text-xs text-dark-brown-light">
+                      {highlights.map((item) => (
+                        <li key={item} className="flex items-center gap-2">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-soft-gold-dark" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-6 flex items-center gap-3 pt-2">
+                      <Link
+                        href={`/demo/${tpl.slug}`}
+                        className="btn-outline-luxury flex-1 py-2.5 text-xs"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        Live Preview
+                      </Link>
+                      <Link
+                        href={`/register?template=${tpl.slug}`}
+                        className="btn-luxury flex-1 py-2.5 text-xs"
+                      >
+                        Pilih Tema
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Platform Features */}
+      <section id="features" className="py-20 sm:py-24">
+        <div className="editorial-container">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.26em] text-soft-gold-dark">
+              Commercial-Ready Architecture
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
+              Dirancang untuk Pasangan &amp; Wedding Organizer Profesional
+            </h2>
+            <FloralDivider className="mt-5" />
+          </div>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className="rounded-2xl border border-champagne/80 bg-white/80 p-7 shadow-card transition-colors hover:border-soft-gold/60"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-champagne/40 text-soft-gold-dark">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-medium text-dark-brown">
+                    {feat.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-dark-brown-light">
+                    {feat.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3-Step Editorial Workflow */}
+      <section id="workflow" className="border-t border-champagne/70 bg-champagne/25 py-20 sm:py-24">
+        <div className="editorial-container">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-medium uppercase tracking-[0.26em] text-soft-gold-dark">
+                Seamless Studio Dashboard
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
+                Dari Draft Menjadi Undangan Siap Sebar dalam Hitungan Menit
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-dark-brown-light sm:text-base">
+                Kelola seluruh detail acara, galeri foto, daftar tamu, RSVP, hingga
+                ucapan dalam satu dashboard editorial yang bersih dan intuitif.
+              </p>
+              <div className="mt-7 flex items-center gap-3 text-xs text-dark-brown-light">
+                <Lock className="h-4 w-4 text-soft-gold-dark" />
+                <span>Dilengkapi validasi server-side, rate limiting &amp; Supabase RLS</span>
+              </div>
+            </div>
+
+            <div className="space-y-4 lg:col-span-7">
+              {WORKFLOW_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="flex gap-5 rounded-2xl border border-champagne bg-white/90 p-6 shadow-card"
+                >
+                  <span className="font-display text-3xl font-light text-soft-gold">
+                    {item.step}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-medium text-dark-brown">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-dark-brown-light">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="py-20">
+        <div className="editorial-container">
+          <div className="relative overflow-hidden rounded-[2rem] bg-dark-brown px-6 py-16 text-center text-ivory shadow-editorial sm:px-14">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(185,154,99,0.22),transparent_60%)]" />
+            <div className="relative mx-auto max-w-2xl">
+              <p className="text-xs uppercase tracking-[0.28em] text-champagne">
+                Begin Your Forever
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl">
+                Siap Menghadirkan Undangan Pernikahan yang Tak Terlupakan?
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-ivory/80 sm:text-base">
+                Daftar akun studio Anda, buat undangan multi-pasangan, dan publikasikan
+                dengan domain unik yang siap dibagikan ke seluruh tamu undangan.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <Link href="/register" className="btn-gold px-8 py-3.5">
+                  Buat Akun Studio
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-ivory/30 px-7 py-3.5 text-sm font-medium text-ivory transition hover:bg-white/10"
+                >
+                  Buka Dashboard
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Minimalist Footer */}
+      <footer className="border-t border-champagne/80 bg-ivory py-12">
+        <div className="editorial-container flex flex-col items-center justify-between gap-6 sm:flex-row">
+          <BrandLogo href="/" />
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-dark-brown-muted">
+            <Link href="/demo/eternal-classic" className="hover:text-dark-brown">
+              Eternal Classic
+            </Link>
+            <Link href="/demo/romantic-blossom" className="hover:text-dark-brown">
+              Romantic Blossom
+            </Link>
+            <Link href="/demo/modern-minimalist" className="hover:text-dark-brown">
+              Modern Minimalist
+            </Link>
+            <Link href="/login" className="hover:text-dark-brown">
+              Admin Login
+            </Link>
+          </div>
+          <p className="text-xs text-dark-brown-muted">
+            © {new Date().getFullYear()} Eternal Moments. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}

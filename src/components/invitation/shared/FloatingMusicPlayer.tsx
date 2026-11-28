@@ -1,0 +1,193 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { Music2, Pause, Play, Volume2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+/**
+ * Floating Music Player that strictly obeys browser autoplay policy:
+ * - Never autoplays before explicit user interaction (opening the envelope or clicking Play).
+ * - Uses HTML5 <audio loop> when a custom MP3/audio URL is set.
+ * - Falls back to a soft Web Audio API ambient romantic piano arpeggio when no custom MP3 is configured.
+ */
+export function FloatingMusicPlayer({
+  musicUrl,
+  musicTitle,
+  musicArtist,
+  shouldStart,
+  variant = "classic",
+}: {
+  musicUrl: string | null;
+  musicTitle: string | null;
+  musicArtist?: string | null;
+  shouldStart: boolean;
+  variant?: "classic" | "blossom" | "minimalist";
+}) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const synthTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  const stopSynth = () => {
+    if (synthTimerRef.current) {
+      clearInterval(synthTimerRef.current);
+      synthTimerRef.current = null;
+    }
+    if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
+      void audioCtxRef.current.suspend();
+    }
+  };
+
+  const startSynth = async () => {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!audioCtxRef.current) {
+      audioCtxRef.current = new AudioCtx();
+    }
+    const ctx = audioCtxRef.current;
+    if (ctx.state === "suspended") {
+      await ctx.resume();
+    }
+
+    // Gentle romantic Fmaj7 / Cmaj7 / Dm7 / Gsus4 piano-like arpeggio
+    const notes = [261.63, 329.63, 392.0, 493.88, 349.23, 440.0, 523.25, 392.0];
+    let step = 0;
+
+    const playNote = () => {
+      if (!audioCtxRef.current || audioCtxRef.current.state !== "running") return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(notes[step % notes.length], now);
+      step += 1;
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 2.3);
+    };
+
+    playNote();
+    if (!synthTimerRef.current) {
+      synthTimerRef.current = setInterval(playNote, 1350);
+    }
+  };
+
+  const startPlayback = async () => {
+    try {
+      if (musicUrl && audioRef.current) {
+        await audioRef.current.play();
+      } else {
+        await startSynth();
+      }
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
+  };
+
+  const pausePlayback = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    stopSynth();
+    setIsPlaying(false);
+  };
+
+  useEffect(() => {
+    if (shouldStart) {
+      void startPlayback();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shouldStart]);
+
+  useEffect(() => {
+    return () => {
+      if (synthTimerRef.current) clearInterval(synthTimerRef.current);
+      if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
+        void audioCtxRef.current.close();
+      }
+    };
+  }, []);
+
+  const togglePlay = () => {
+    if (isPlaying) {
+      pausePlayback();
+    } else {
+      void startPlayback();
+    }
+  };
+
+  return (
+    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+      {musicUrl && (
+        <audio ref={audioRef} src={musicUrl} loop preload="none" />
+      )}
+
+      <div
+        className={cn(
+          "flex items-center gap-2.5 rounded-full border p-1.5 shadow-editorial backdrop-blur-md transition-all duration-300",
+          variant === "classic" &&
+            "border-soft-gold/40 bg-ivory/95 text-dark-brown",
+          variant === "blossom" &&
+            "border-dusty-rose/45 bg-[#FFF9F8]/95 text-[#543E3E]",
+          variant === "minimalist" &&
+            "border-neutral-300 bg-white/95 text-neutral-900"
+        )}
+      >
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={isPlaying ? "Jeda musik latar" : "Putar musik latar"}
+          className={cn(
+            "flex h-10 w-10 items-center justify-center rounded-full transition-transform active:scale-95",
+            variant === "classic" && "bg-dark-brown text-ivory",
+            variant === "blossom" && "bg-dusty-rose-dark text-white",
+            variant === "minimalist" && "bg-neutral-900 text-white"
+          )}
+        >
+          {isPlaying ? (
+            <Pause className="h-4 w-4" />
+          ) : (
+            <Play className="ml-0.5 h-4 w-4" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="flex items-center gap-2 pr-3 text-left"
+        >
+          <div className="max-w-[150px] sm:max-w-[200px]">
+            <p className="truncate text-xs font-medium leading-tight">
+              {musicTitle || "Wedding Instrumental"}
+            </p>
+            <p className="mt-0.5 flex items-center gap-1 text-[10px] opacity-70">
+              {isPlaying ? (
+                <>
+                  <Volume2 className="h-2.5 w-2.5 animate-pulse" />
+                  <span>Sedang diputar</span>
+                </>
+              ) : (
+                <>
+                  <Music2 className="h-2.5 w-2.5" />
+                  <span>{expanded && musicArtist ? musicArtist : "Musik dijeda"}</span>
+                </>
+              )}
+            </p>
+          </div>
+        </button>
+      </div>
+    </div>
+  );
+}
