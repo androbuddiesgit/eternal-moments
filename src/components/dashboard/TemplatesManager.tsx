@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, Eye, Loader2 } from "lucide-react";
+import { Check, Eye, Loader2, RefreshCw } from "lucide-react";
 import type { Invitation, InvitationTemplate } from "@/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -11,9 +11,11 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 export function TemplatesManager({
   invitations,
   templates,
+  isAdmin = false,
 }: {
   invitations: Invitation[];
   templates: InvitationTemplate[];
+  isAdmin?: boolean;
 }) {
   const router = useRouter();
   const [selectedInvId, setSelectedInvId] = useState(invitations[0]?.id || "");
@@ -21,6 +23,7 @@ export function TemplatesManager({
     invitations[0]?.template_id || ""
   );
   const [savingSlug, setSavingSlug] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   function handleInvitationChange(id: string) {
@@ -60,6 +63,29 @@ export function TemplatesManager({
     }
   }
 
+  async function syncTemplatesNow() {
+    setSyncing(true);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/dashboard/admin/templates/sync", {
+        method: "POST",
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFeedback(data?.error || "Gagal sinkronisasi template.");
+      } else {
+        setFeedback(
+          `Template berhasil disinkronkan (${data.synced ?? 0} template).`
+        );
+        router.refresh();
+      }
+    } catch {
+      setFeedback("Gagal sinkronisasi template.");
+    } finally {
+      setSyncing(false);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -75,22 +101,40 @@ export function TemplatesManager({
           </p>
         </div>
 
-        {invitations.length > 0 && (
-          <div className="w-full sm:w-72">
-            <label className="label-luxury">Terapkan pada Undangan</label>
-            <select
-              value={selectedInvId}
-              onChange={(e) => handleInvitationChange(e.target.value)}
-              className="input-luxury"
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-end">
+          {isAdmin && (
+            <button
+              type="button"
+              disabled={syncing}
+              onClick={syncTemplatesNow}
+              className="btn-outline-luxury py-2 text-xs"
+              title="Sinkronkan daftar template dari kode ke database (auto-seed)"
             >
-              {invitations.map((inv) => (
-                <option key={inv.id} value={inv.id}>
-                  {inv.title}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
+              {syncing ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <RefreshCw className="h-3.5 w-3.5" />
+              )}
+              Sync Template
+            </button>
+          )}
+          {invitations.length > 0 && (
+            <div className="w-full sm:w-72">
+              <label className="label-luxury">Terapkan pada Undangan</label>
+              <select
+                value={selectedInvId}
+                onChange={(e) => handleInvitationChange(e.target.value)}
+                className="input-luxury"
+              >
+                {invitations.map((inv) => (
+                  <option key={inv.id} value={inv.id}>
+                    {inv.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
       </div>
 
       {feedback && (
