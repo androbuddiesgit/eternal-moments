@@ -107,7 +107,7 @@ export async function POST(request: Request) {
         guest_id: resolvedGuestId,
         sender_name: senderName,
         message,
-        is_approved: true,
+        is_approved: false,
         ip_hash: ipHash,
       })
       .select(

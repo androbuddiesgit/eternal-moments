@@ -6,6 +6,22 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.5.1] — 2026-11-28
+
+### Fixed
+- **Kuota undangan ditegakkan server-side**: migrasi `0008_enforce_invitation_quota.sql` — trigger `BEFORE INSERT` pada `invitations` yang mencerminkan persis aturan `evaluateCreationEligibility` (`lib/plans.ts`): super_admin dikecualikan, paket agency dengan `subscription_ends_at` kedaluwarsa diblokir, dan insert dibatalkan bila jumlah undangan owner sudah mencapai `invitation_limit` (baris profile di-lock `FOR UPDATE` supaya dua create bersamaan tidak lolos). **Migrasi harus dijalankan di Supabase SQL Editor** (seperti 0007); insert langsung via anon key kini ditolak trigger.
+- **Ucapan (wishes) tidak lagi auto-approved**: insert publik di `/api/public/wishes` kini `is_approved: false`; ucapan baru tidak tampil di undangan publik (query publik sudah memfilter `is_approved = true`) sampai pemilik menyetujuinya lewat `WishesManager` ("Tampilkan ke Publik"). Form pengirim kini menampilkan pesan "akan tampil setelah disetujui pemilik undangan" dan tidak lagi memunculkan ucapan yang belum disetujui di daftar.
+
+### Known Issues (audit 28 Nov 2026 — belum diperbaiki, butuh migrasi DB / keputusan)
+- **CRITICAL — self-promotion ke super_admin**: ✅ diperbaiki 28 Nov — trigger `prevent_privilege_escalation` (migrasi 0007) sudah dijalankan di Supabase live.
+- **Kuota undangan hanya dicek di client**: ✅ diperbaiki di 1.5.1 — trigger `enforce_invitation_quota` (migrasi 0008, jalankan di Supabase SQL Editor).
+- **Ucapan (wishes) auto-approved**: ✅ diperbaiki di 1.5.1 — insert kini `is_approved: false` + moderasi lewat dashboard.
+- **User pertama auto-jadi super_admin** (migrasi 0004): siapa pun yang daftar pertama di deploy baru jadi super_admin.
+- **Rate limiter tidak atomik/persisten** (Map per-proses + check-then-act); XFF kini memakai entri terakhir tapi wajib dicek di traffic live.
+- **Gambar belum `next/image`** (57 tag `<img>`, tanpa dimensi/placeholder) dan 9 template masih ~4.700 baris dengan ~40% scaffolding duplikat (rencana refactor `TemplateShell`).
+
+---
+
 ## [1.5.0] — 2026-11-28
 
 ### Added
@@ -30,13 +46,6 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 - **Kebocoran pesan error DB** ke client dihapus di route guests, admin/users PATCH, dan sync.
 - **`server-only` guard** di `src/lib/supabase/admin.ts` dan `src/lib/templates-sync.ts` — import dari Client Component kini gagal saat build.
 - **Hapus `isValidHttpUrl` (dead code)**; hapus 9 non-null assertion `!` pada link Google Maps template (satu pemanggilan `safeExternalUrl` per kartu).
-
-### Known Issues (audit 28 Nov 2026 — belum diperbaiki, butuh migrasi DB / keputusan)
-- **CRITICAL — self-promotion ke super_admin**: policy UPDATE `profiles` tidak membatasi kolom; user login bisa mengubah `role` sendiri. Perlu trigger `BEFORE UPDATE` + pengetatan policy (belum diterapkan — butuh migrasi + tes live).
-- **Kuota undangan hanya dicek di client**: insert langsung ke Supabase melewati batas paket. Perlu trigger `BEFORE INSERT` / route server.
-- **User pertama auto-jadi super_admin** (migrasi 0004): siapa pun yang daftar pertama di deploy baru jadi super_admin.
-- **Rate limiter tidak atomik/persisten** (Map per-proses + check-then-act); wishes auto-approved tanpa moderasi.
-- **Gambar belum `next/image`** (57 tag `<img>`, tanpa dimensi/placeholder) dan 9 template masih ~4.700 baris dengan ~40% scaffolding duplikat (rencana refactor `TemplateShell`).
 
 ---
 

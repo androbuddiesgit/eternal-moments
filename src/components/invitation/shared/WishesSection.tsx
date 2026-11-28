@@ -83,10 +83,18 @@ export function WishesSection({
       }
 
       if (payload.wish) {
-        setWishes((prev) => [payload.wish as WeddingWish, ...prev]);
+        if (payload.wish.is_approved) {
+          setWishes((prev) => [payload.wish as WeddingWish, ...prev]);
+          setSuccess("Terima kasih! Doa dan ucapan hangat Anda telah terkirim.");
+        } else {
+          setSuccess(
+            "Terima kasih! Ucapan Anda telah terkirim dan akan tampil setelah disetujui pemilik undangan."
+          );
+        }
+      } else {
+        setSuccess("Terima kasih! Doa dan ucapan hangat Anda telah terkirim.");
       }
       setMessage("");
-      setSuccess("Terima kasih! Doa dan ucapan hangat Anda telah terkirim.");
     } catch {
       setError("Koneksi terganggu. Silakan coba lagi.");
     } finally {
