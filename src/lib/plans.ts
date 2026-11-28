@@ -28,7 +28,7 @@ export const COMMERCIAL_PACKAGES: CommercialPackage[] = [
   {
     id: "paket-mempelai",
     planType: "personal",
-    badge: "Paket 2 · Buat Sendiri",
+    badge: "Paket 1 · Buat Sendiri",
     name: "Mempelai Mandiri",
     tagline:
       "Cocok untuk calon pengantin yang hemat & ingin mengatur sendiri isi undangannya.",
@@ -49,7 +49,7 @@ export const COMMERCIAL_PACKAGES: CommercialPackage[] = [
   {
     id: "paket-vip",
     planType: "vip",
-    badge: "Paket 3 · Paling Laris",
+    badge: "Paket 2 · Paling Laris",
     name: "VIP Terima Beres",
     tagline:
       "Tidak mau ribet edit? Cukup kirim foto & data acara via WhatsApp, kami kerjakan sampai siap sebar!",
@@ -71,7 +71,7 @@ export const COMMERCIAL_PACKAGES: CommercialPackage[] = [
   {
     id: "paket-partner",
     planType: "agency",
-    badge: "Paket 1 · Sewa Aplikasi",
+    badge: "Paket 3 · Sewa Aplikasi",
     name: "Partner Jasa / WO",
     tagline:
       "Serasa punya aplikasi undangan sendiri! Buat undangan klien sepuasnya dengan perpanjangan bulanan.",

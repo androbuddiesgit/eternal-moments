@@ -16,8 +16,12 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/Logo";
 import { FloralDivider } from "@/components/shared/FloralOrnaments";
+import { MobileNav } from "@/components/shared/MobileNav";
+import { OrderButton } from "@/components/shared/OrderButton";
 import { TEMPLATE_CATALOG } from "@/lib/demo-data";
 import { getSiteUrl } from "@/lib/utils";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createClient } from "@/lib/supabase/server";
 import {
   ADMIN_WHATSAPP_DISPLAY,
   buildAdminWhatsAppUrl,
@@ -63,9 +67,9 @@ const FEATURES = [
   },
   {
     icon: ShieldCheck,
-    title: "Multi-Tenant RLS Isolation",
+    title: "Data Setiap Pasangan Terpisah & Aman",
     description:
-      "Dibangun di atas Supabase PostgreSQL dengan Row Level Security ketat sehingga data tiap pasangan terisolasi sempurna.",
+      "Undangan, daftar tamu, RSVP, dan ucapan setiap pasangan tersimpan terpisah — akun Anda hanya bisa melihat data Anda sendiri, tidak bisa mengintip data pasangan lain.",
   },
 ];
 
@@ -87,15 +91,75 @@ const WORKFLOW_STEPS = [
   },
 ];
 
-export default function LandingPage() {
+const FAQ_ITEMS = [
+  {
+    q: "Apakah bisa coba gratis?",
+    a: "Bisa. Daftar akun, lalu buat 1 undangan sebagai draft untuk mencoba semua fitur dan tema. Publikasi dan link undangan baru aktif setelah Anda mengaktifkan paket.",
+  },
+  {
+    q: "Bagaimana cara aktivasi paket?",
+    a: "Pesan paket lewat tombol order di halaman ini, bayar via transfer, lalu konfirmasi ke admin lewat WhatsApp. Admin akan mengaktifkan paket di akun Anda.",
+  },
+  {
+    q: "Berapa lama masa aktif paket?",
+    a: "Paket Mempelai aktif 6 bulan, paket VIP aktif 12 bulan, dan paket Partner diperpanjang per bulan selama langganan aktif.",
+  },
+  {
+    q: "Apakah bisa ganti tema setelah undangan dibuat?",
+    a: "Bisa. Ganti tema kapan saja dari Template Settings di dashboard, tanpa perlu membuat undangan baru.",
+  },
+  {
+    q: "Apakah data tamu saya aman?",
+    a: "Ya. Setiap akun hanya bisa melihat datanya sendiri — daftar tamu, RSVP, dan ucapan Anda tidak bisa diakses oleh akun lain.",
+  },
+];
+
+const ORDER_LABELS: Record<string, string> = {
+  "paket-mempelai": "Daftar & Buat Sendiri",
+  "paket-vip": "Pesan Paket VIP",
+  "paket-partner": "Pesan Paket Partner",
+};
+
+export default async function LandingPage() {
+  let isLoggedIn = false;
+  let userName: string | undefined;
+
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (user) {
+        isLoggedIn = true;
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("full_name")
+          .eq("id", user.id)
+          .maybeSingle();
+        const fullName =
+          (profile as { full_name?: string | null } | null)?.full_name ||
+          (user.user_metadata?.full_name as string | undefined);
+        userName = fullName || user.email?.split("@")[0];
+      }
+    } catch {
+      // Supabase tidak dapat dijangkau — tampilkan halaman sebagai tamu.
+      isLoggedIn = false;
+      userName = undefined;
+    }
+  }
+
   return (
     <div className="min-h-screen bg-ivory text-dark-brown">
       {/* Top Editorial Navigation */}
       <header className="sticky top-0 z-40 border-b border-champagne/70 bg-ivory/85 backdrop-blur-md">
-        <div className="editorial-container flex h-20 items-center justify-between">
-          <BrandLogo href="/" />
+        <div className="editorial-container flex h-20 items-center justify-between gap-3">
+          <div className="shrink-0">
+            <BrandLogo href="/" />
+          </div>
 
-          <nav className="hidden items-center gap-8 text-sm text-dark-brown-light md:flex">
+          <nav className="hidden items-center gap-8 text-sm whitespace-nowrap text-dark-brown-light lg:flex">
             <a href="#templates" className="transition-colors hover:text-dark-brown">
               Koleksi Tema
             </a>
@@ -108,6 +172,9 @@ export default function LandingPage() {
             <a href="#pricing" className="transition-colors hover:text-dark-brown">
               Harga Paket
             </a>
+            <a href="#faq" className="transition-colors hover:text-dark-brown">
+              FAQ
+            </a>
             <Link
               href="/demo/eternal-classic"
               className="transition-colors hover:text-dark-brown"
@@ -116,17 +183,40 @@ export default function LandingPage() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="hidden rounded-full px-4 py-2 text-sm font-medium text-dark-brown-light transition-colors hover:text-dark-brown sm:inline-flex"
-            >
-              Masuk
-            </Link>
-            <Link href="/register" className="btn-luxury px-5 py-2.5 text-xs sm:text-sm">
-              Mulai Gratis
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+          <div className="flex shrink-0 items-center gap-3">
+            {isLoggedIn ? (
+              <>
+                {userName ? (
+                  <span className="hidden max-w-40 truncate text-sm font-medium whitespace-nowrap text-dark-brown sm:inline-block">
+                    {userName}
+                  </span>
+                ) : null}
+                <Link
+                  href="/dashboard"
+                  className="btn-luxury px-5 py-2.5 text-xs whitespace-nowrap sm:text-sm"
+                >
+                  Dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="hidden rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap text-dark-brown-light transition-colors hover:text-dark-brown sm:inline-flex"
+                >
+                  Masuk
+                </Link>
+                <Link
+                  href="/register"
+                  className="btn-luxury px-5 py-2.5 text-xs whitespace-nowrap sm:text-sm"
+                >
+                  Mulai Gratis
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </>
+            )}
+            <MobileNav isLoggedIn={isLoggedIn} userName={userName} />
           </div>
         </div>
       </header>
@@ -139,7 +229,7 @@ export default function LandingPage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-soft-gold/40 bg-white/80 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-soft-gold-dark shadow-sm">
                 <Sparkles className="h-3.5 w-3.5" />
-                Luxury Editorial Wedding SaaS
+                Undangan Digital Premium
               </div>
 
               <h1 className="mt-6 font-display text-4xl font-medium leading-[1.12] tracking-tight text-dark-brown sm:text-5xl lg:text-6xl">
@@ -149,9 +239,9 @@ export default function LandingPage() {
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-dark-brown-light sm:text-lg">
-                Platform undangan pernikahan multi-tenant siap komersial dengan desain
-                romantis minimalis, manajemen tamu personal, QR Code, RSVP real-time,
-                dan keamanan tingkat enterprise.
+                Platform undangan pernikahan digital dengan desain romantis
+                minimalis, manajemen tamu personal, QR Code, RSVP real-time,
+                dan data Anda yang terjaga keamanannya.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -179,18 +269,18 @@ export default function LandingPage() {
                 </div>
                 <div>
                   <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
-                    &lt; 1.2s
+                    Ringan
                   </p>
                   <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
-                    Optimal WA Browser
+                    Nyaman dibuka di WhatsApp
                   </p>
                 </div>
                 <div>
                   <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
-                    100% RLS
+                    Aman
                   </p>
                   <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
-                    Data Terisolasi
+                    Data Pribadi Terlindungi
                   </p>
                 </div>
               </div>
@@ -216,7 +306,7 @@ export default function LandingPage() {
                         Andi &amp; Sarah
                       </p>
                       <p className="mt-1 text-xs tracking-[0.18em] text-ivory/85">
-                        domain.com/andi-sarah
+                        eternalmoments.web.id/andi-sarah
                       </p>
                       <Link
                         href="/demo/eternal-classic"
@@ -329,7 +419,11 @@ export default function LandingPage() {
                         Live Preview
                       </Link>
                       <Link
-                        href={`/register?template=${tpl.slug}`}
+                        href={
+                          isLoggedIn
+                            ? `/dashboard/invitations/new?template=${tpl.slug}`
+                            : `/register?template=${tpl.slug}`
+                        }
                         className="btn-luxury flex-1 py-2.5 text-xs"
                       >
                         Pilih Tema
@@ -348,7 +442,7 @@ export default function LandingPage() {
         <div className="editorial-container">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-medium uppercase tracking-[0.26em] text-soft-gold-dark">
-              Commercial-Ready Architecture
+              Fitur Lengkap untuk Hari Istimewa
             </p>
             <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
               Dirancang untuk Pasangan &amp; Wedding Organizer Profesional
@@ -397,7 +491,10 @@ export default function LandingPage() {
               </p>
               <div className="mt-7 flex items-center gap-3 text-xs text-dark-brown-light">
                 <Lock className="h-4 w-4 text-soft-gold-dark" />
-                <span>Dilengkapi validasi server-side, rate limiting &amp; Supabase RLS</span>
+                <span>
+                  Data Anda terlindungi — setiap undangan hanya bisa diakses
+                  dan diubah oleh pemiliknya.
+                </span>
               </div>
             </div>
 
@@ -438,6 +535,10 @@ export default function LandingPage() {
             <p className="mt-3 text-sm leading-relaxed text-dark-brown-light sm:text-base">
               Pilih buat sendiri, terima beres dibuatkan admin, atau sewa aplikasi
               bulanan untuk buka jasa undangan digital Anda sendiri.
+            </p>
+            <p className="mx-auto mt-5 max-w-xl rounded-full border border-soft-gold/40 bg-white/80 px-5 py-2.5 text-xs leading-relaxed text-dark-brown-light shadow-sm sm:text-sm">
+              Coba gratis: daftar akun, buat 1 undangan sebagai draft —
+              publikasi &amp; link aktif setelah aktivasi paket.
             </p>
             <FloralDivider className="mt-6" />
           </div>
@@ -514,39 +615,31 @@ export default function LandingPage() {
                 </div>
 
                 <div className="mt-8 space-y-2.5">
-                  {pkg.ctaMode === "register" ? (
-                    <>
-                      <Link
-                        href="/register"
-                        className="btn-luxury w-full py-3 text-xs"
-                      >
-                        {pkg.ctaLabel}
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                      <a
-                        href={buildAdminWhatsAppUrl(pkg.waMessage)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-outline-luxury w-full py-2.5 text-xs"
-                      >
-                        Tanya Admin via WA
-                      </a>
-                    </>
-                  ) : (
-                    <a
-                      href={buildAdminWhatsAppUrl(pkg.waMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-medium tracking-wide transition ${
-                        pkg.highlighted
-                          ? "bg-soft-gold text-white hover:bg-soft-gold-dark"
-                          : "bg-dark-brown text-ivory hover:bg-dark-brown-deep"
-                      }`}
-                    >
-                      {pkg.ctaLabel}
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
-                  )}
+                  <OrderButton
+                    packageId={
+                      pkg.id as
+                        | "paket-mempelai"
+                        | "paket-vip"
+                        | "paket-partner"
+                    }
+                    isLoggedIn={isLoggedIn}
+                    label={ORDER_LABELS[pkg.id] ?? pkg.ctaLabel}
+                    className={
+                      pkg.highlighted
+                        ? "inline-flex w-full items-center justify-center gap-2 rounded-full bg-soft-gold px-6 py-3.5 text-xs font-medium tracking-wide text-white transition hover:bg-soft-gold-dark"
+                        : pkg.id === "paket-mempelai"
+                          ? "btn-luxury w-full py-3 text-xs"
+                          : "inline-flex w-full items-center justify-center gap-2 rounded-full bg-dark-brown px-6 py-3.5 text-xs font-medium tracking-wide text-ivory transition hover:bg-dark-brown-deep"
+                    }
+                  />
+                  <a
+                    href={buildAdminWhatsAppUrl(pkg.waMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline-luxury w-full py-2.5 text-xs"
+                  >
+                    Tanya Admin via WA
+                  </a>
                 </div>
               </div>
             ))}
@@ -569,6 +662,63 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-24 border-t border-champagne/70 bg-white/60 py-20 sm:py-24">
+        <div className="editorial-container">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.26em] text-soft-gold-dark">
+              Pertanyaan Umum
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
+              Sering Ditanyakan
+            </h2>
+            <FloralDivider className="mt-6" />
+          </div>
+
+          <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
+            {FAQ_ITEMS.map((item) => (
+              <div
+                key={item.q}
+                className="rounded-2xl border border-champagne/80 bg-white/90 p-6 shadow-card"
+              >
+                <h3 className="font-display text-lg font-medium text-dark-brown">
+                  {item.q}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-dark-brown-light">
+                  {item.a}
+                </p>
+              </div>
+            ))}
+            <div className="rounded-2xl border border-soft-gold/50 bg-champagne/25 p-6 shadow-card md:col-span-2">
+              <h3 className="font-display text-lg font-medium text-dark-brown">
+                Masih ada pertanyaan lain?
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-dark-brown-light">
+                Hubungi admin lewat WhatsApp{" "}
+                <a
+                  href={buildAdminWhatsAppUrl(
+                    "Halo Admin Eternal Moments, saya ingin konsultasi paket undangan digital."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-soft-gold-dark hover:underline"
+                >
+                  {ADMIN_WHATSAPP_DISPLAY}
+                </a>{" "}
+                atau email{" "}
+                <a
+                  href="mailto:yogihermawan0721@gmail.com"
+                  className="font-semibold text-soft-gold-dark hover:underline"
+                >
+                  yogihermawan0721@gmail.com
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <section className="py-20">
         <div className="editorial-container">
@@ -584,6 +734,8 @@ export default function LandingPage() {
               <p className="mt-4 text-sm leading-relaxed text-ivory/80 sm:text-base">
                 Daftar akun studio Anda, buat undangan multi-pasangan, dan publikasikan
                 dengan domain unik yang siap dibagikan ke seluruh tamu undangan.
+                Coba gratis dulu: buat 1 undangan sebagai draft — publikasi &amp;
+                link aktif setelah aktivasi paket.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <Link href="/register" className="btn-gold px-8 py-3.5">
@@ -602,30 +754,115 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Minimalist Footer */}
+      {/* Footer */}
       <footer className="border-t border-champagne/80 bg-ivory py-12">
-        <div className="editorial-container flex flex-col items-center justify-between gap-6 sm:flex-row">
-          <BrandLogo href="/" />
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-dark-brown-muted">
-            <Link href="/demo/eternal-classic" className="hover:text-dark-brown">
-              Eternal Classic
-            </Link>
-            <Link href="/demo/romantic-blossom" className="hover:text-dark-brown">
-              Romantic Blossom
-            </Link>
-            <Link href="/demo/modern-minimalist" className="hover:text-dark-brown">
-              Modern Minimalist
-            </Link>
-            <Link href="/login" className="hover:text-dark-brown">
-              Admin Login
-            </Link>
-            <Link href="/privacy-policy" className="hover:text-dark-brown">
-              Kebijakan Privasi
-            </Link>
+        <div className="editorial-container">
+          <div className="grid gap-10 md:grid-cols-3">
+            <div>
+              <BrandLogo href="/" />
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-dark-brown-light">
+                Undangan pernikahan digital premium — desain elegan, mudah dibuat,
+                dan siap dibagikan ke seluruh tamu undangan.
+              </p>
+              <p className="mt-4 text-sm text-dark-brown-light">
+                Email:{" "}
+                <a
+                  href="mailto:yogihermawan0721@gmail.com"
+                  className="font-semibold text-soft-gold-dark hover:underline"
+                >
+                  yogihermawan0721@gmail.com
+                </a>
+              </p>
+              <p className="mt-1.5 text-sm text-dark-brown-light">
+                WhatsApp:{" "}
+                <a
+                  href={buildAdminWhatsAppUrl(
+                    "Halo Admin Eternal Moments, saya ingin konsultasi paket undangan digital."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-soft-gold-dark hover:underline"
+                >
+                  {ADMIN_WHATSAPP_DISPLAY}
+                </a>
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-dark-brown">
+                Koleksi Tema
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-dark-brown-light">
+                {TEMPLATE_CATALOG.map((tpl) => (
+                  <li key={tpl.slug}>
+                    <Link
+                      href={`/demo/${tpl.slug}`}
+                      className="transition-colors hover:text-dark-brown"
+                    >
+                      {tpl.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-dark-brown">
+                Bantuan &amp; Legal
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-dark-brown-light">
+                <li>
+                  <a href="#faq" className="transition-colors hover:text-dark-brown">
+                    FAQ
+                  </a>
+                </li>
+                <li>
+                  <Link href="/terms" className="transition-colors hover:text-dark-brown">
+                    Syarat &amp; Ketentuan
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy"
+                    className="transition-colors hover:text-dark-brown"
+                  >
+                    Kebijakan Privasi
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/login" className="transition-colors hover:text-dark-brown">
+                    Admin Login
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href={buildAdminWhatsAppUrl(
+                      "Halo Admin Eternal Moments, saya ingin konsultasi paket undangan digital."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-dark-brown"
+                  >
+                    Konsultasi via WhatsApp
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <p className="text-xs text-dark-brown-muted">
-            © {new Date().getFullYear()} Eternal Moments. All rights reserved.
-          </p>
+
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-champagne/70 pt-6 sm:flex-row">
+            <p className="text-xs text-dark-brown-muted">
+              © {new Date().getFullYear()} Eternal Moments. All rights reserved.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-dark-brown-muted">
+              <Link href="/terms" className="hover:text-dark-brown">
+                Syarat &amp; Ketentuan
+              </Link>
+              <Link href="/privacy-policy" className="hover:text-dark-brown">
+                Kebijakan Privasi
+              </Link>
+            </div>
+          </div>
         </div>
       </footer>
     </div>

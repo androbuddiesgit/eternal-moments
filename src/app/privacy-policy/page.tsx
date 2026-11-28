@@ -4,6 +4,10 @@ import { ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/shared/Logo";
 import { FloralDivider } from "@/components/shared/FloralOrnaments";
 import { getSiteUrl } from "@/lib/utils";
+import {
+  ADMIN_WHATSAPP_DISPLAY,
+  buildAdminWhatsAppUrl,
+} from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi — Eternal Moments",
@@ -158,12 +162,14 @@ export default function PrivacyPolicyPage() {
             </a>{" "}
             atau WhatsApp{" "}
             <a
-              href="https://wa.me/628987678564"
+              href={buildAdminWhatsAppUrl(
+                "Halo Admin Eternal Moments, saya ingin bertanya tentang Kebijakan Privasi."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-soft-gold-dark hover:underline"
             >
-              0898-7678-564
+              {ADMIN_WHATSAPP_DISPLAY}
             </a>
             .
           </p>
@@ -180,6 +186,9 @@ export default function PrivacyPolicyPage() {
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-dark-brown-muted">
             <Link href="/privacy-policy" className="hover:text-dark-brown">
               Kebijakan Privasi
+            </Link>
+            <Link href="/terms" className="hover:text-dark-brown">
+              Syarat &amp; Ketentuan
             </Link>
             <Link href="/login" className="hover:text-dark-brown">
               Admin Login
