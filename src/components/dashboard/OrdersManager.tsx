@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { formatShortDate } from "@/lib/utils";
+import { useToast } from "@/components/dashboard/Toast";
 
 type OrderStatus = "pending" | "paid" | "cancelled";
 
@@ -49,22 +50,20 @@ export function OrdersManager() {
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<ConfirmOrderAction | null>(null);
-  const [feedback, setFeedback] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
 
   async function loadOrders() {
     setLoading(true);
-    setError(null);
     try {
       const res = await fetch("/api/dashboard/admin/orders");
       const payload = await res.json();
       if (!res.ok) {
-        setError(payload.error || "Gagal memuat daftar pesanan.");
+        toast.error(payload.error || "Gagal memuat daftar pesanan.");
         return;
       }
       setOrders(payload.orders || []);
     } catch {
-      setError("Gagal terhubung ke server.");
+      toast.error("Gagal terhubung ke server.");
     } finally {
       setLoading(false);
     }
@@ -76,8 +75,6 @@ export function OrdersManager() {
 
   async function runAction(action: ConfirmOrderAction) {
     setBusyId(action.orderId);
-    setFeedback(null);
-    setError(null);
     try {
       const res = await fetch("/api/dashboard/admin/orders", {
         method: "PATCH",
@@ -89,7 +86,7 @@ export function OrdersManager() {
       });
       const payload = await res.json();
       if (!res.ok) {
-        setError(payload.error || "Gagal memproses pesanan.");
+        toast.error(payload.error || "Gagal memproses pesanan.");
         return;
       }
       const updated = payload.order as AdminOrder;
@@ -104,13 +101,13 @@ export function OrdersManager() {
             : o
         )
       );
-      setFeedback(
+      toast.success(
         action.action === "mark_paid"
           ? `Berhasil: pesanan ${updated.package_name} ditandai lunas dan paket pengguna diaktifkan.`
           : `Berhasil: pesanan ${updated.package_name} dibatalkan.`
       );
     } catch {
-      setError("Gagal terhubung ke server.");
+      toast.error("Gagal terhubung ke server.");
     } finally {
       setBusyId(null);
       setConfirm(null);
@@ -141,17 +138,6 @@ export function OrdersManager() {
         </button>
       </div>
 
-      {feedback && (
-        <div className="mx-4 mt-4 flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{feedback}</span>
-        </div>
-      )}
-      {error && (
-        <div className="mx-4 mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
 
       {loading ? (
         <div className="flex items-center justify-center py-14 text-soft-gold">

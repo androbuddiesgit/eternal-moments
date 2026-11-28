@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import {
   BookHeart,
   CalendarClock,
-  CheckCircle2,
   ExternalLink,
   Gift,
   HeartHandshake,
@@ -30,6 +29,7 @@ import { createClient } from "@/lib/supabase/client";
 import { ImageUploadField } from "./ImageUploadField";
 import { slugSchema } from "@/lib/validation";
 import { cn, slugify } from "@/lib/utils";
+import { useToast } from "@/components/dashboard/Toast";
 
 interface WorkspaceProps {
   initialTab: string;
@@ -60,9 +60,7 @@ export function InvitationWorkspaceEditor({
   const router = useRouter();
   const [tab, setTab] = useState(initialTab);
   const [saving, setSaving] = useState(false);
-  const [toast, setToast] = useState<{ type: "ok" | "err"; text: string } | null>(
-    null
-  );
+  const toast = useToast();
 
   useEffect(() => {
     setTab(initialTab);
@@ -135,17 +133,13 @@ export function InvitationWorkspaceEditor({
     is_public: true,
   });
 
-  function showToast(type: "ok" | "err", text: string) {
-    setToast({ type, text });
-    setTimeout(() => setToast(null), 3500);
-  }
 
   // SAVE DETAILS
   async function saveDetails(e: React.FormEvent) {
     e.preventDefault();
     const slugCheck = slugSchema.safeParse(inv.slug);
     if (!slugCheck.success) {
-      showToast("err", slugCheck.error.issues[0]?.message || "Slug tidak valid.");
+      toast.error(slugCheck.error.issues[0]?.message || "Slug tidak valid.");
       return;
     }
 
@@ -181,14 +175,13 @@ export function InvitationWorkspaceEditor({
         .eq("id", inv.id);
 
       if (error) {
-        showToast(
-          "err",
+        toast.error(
           error.code === "23505"
             ? "Slug sudah dipakai undangan lain."
             : error.message
         );
       } else {
-        showToast("ok", "Detail undangan berhasil disimpan.");
+        toast.success("Detail undangan berhasil disimpan.");
         router.refresh();
       }
     } finally {
@@ -222,9 +215,9 @@ export function InvitationWorkspaceEditor({
       );
 
       if (error) {
-        showToast("err", error.message);
+        toast.error(error.message);
       } else {
-        showToast("ok", "Profil kedua mempelai berhasil disimpan.");
+        toast.success("Profil kedua mempelai berhasil disimpan.");
         router.refresh();
       }
     } finally {
@@ -254,7 +247,7 @@ export function InvitationWorkspaceEditor({
         .single();
 
       if (error) {
-        showToast("err", error.message);
+        toast.error(error.message);
       } else if (data) {
         setStories((prev) => [...prev, data as LoveStory]);
         setNewStory({
@@ -264,7 +257,7 @@ export function InvitationWorkspaceEditor({
           description: "",
           photo_url: "",
         });
-        showToast("ok", "Bab kisah cinta berhasil ditambahkan.");
+        toast.success("Bab kisah cinta berhasil ditambahkan.");
       }
     } finally {
       setSaving(false);
@@ -286,8 +279,8 @@ export function InvitationWorkspaceEditor({
         })
         .eq("id", story.id);
 
-      if (error) showToast("err", error.message);
-      else showToast("ok", `Bab "${story.title}" diperbarui.`);
+      if (error) toast.error(error.message);
+      else toast.success(`Bab "${story.title}" diperbarui.`);
     } finally {
       setSaving(false);
     }
@@ -298,7 +291,7 @@ export function InvitationWorkspaceEditor({
     const { error } = await supabase.from("love_stories").delete().eq("id", id);
     if (!error) {
       setStories((prev) => prev.filter((s) => s.id !== id));
-      showToast("ok", "Kisah cinta dihapus.");
+      toast.success("Kisah cinta dihapus.");
     }
   }
 
@@ -322,11 +315,11 @@ export function InvitationWorkspaceEditor({
         .single();
 
       if (error) {
-        showToast("err", error.message);
+        toast.error(error.message);
       } else if (data) {
         setGallery((prev) => [...prev, data as GalleryImage]);
         setNewGallery({ image_url: "", caption: "" });
-        showToast("ok", "Foto berhasil ditambahkan ke galeri.");
+        toast.success("Foto berhasil ditambahkan ke galeri.");
       }
     } finally {
       setSaving(false);
@@ -341,7 +334,7 @@ export function InvitationWorkspaceEditor({
       .eq("id", id);
     if (!error) {
       setGallery((prev) => prev.filter((g) => g.id !== id));
-      showToast("ok", "Foto dihapus dari galeri.");
+      toast.success("Foto dihapus dari galeri.");
     }
   }
 
@@ -366,7 +359,7 @@ export function InvitationWorkspaceEditor({
         .single();
 
       if (error) {
-        showToast("err", error.message);
+        toast.error(error.message);
       } else if (data) {
         setEvents((prev) => [...prev, data as WeddingEvent]);
         setNewEvent({
@@ -381,7 +374,7 @@ export function InvitationWorkspaceEditor({
           maps_url: "",
           dress_code: "",
         });
-        showToast("ok", "Acara pernikahan ditambahkan.");
+        toast.success("Acara pernikahan ditambahkan.");
       }
     } finally {
       setSaving(false);
@@ -408,8 +401,8 @@ export function InvitationWorkspaceEditor({
         })
         .eq("id", evt.id);
 
-      if (error) showToast("err", error.message);
-      else showToast("ok", `Acara "${evt.title}" diperbarui.`);
+      if (error) toast.error(error.message);
+      else toast.success(`Acara "${evt.title}" diperbarui.`);
     } finally {
       setSaving(false);
     }
@@ -423,7 +416,7 @@ export function InvitationWorkspaceEditor({
       .eq("id", id);
     if (!error) {
       setEvents((prev) => prev.filter((e) => e.id !== id));
-      showToast("ok", "Acara dihapus.");
+      toast.success("Acara dihapus.");
     }
   }
 
@@ -452,7 +445,7 @@ export function InvitationWorkspaceEditor({
         .single();
 
       if (error) {
-        showToast("err", error.message);
+        toast.error(error.message);
       } else if (data) {
         setGifts((prev) => [...prev, data as WeddingGift]);
         setNewGift({
@@ -465,7 +458,7 @@ export function InvitationWorkspaceEditor({
           notes: "",
           is_public: true,
         });
-        showToast("ok", "Informasi Wedding Gift ditambahkan.");
+        toast.success("Informasi Wedding Gift ditambahkan.");
       }
     } finally {
       setSaving(false);
@@ -484,8 +477,7 @@ export function InvitationWorkspaceEditor({
       setGifts((prev) =>
         prev.map((g) => (g.id === gift.id ? { ...g, is_public: nextPublic } : g))
       );
-      showToast(
-        "ok",
+      toast.success(
         nextPublic ? "Hadiah ditampilkan di publik." : "Hadiah disembunyikan dari publik."
       );
     }
@@ -499,7 +491,7 @@ export function InvitationWorkspaceEditor({
       .eq("id", id);
     if (!error) {
       setGifts((prev) => prev.filter((g) => g.id !== id));
-      showToast("ok", "Data hadiah dihapus.");
+      toast.success("Data hadiah dihapus.");
     }
   }
 
@@ -531,20 +523,6 @@ export function InvitationWorkspaceEditor({
         </div>
       </div>
 
-      {/* Toast Notification */}
-      {toast && (
-        <div
-          className={cn(
-            "flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm",
-            toast.type === "ok"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-red-200 bg-red-50 text-red-700"
-          )}
-        >
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{toast.text}</span>
-        </div>
-      )}
 
       {/* Horizontal Tab Bar */}
       <div className="flex gap-2 overflow-x-auto pb-1">

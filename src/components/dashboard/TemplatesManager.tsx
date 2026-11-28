@@ -7,6 +7,7 @@ import { Check, Eye, Loader2, RefreshCw } from "lucide-react";
 import type { Invitation, InvitationTemplate } from "@/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { useToast } from "@/components/dashboard/Toast";
 
 export function TemplatesManager({
   invitations,
@@ -24,19 +25,17 @@ export function TemplatesManager({
   );
   const [savingSlug, setSavingSlug] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const toast = useToast();
 
   function handleInvitationChange(id: string) {
     setSelectedInvId(id);
     const inv = invitations.find((i) => i.id === id);
     setActiveTemplateId(inv?.template_id || "");
-    setFeedback(null);
   }
 
   async function applyTemplate(tpl: InvitationTemplate) {
     if (!selectedInvId || !isSupabaseConfigured()) return;
     setSavingSlug(tpl.slug);
-    setFeedback(null);
     try {
       const supabase = createClient();
       const { data: dbTpl } = await supabase
@@ -50,7 +49,7 @@ export function TemplatesManager({
       // UUID — using it as `template_id` fails with an opaque Postgres
       // error. Abort with a clear message instead.
       if (!dbTpl?.id) {
-        setFeedback(
+        toast.error(
           isAdmin
             ? `Template "${tpl.name}" belum tersinkron ke database. Klik "Sync Template" terlebih dahulu.`
             : `Template "${tpl.name}" belum tersinkron ke database. Minta admin untuk menyinkronkan template.`
@@ -66,10 +65,10 @@ export function TemplatesManager({
 
       if (!error) {
         setActiveTemplateId(targetTemplateId);
-        setFeedback(`Tema "${tpl.name}" berhasil diterapkan!`);
+        toast.success(`Tema "${tpl.name}" berhasil diterapkan!`);
         router.refresh();
       } else {
-        setFeedback("Gagal menerapkan tema. Coba lagi.");
+        toast.error("Gagal menerapkan tema. Coba lagi.");
       }
     } finally {
       setSavingSlug(null);
@@ -78,22 +77,21 @@ export function TemplatesManager({
 
   async function syncTemplatesNow() {
     setSyncing(true);
-    setFeedback(null);
     try {
       const res = await fetch("/api/dashboard/admin/templates/sync", {
         method: "POST",
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setFeedback(data?.error || "Gagal sinkronisasi template.");
+        toast.error(data?.error || "Gagal sinkronisasi template.");
       } else {
-        setFeedback(
+        toast.success(
           `Template berhasil disinkronkan (${data.synced ?? 0} template).`
         );
         router.refresh();
       }
     } catch {
-      setFeedback("Gagal sinkronisasi template.");
+      toast.error("Gagal sinkronisasi template.");
     } finally {
       setSyncing(false);
     }
@@ -150,11 +148,6 @@ export function TemplatesManager({
         </div>
       </div>
 
-      {feedback && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          {feedback}
-        </div>
-      )}
 
       {invitations.length === 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">

@@ -19,6 +19,7 @@ import {
 import type { Guest, Invitation } from "@/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { buildWhatsAppShareUrl, downloadCsv, getSiteUrl } from "@/lib/utils";
+import { useToast } from "@/components/dashboard/Toast";
 
 export function GuestsManager({
   invitations,
@@ -39,7 +40,7 @@ export function GuestsManager({
   const [maxGuests, setMaxGuests] = useState(2);
   const [saving, setSaving] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
+  const toast = useToast();
   const [qrModal, setQrModal] = useState<{
     guestName: string;
     url: string;
@@ -70,7 +71,6 @@ export function GuestsManager({
     if (!selectedInvId || !name.trim()) return;
 
     setSaving(true);
-    setMessage(null);
     try {
       const res = await fetch("/api/dashboard/guests", {
         method: "POST",
@@ -85,14 +85,14 @@ export function GuestsManager({
       });
       const payload = await res.json();
       if (!res.ok) {
-        setMessage(payload.error || "Gagal menambah tamu.");
+        toast.error(payload.error || "Gagal menambah tamu.");
         return;
       }
       setGuests((prev) => [...(payload.guests as Guest[]), ...prev]);
       setName("");
       setPhone("");
       setGroupName("");
-      setMessage("Tamu berhasil ditambahkan beserta URL personal & QR Code.");
+      toast.success("Tamu berhasil ditambahkan beserta URL personal & QR Code.");
     } finally {
       setSaving(false);
     }
@@ -103,7 +103,6 @@ export function GuestsManager({
     if (!file || !selectedInvId) return;
 
     setSaving(true);
-    setMessage(null);
     try {
       const text = await file.text();
       const lines = text
@@ -128,7 +127,7 @@ export function GuestsManager({
         .filter((g) => g.name.length >= 2);
 
       if (parsedGuests.length === 0) {
-        setMessage("Tidak ada baris tamu valid ditemukan di CSV.");
+        toast.error("Tidak ada baris tamu valid ditemukan di CSV.");
         return;
       }
 
@@ -142,12 +141,12 @@ export function GuestsManager({
       });
       const payload = await res.json();
       if (!res.ok) {
-        setMessage(payload.error || "Gagal mengimpor CSV.");
+        toast.error(payload.error || "Gagal mengimpor CSV.");
         return;
       }
 
       setGuests((prev) => [...(payload.guests as Guest[]), ...prev]);
-      setMessage(`${payload.guests.length} tamu berhasil diimpor dari CSV.`);
+      toast.success(`${payload.guests.length} tamu berhasil diimpor dari CSV.`);
     } finally {
       setSaving(false);
       if (csvInputRef.current) csvInputRef.current.value = "";
@@ -213,9 +212,9 @@ export function GuestsManager({
           prev.map((g) => (g.id === editingGuest.id ? editingGuest : g))
         );
         setEditingGuest(null);
-        setMessage("Data tamu berhasil diperbarui.");
+        toast.success("Data tamu berhasil diperbarui.");
       } else {
-        setMessage(error.message);
+        toast.error(error.message);
       }
     } finally {
       setSavingEdit(false);
@@ -346,9 +345,6 @@ export function GuestsManager({
                 Tambah Tamu
               </button>
             </div>
-            {message && (
-              <p className="text-xs font-medium text-soft-gold-dark">{message}</p>
-            )}
           </form>
 
           {/* Search & Table */}

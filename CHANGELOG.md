@@ -6,6 +6,17 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.6.3] — 2026-11-28
+
+Navigasi dashboard terasa instan + popup toast untuk semua aksi simpan.
+
+### Fixed
+- **Navigasi antar menu dashboard kini tampil instan**: tambah `loading.tsx` (skeleton) di segmen dashboard — sebelumnya tiap pindah menu menunggu seluruh fetch server tanpa umpan balik visual sama sekali, sehingga terasa macet. Skeleton ini juga membuat prefetch Link bekerja (sebelumnya prefetch route dinamis tidak membawa apa-apa).
+- **Popup toast untuk semua aksi simpan**: sistem toast global baru (`Toast.tsx`, provider di DashboardShell, fixed kanan-bawah, auto-hilang 4,5 detik, bisa ditutup manual) menggantikan semua banner inline di atas form yang mengharuskan scroll ke atas: editor undangan, Super Admin Panel (aktivasi paket / hapus user), Pesanan Masuk (tandai lunas / batal), Guest Management (tambah / impor / ubah), Template Settings (terapkan / sync), Account Settings (profil + kata sandi). Sukses hijau, gagal merah — teks pesannya sama seperti sebelumnya.
+- Catatan diagnosis: query daftar user admin sudah paralel + kolom eksplisit sejak audit (tidak ada N+1) — bukan itu penyebab lambatnya; penyebabnya murni tidak ada loading state.
+
+---
+
 ## [1.6.2] — 2026-11-28
 
 Footer tema ringkas + jumlah tema dinamis (tidak lagi hardcode "9").

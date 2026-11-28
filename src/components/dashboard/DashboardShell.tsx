@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/Logo";
 import { NotificationBell } from "@/components/dashboard/NotificationBell";
+import { ToastProvider } from "@/components/dashboard/Toast";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
@@ -359,7 +360,8 @@ export function DashboardShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-ivory">
+    <ToastProvider>
+      <div className="flex min-h-screen bg-ivory">
       {/* Desktop Sidebar */}
       <aside className="hidden shrink-0 lg:block lg:w-72">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
@@ -415,6 +417,7 @@ export function DashboardShell({
           <div className="mx-auto max-w-6xl">{children}</div>
         </main>
       </div>
-    </div>
+      </div>
+    </ToastProvider>
   );
 }

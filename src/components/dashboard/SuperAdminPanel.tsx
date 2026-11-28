@@ -19,6 +19,7 @@ import {
 import type { PlanType, Profile } from "@/types/database";
 import { getPlanLabel, getRemainingDays } from "@/lib/plans";
 import { formatShortDate } from "@/lib/utils";
+import { useToast } from "@/components/dashboard/Toast";
 
 interface AdminUserInvitation {
   id: string;
@@ -63,8 +64,7 @@ export function SuperAdminPanel() {
   const [planFilter, setPlanFilter] = useState<PlanType | "all">("all");
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [expiryDates, setExpiryDates] = useState<Record<string, string>>({});
-  const [feedback, setFeedback] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<ConfirmAction | null>(
@@ -74,12 +74,11 @@ export function SuperAdminPanel() {
 
   async function loadUsers() {
     setLoading(true);
-    setError(null);
     try {
       const res = await fetch("/api/dashboard/admin/users");
       const payload = await res.json();
       if (!res.ok) {
-        setError(payload.error || "Gagal memuat data pengguna.");
+        toast.error(payload.error || "Gagal memuat data pengguna.");
         return;
       }
       setUsers(payload.users || []);
@@ -90,7 +89,7 @@ export function SuperAdminPanel() {
       );
       setCurrentUserId(payload.currentUserId ?? null);
     } catch {
-      setError("Gagal terhubung ke server.");
+      toast.error("Gagal terhubung ke server.");
     } finally {
       setLoading(false);
     }
@@ -126,8 +125,6 @@ export function SuperAdminPanel() {
     label: string;
   }) {
     setBusyId(params.userId);
-    setFeedback(null);
-    setError(null);
     try {
       const res = await fetch("/api/dashboard/admin/users", {
         method: "PATCH",
@@ -144,7 +141,7 @@ export function SuperAdminPanel() {
       });
       const payload = await res.json();
       if (!res.ok) {
-        setError(payload.error || "Gagal memperbarui paket.");
+        toast.error(payload.error || "Gagal memperbarui paket.");
         return;
       }
       setUsers((prev) =>
@@ -152,9 +149,9 @@ export function SuperAdminPanel() {
           u.id === params.userId ? { ...u, ...payload.profile } : u
         )
       );
-      setFeedback(`Berhasil: ${params.label}`);
+      toast.success(`Berhasil: ${params.label}`);
     } catch {
-      setError("Gagal terhubung ke server.");
+      toast.error("Gagal terhubung ke server.");
     } finally {
       setBusyId(null);
       setConfirmAction(null);
@@ -163,8 +160,6 @@ export function SuperAdminPanel() {
 
   async function deleteUser(user: AdminUserRow) {
     setBusyId(user.id);
-    setFeedback(null);
-    setError(null);
     try {
       const res = await fetch("/api/dashboard/admin/users", {
         method: "DELETE",
@@ -173,16 +168,16 @@ export function SuperAdminPanel() {
       });
       const payload = await res.json();
       if (!res.ok) {
-        setError(payload.error || "Gagal menghapus pengguna.");
+        toast.error(payload.error || "Gagal menghapus pengguna.");
         return;
       }
       setUsers((prev) => prev.filter((u) => u.id !== user.id));
       setTotal((prev) => (prev === null ? null : Math.max(0, prev - 1)));
-      setFeedback(
+      toast.success(
         `Berhasil: akun ${user.email} beserta semua undangannya telah dihapus permanen.`
       );
     } catch {
-      setError("Gagal terhubung ke server.");
+      toast.error("Gagal terhubung ke server.");
     } finally {
       setBusyId(null);
       setConfirmDeleteId(null);
@@ -263,18 +258,6 @@ export function SuperAdminPanel() {
         </button>
       </div>
 
-      {feedback && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{feedback}</span>
-        </div>
-      )}
-
-      {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
 
       <div className="editorial-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-champagne/70 p-4">

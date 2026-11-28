@@ -1,33 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Save, Shield } from "lucide-react";
+import { Loader2, Save, Shield } from "lucide-react";
 import type { Profile } from "@/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { useToast } from "@/components/dashboard/Toast";
 
-type StatusMsg = { kind: "success" | "error"; text: string } | null;
-
-function StatusBanner({ msg }: { msg: StatusMsg }) {
-  if (!msg) return null;
-  const isError = msg.kind === "error";
-  return (
-    <div
-      className={`flex items-start gap-2 rounded-2xl border px-4 py-3 text-sm ${
-        isError
-          ? "border-red-200 bg-red-50 text-red-700"
-          : "border-emerald-200 bg-emerald-50 text-emerald-800"
-      }`}
-    >
-      {isError ? (
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-      ) : (
-        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-      )}
-      <span>{msg.text}</span>
-    </div>
-  );
-}
 
 export function AccountSettingsForm({
   profile,
@@ -44,8 +23,7 @@ export function AccountSettingsForm({
   const [confirmPassword, setConfirmPassword] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
-  const [profileMsg, setProfileMsg] = useState<StatusMsg>(null);
-  const [passwordMsg, setPasswordMsg] = useState<StatusMsg>(null);
+  const toast = useToast();
 
   const canWhiteLabel =
     profile?.plan_type === "agency" || profile?.role === "super_admin";
@@ -54,7 +32,6 @@ export function AccountSettingsForm({
     e.preventDefault();
     if (!isSupabaseConfigured() || !profile) return;
     setSavingProfile(true);
-    setProfileMsg(null);
     try {
       const supabase = createClient();
       const { error } = await supabase
@@ -68,11 +45,8 @@ export function AccountSettingsForm({
         })
         .eq("id", profile.id);
 
-      setProfileMsg(
-        error
-          ? { kind: "error", text: error.message }
-          : { kind: "success", text: "Profil akun berhasil diperbarui." }
-      );
+      if (error) toast.error(error.message);
+      else toast.success("Profil akun berhasil diperbarui.");
     } finally {
       setSavingProfile(false);
     }
@@ -80,29 +54,19 @@ export function AccountSettingsForm({
 
   async function handleUpdatePassword(e: React.FormEvent) {
     e.preventDefault();
-    setPasswordMsg(null);
 
     if (!isSupabaseConfigured() || !profile?.email) {
-      setPasswordMsg({
-        kind: "error",
-        text: "Supabase belum dikonfigurasi.",
-      });
+      toast.error("Supabase belum dikonfigurasi.");
       return;
     }
 
     if (newPassword.length < 8) {
-      setPasswordMsg({
-        kind: "error",
-        text: "Kata sandi baru minimal 8 karakter.",
-      });
+      toast.error("Kata sandi baru minimal 8 karakter.");
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      setPasswordMsg({
-        kind: "error",
-        text: "Konfirmasi kata sandi tidak cocok dengan kata sandi baru Anda.",
-      });
+      toast.error("Konfirmasi kata sandi tidak cocok dengan kata sandi baru Anda.");
       return;
     }
 
@@ -118,10 +82,7 @@ export function AccountSettingsForm({
       });
 
       if (reauthError) {
-        setPasswordMsg({
-          kind: "error",
-          text: "Kata sandi saat ini salah. Periksa kembali dan coba lagi.",
-        });
+        toast.error("Kata sandi saat ini salah. Periksa kembali dan coba lagi.");
         return;
       }
 
@@ -130,17 +91,14 @@ export function AccountSettingsForm({
       });
 
       if (error) {
-        setPasswordMsg({ kind: "error", text: error.message });
+        toast.error(error.message);
         return;
       }
 
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-      setPasswordMsg({
-        kind: "success",
-        text: "Kata sandi berhasil diperbarui.",
-      });
+      toast.success("Kata sandi berhasil diperbarui.");
     } finally {
       setSavingPassword(false);
     }
@@ -161,7 +119,6 @@ export function AccountSettingsForm({
         <h2 className="font-display text-xl font-medium text-dark-brown">
           Informasi Profil
         </h2>
-        <StatusBanner msg={profileMsg} />
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label-luxury">Email Akun</label>
@@ -230,7 +187,6 @@ export function AccountSettingsForm({
             Keamanan Kata Sandi
           </h2>
         </div>
-        <StatusBanner msg={passwordMsg} />
         <div>
           <label className="label-luxury">Kata Sandi Saat Ini</label>
           <input
