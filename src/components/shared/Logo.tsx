@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -16,13 +17,18 @@ export function BrandLogo({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <span
         className={cn(
-          "flex h-9 w-9 items-center justify-center rounded-full border text-sm font-display tracking-wider transition-colors",
-          light
-            ? "border-champagne/40 bg-white/10 text-ivory"
-            : "border-soft-gold/50 bg-champagne/30 text-dark-brown"
+          "relative h-9 w-9 shrink-0 overflow-hidden rounded-full border transition-colors",
+          light ? "border-champagne/40" : "border-soft-gold/50"
         )}
       >
-        EM
+        <Image
+          src="/logo.png"
+          alt="Eternal Moments"
+          fill
+          sizes="36px"
+          priority
+          className="object-cover"
+        />
       </span>
       {!compact && (
         <span className="flex flex-col leading-none">
