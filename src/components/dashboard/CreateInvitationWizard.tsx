@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
-import type { InvitationTemplate, TemplateSlug } from "@/types/database";
+import type { InvitationTemplate, PlanType, TemplateSlug } from "@/types/database";
 import { TEMPLATE_SLUGS } from "@/lib/templates";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -14,13 +14,18 @@ import { slugify } from "@/lib/utils";
 export function CreateInvitationWizard({
   templates,
   eligibility,
+  planType,
   userEmail,
 }: {
   templates: InvitationTemplate[];
   eligibility?: { allowed: boolean; reason?: string; limit: number };
+  planType?: PlanType;
   userEmail?: string;
 }) {
   const router = useRouter();
+  // Trial/Draft accounts may build an invitation but it stays a draft until
+  // the admin activates a package (the DB trigger enforces the same rule).
+  const isTrial = planType === "free";
   const [groomName, setGroomName] = useState("");
   const [groomFullName, setGroomFullName] = useState("");
   const [brideName, setBrideName] = useState("");
@@ -140,8 +145,8 @@ export function CreateInvitationWizard({
           template_id: tplRow?.id ?? null,
           slug: parsed.data.slug,
           title: parsed.data.title,
-          status: "published",
-          is_active: true,
+          status: isTrial ? "draft" : "published",
+          is_active: !isTrial,
           wedding_date: weddingIso,
           opening_quote:
             "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.",
@@ -283,6 +288,28 @@ export function CreateInvitationWizard({
           Lengkapi informasi dasar mempelai, tentukan slug URL unik, dan pilih tema editorial.
         </p>
       </div>
+
+      {isTrial && (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            Akun Trial — undangan yang Anda buat tersimpan sebagai{" "}
+            <strong>draft</strong> dan belum bisa dipublikasikan. Hubungi Admin
+            via{" "}
+            <a
+              href={buildAdminWhatsAppUrl(
+                `Halo Admin Eternal Moments, saya (${userEmail || ""}) ingin mengaktifkan Paket Mempelai Mandiri (Rp 49.000) agar undangan saya bisa dipublikasikan.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium underline"
+            >
+              WhatsApp
+            </a>{" "}
+            untuk mengaktifkan paket.
+          </span>
+        </div>
+      )}
 
       {error && (
         <div className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

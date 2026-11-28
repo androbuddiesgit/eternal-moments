@@ -117,6 +117,19 @@ export function getRemainingDays(isoDate: string | null | undefined): number | n
   return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
 }
 
+/**
+ * TRUE when the profile has a set expiry date that is in the past.
+ * NULL subscription_ends_at means NO expiry is enforced — this is the
+ * grandfathering rule: users activated before the expiry fix (whose expiry
+ * is NULL) keep working with no time limit. super_admin is exempt.
+ */
+export function isPackageExpired(profile: Profile | null): boolean {
+  if (!profile || profile.role === "super_admin") return false;
+  if (!profile.subscription_ends_at) return false;
+  const remaining = getRemainingDays(profile.subscription_ends_at);
+  return remaining !== null && remaining < 0;
+}
+
 export function evaluateCreationEligibility(
   profile: Profile | null,
   currentInvitationCount: number
@@ -137,16 +150,16 @@ export function evaluateCreationEligibility(
       ? 999
       : 1;
 
-  if (plan === "agency" && profile.subscription_ends_at) {
-    const remaining = getRemainingDays(profile.subscription_ends_at);
-    if (remaining !== null && remaining < 0) {
-      return {
-        allowed: false,
-        limit,
-        reason:
-          "Masa aktif langganan Partner Jasa Anda telah berakhir. Silakan perpanjang bulanan via WhatsApp Admin untuk membuat undangan baru.",
-      };
-    }
+  // Expiry is enforced for EVERY plan with a set expiry date (Mempelai,
+  // VIP, Partner alike). NULL expiry = no expiry enforced (grandfathered).
+  // NOTE: 'free' (Trial) users are NOT blocked here — they may create 1
+  // draft; publishing is gated separately (DB trigger + dashboard UI).
+  if (isPackageExpired(profile)) {
+    return {
+      allowed: false,
+      limit,
+      reason: `Masa aktif ${getPlanLabel(profile)} Anda telah berakhir. Silakan perpanjang via WhatsApp Admin untuk membuat undangan baru.`,
+    };
   }
 
   if (currentInvitationCount >= limit) {

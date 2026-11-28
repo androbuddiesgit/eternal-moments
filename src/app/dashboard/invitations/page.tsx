@@ -5,5 +5,10 @@ export const dynamic = "force-dynamic";
 
 export default async function MyInvitationsPage() {
   const ctx = await getAuthenticatedDashboardContext();
-  return <InvitationsManager initialInvitations={ctx.invitations} />;
+  return (
+    <InvitationsManager
+      initialInvitations={ctx.invitations}
+      planType={ctx.profile?.plan_type ?? "free"}
+    />
+  );
 }

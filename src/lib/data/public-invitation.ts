@@ -94,6 +94,24 @@ const loadPublicInvitationCached = cache(
     }
 
     const invitation = invRow as unknown as Invitation;
+
+    // Package expiry: hide the invitation when the owner's package has
+    // expired. NULL expiry = no expiry enforced (grandfathered users keep
+    // working). The RPC is SECURITY DEFINER because anon users cannot read
+    // profiles. If the RPC does not exist yet (migration 0009 not run),
+    // fail open so the page keeps working.
+    try {
+      const { data: expired, error: expiredError } = await supabase.rpc(
+        "is_invitation_expired",
+        { p_invitation_id: invitation.id }
+      );
+      if (!expiredError && expired === true) {
+        return null;
+      }
+    } catch {
+      // RPC unavailable — proceed as before.
+    }
+
     const templateSlug = normalizeTemplateSlug(invitation.template?.slug);
 
     // Run ALL section queries + guest token RPC in parallel to minimize TTFB

@@ -270,14 +270,19 @@ export function DashboardShell({
             {invitations.length}/{profile?.role === "super_admin" ? "∞" : profile?.invitation_limit ?? 1}
           </span>
         </div>
-        {profile?.plan_type === "agency" && profile?.subscription_ends_at && (
+        {profile?.subscription_ends_at && profile?.role !== "super_admin" && (
           <p className="mt-1 text-[10px] text-dark-brown-muted">
             {(() => {
               const d = getRemainingDays(profile.subscription_ends_at);
               return d !== null && d < 0
-                ? "Langganan berakhir — perpanjang sekarang"
+                ? "Masa aktif berakhir — perpanjang sekarang"
                 : `Aktif ${d} hari lagi`;
             })()}
+          </p>
+        )}
+        {profile?.plan_type === "free" && profile?.role !== "super_admin" && (
+          <p className="mt-1 text-[10px] text-dark-brown-muted">
+            Akun Trial — undangan hanya tersimpan sebagai draft.
           </p>
         )}
         {profile?.role !== "super_admin" && (

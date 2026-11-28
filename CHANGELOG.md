@@ -6,6 +6,19 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.5.3] — 2026-11-28
+
+### Fixed
+- **Celah paket ditutup — pendaftar baru kini Trial/Draft**: sebelumnya pendaftar langsung otomatis dapat plan `personal` (Mempelai, 1 undangan) dan bisa publish tanpa bayar, karena `handle_new_user()` tidak set `plan_type` dan default kolomnya `personal`. Kini migrasi `0009_trial_draft_and_expiry.sql` mengubah default kolom jadi `free` dan trigger signup menulis `plan_type='free'` secara eksplisit. Akun Trial boleh membuat 1 draft, tapi publish diblokir (trigger `invitations_enforce_publish` + tombol publish nonaktif di dashboard + banner penjelasan). **Baris yang sudah ada tidak diubah** — pengguna lama tetap di paketnya masing-masing.
+- **Masa aktif paket kini ditegakkan**: "Aktif 6 bulan" sebelumnya hanya teks di kartu harga. Kini `evaluateCreationEligibility` + trigger `enforce_invitation_quota` memblokir pembuatan undangan baru bila `subscription_ends_at` sudah lewat — untuk SEMUA paket (Mempelai, VIP, Partner), bukan cuma agency. Halaman undangan publik menyembunyikan undangan yang kedaluwarsa (RPC `is_invitation_expired`, fail-open bila migrasi belum dijalankan). `NULL subscription_ends_at` = tidak ada kadaluarsa (grandfathering: pengguna yang diaktifkan sebelum perbaikan ini, yang expiry-nya NULL, tetap jalan tanpa batas waktu).
+- **Aktivasi admin kini memberi tanggal kadaluarsa nyata**: tombol Mempelai → +180 hari (dulu `clearExpiry`), VIP → +365 hari (dulu `clearExpiry`), Partner tetap +30 hari. Route PATCH admin sudah mendukung `extendDays` (basis = max(expiry lama yang masih berlaku, sekarang) + hari).
+- **Sisa masa aktif tampil di sidebar dashboard** untuk semua paket yang punya tanggal kadaluarsa (sebelumnya hanya agency); akun Trial menampilkan catatan draft-only.
+
+### Notes
+- **Migrasi 0009 harus dijalankan di Supabase SQL Editor** (seperti 0007/0008) agar aturan server-side (default `free`, trigger kuota + publish, RPC `is_invitation_expired`) aktif. Kode aplikasi aman di-deploy duluan: halaman publik fail-open bila RPC belum ada, dan tombol admin baru memakai `extendDays` yang sudah didukung route PATCH lama.
+
+---
+
 ## [1.5.2] — 2026-11-28
 
 ### Added

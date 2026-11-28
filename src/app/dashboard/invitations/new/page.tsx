@@ -22,6 +22,7 @@ export default async function CreateInvitationPage() {
     <CreateInvitationWizard
       templates={templates}
       eligibility={eligibility}
+      planType={ctx.profile?.plan_type ?? "free"}
       userEmail={ctx.profile?.email || ""}
     />
   );

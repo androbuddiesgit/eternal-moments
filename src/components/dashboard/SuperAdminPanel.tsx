@@ -228,8 +228,8 @@ export function SuperAdminPanel() {
                                 userId: u.id,
                                 planType: "personal",
                                 invitationLimit: 1,
-                                clearExpiry: true,
-                                label: `${u.email} diaktifkan ke Paket Mempelai (1 undangan)`,
+                                extendDays: 180,
+                                label: `${u.email} diaktifkan ke Paket Mempelai (1 undangan, aktif 6 bulan)`,
                               })
                             }
                             className="inline-flex items-center gap-1 rounded-lg border border-champagne bg-white px-2.5 py-1.5 text-[11px] font-medium text-dark-brown hover:border-soft-gold disabled:opacity-40"
@@ -246,8 +246,8 @@ export function SuperAdminPanel() {
                                 userId: u.id,
                                 planType: "vip",
                                 invitationLimit: 1,
-                                clearExpiry: true,
-                                label: `${u.email} diaktifkan ke Paket VIP Terima Beres`,
+                                extendDays: 365,
+                                label: `${u.email} diaktifkan ke Paket VIP Terima Beres (aktif 12 bulan)`,
                               })
                             }
                             className="inline-flex items-center gap-1 rounded-lg border border-dusty-rose/60 bg-dusty-rose-soft/60 px-2.5 py-1.5 text-[11px] font-medium text-dark-brown hover:bg-dusty-rose-soft disabled:opacity-40"

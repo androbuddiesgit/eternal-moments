@@ -14,20 +14,26 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
-import type { Invitation } from "@/types/database";
+import type { Invitation, PlanType } from "@/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { formatShortDate, getSiteUrl } from "@/lib/utils";
 
 export function InvitationsManager({
   initialInvitations,
+  planType,
 }: {
   initialInvitations: Invitation[];
+  planType?: PlanType;
 }) {
   const router = useRouter();
   const [invitations, setInvitations] =
     useState<Invitation[]>(initialInvitations);
   const [query, setQuery] = useState("");
+  const [publishError, setPublishError] = useState<string | null>(null);
+  // Trial/Draft accounts cannot publish — the DB trigger enforces the same
+  // rule server-side; this only disables the button up front.
+  const isTrial = planType === "free";
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -51,6 +57,7 @@ export function InvitationsManager({
   async function togglePublish(inv: Invitation) {
     if (!isSupabaseConfigured()) return;
     setBusyId(inv.id);
+    setPublishError(null);
     try {
       const supabase = createClient();
       const nextActive = !(inv.is_active && inv.status === "published");
@@ -61,16 +68,21 @@ export function InvitationsManager({
         .update({ is_active: nextActive, status: nextStatus })
         .eq("id", inv.id);
 
-      if (!error) {
-        setInvitations((prev) =>
-          prev.map((item) =>
-            item.id === inv.id
-              ? { ...item, is_active: nextActive, status: nextStatus }
-              : item
-          )
-        );
-        router.refresh();
+      if (error) {
+        // The DB publish gate rejects this for Trial accounts and expired
+        // packages — surface its message instead of failing silently.
+        setPublishError(error.message);
+        return;
       }
+
+      setInvitations((prev) =>
+        prev.map((item) =>
+          item.id === inv.id
+            ? { ...item, is_active: nextActive, status: nextStatus }
+            : item
+        )
+      );
+      router.refresh();
     } finally {
       setBusyId(null);
     }
@@ -143,10 +155,24 @@ export function InvitationsManager({
           </p>
         </div>
         <Link href="/dashboard/invitations/new" className="btn-luxury py-2.5 text-xs">
-          <FilePlus2 className="h-4 w-4" />
-          Buat Undangan Baru
+          <FilePlus2 className="h-4 w-4" /> Buat Undangan Baru
         </Link>
       </div>
+
+      {isTrial && (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <span>
+            Akun Trial — undangan hanya tersimpan sebagai draft dan belum bisa
+            dipublikasikan. Hubungi Admin via WhatsApp untuk mengaktifkan paket.
+          </span>
+        </div>
+      )}
+
+      {publishError && (
+        <div className="flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <span>{publishError}</span>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex flex-col gap-3 sm:flex-row">
@@ -274,9 +300,15 @@ export function InvitationsManager({
                   <div className="ml-auto flex items-center gap-1.5">
                     <button
                       type="button"
-                      disabled={busyId === inv.id}
+                      disabled={busyId === inv.id || (isTrial && !isLive)}
                       onClick={() => togglePublish(inv)}
-                      title={isLive ? "Nonaktifkan Undangan" : "Aktifkan & Publikasikan"}
+                      title={
+                        isTrial && !isLive
+                          ? "Akun Trial tidak bisa mempublikasikan — aktifkan paket dulu"
+                          : isLive
+                          ? "Nonaktifkan Undangan"
+                          : "Aktifkan & Publikasikan"
+                      }
                       className="rounded-lg border border-champagne bg-white p-1.5 text-dark-brown-light transition hover:border-soft-gold hover:text-dark-brown disabled:opacity-40"
                     >
                       <Power className="h-3.5 w-3.5" />
