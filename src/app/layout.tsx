@@ -52,13 +52,29 @@ export const metadata: Metadata = {
     siteName: "Eternal Moments",
     title: "Eternal Moments — Premium Digital Wedding Invitation Platform",
     description:
-      "Ciptakan undangan pernikahan digital berkelas editorial dengan manajemen tamu, RSVP real-time, QR Code, dan 3 tema mewah siap pakai.",
+      "Ciptakan undangan pernikahan digital berkelas editorial dengan manajemen tamu, RSVP real-time, QR Code, dan 9 tema eksklusif siap pakai.",
+    images: [
+      {
+        url: "/api/og",
+        width: 1200,
+        height: 630,
+        alt: "Eternal Moments — Premium Digital Wedding Invitation Platform",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Eternal Moments — Premium Digital Wedding Invitation Platform",
     description:
       "Platform undangan pernikahan digital premium dengan konsep Luxury Editorial Wedding.",
+    images: [
+      {
+        url: "/api/og",
+        width: 1200,
+        height: 630,
+        alt: "Eternal Moments — Premium Digital Wedding Invitation Platform",
+      },
+    ],
   },
 };
 
@@ -66,6 +82,25 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#F8F5EF",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Eternal Moments",
+      url: siteUrl,
+      description:
+        "Platform undangan pernikahan digital bergaya Luxury Editorial — manajemen tamu personal, QR Code, RSVP real-time, dan 9 template eksklusif.",
+    },
+    {
+      "@type": "WebSite",
+      name: "Eternal Moments",
+      url: siteUrl,
+      inLanguage: "id",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -79,6 +114,10 @@ export default function RootLayout({
       className={`${playfair.variable} ${cormorant.variable} ${inter.variable}`}
     >
       <body className="min-h-screen bg-ivory font-sans text-dark-brown antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
       </body>
     </html>

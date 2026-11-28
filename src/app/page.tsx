@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,11 +17,18 @@ import {
 import { BrandLogo } from "@/components/shared/Logo";
 import { FloralDivider } from "@/components/shared/FloralOrnaments";
 import { TEMPLATE_CATALOG } from "@/lib/demo-data";
+import { getSiteUrl } from "@/lib/utils";
 import {
   ADMIN_WHATSAPP_DISPLAY,
   buildAdminWhatsAppUrl,
   COMMERCIAL_PACKAGES,
 } from "@/lib/plans";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: getSiteUrl(),
+  },
+};
 
 const FEATURES = [
   {
@@ -65,7 +73,7 @@ const WORKFLOW_STEPS = [
   {
     step: "01",
     title: "Pilih Tema Editorial",
-    desc: "Pilih dari 3 tema berkarakter unik — Eternal Classic, Romantic Blossom, atau Modern Minimalist — dan pratinjau seketika.",
+    desc: "Pilih dari 9 tema berkarakter unik — dari Luxury Editorial hingga Adat Sunda — dan pratinjau seketika.",
   },
   {
     step: "02",
@@ -163,7 +171,7 @@ export default function LandingPage() {
               <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-champagne pt-7">
                 <div>
                   <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
-                    6 Tema
+                    9 Tema
                   </p>
                   <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
                     Desain Eksklusif

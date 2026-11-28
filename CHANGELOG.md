@@ -6,6 +6,19 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.5.2] — 2026-11-28
+
+### Added
+- **OG image**: route dinamis `/api/og` (1200×630, palette mengikuti `?template=`) kini dipakai sebagai gambar default Open Graph + Twitter (`summary_large_image`, dengan alt text). Render terverifikasi visual: kontras bagus, teks tidak sesak (default ivory/gold + varian dark-luxury).
+- **Favicon**: `src/app/icon.svg` — monogram "EM" sesuai `BrandLogo` (lingkaran ivory, ring emas, huruf serif coklat gelap); dilayani otomatis sebagai `/icon.svg`.
+- **JSON-LD**: `Organization` + `WebSite` (url `https://www.eternalmoments.web.id`) di root layout.
+- **Canonical**: homepage kini mengirim `rel="canonical"` ke `getSiteUrl()`.
+
+### Fixed
+- **Jumlah tema dikoreksi ke 9 di semua tempat**: deskripsi OG (`layout.tsx`), langkah "Pilih Tema Editorial" + statistik hero (`page.tsx`), dan fitur paket Mempelai Mandiri (`lib/plans.ts`). `robots.ts` sudah ada sebelumnya (allow `/`, disallow `/dashboard/`, `/api/`, `/auth/`, sitemap) — tidak diubah.
+
+---
+
 ## [1.5.1] — 2026-11-28
 
 ### Fixed
