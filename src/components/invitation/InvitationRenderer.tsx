@@ -1,33 +1,60 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { PublicInvitationData, TemplateSlug } from "@/types/database";
-import { EternalClassicTemplate } from "./templates/EternalClassicTemplate";
-import { RomanticBlossomTemplate } from "./templates/RomanticBlossomTemplate";
-import { ModernMinimalistTemplate } from "./templates/ModernMinimalistTemplate";
-import { RoyalJavaneseTemplate } from "./templates/RoyalJavaneseTemplate";
-import { IslamicEmeraldTemplate } from "./templates/IslamicEmeraldTemplate";
-import { BotanicalGardenTemplate } from "./templates/BotanicalGardenTemplate";
-import { SundaneseTemplate } from "./templates/SundaneseTemplate";
-import { BeachTropicalTemplate } from "./templates/BeachTropicalTemplate";
-import { DarkLuxuryTemplate } from "./templates/DarkLuxuryTemplate";
 import { TEMPLATE_CATALOG } from "@/lib/demo-data";
 import { cn } from "@/lib/utils";
 
-const TEMPLATE_REGISTRY: Record<
+// Templates are loaded on demand: statically importing all 9 shipped
+// every template (plus Framer Motion) into every invitation page
+// (~187 kB First Load JS). Only the selected template is fetched now.
+const TEMPLATE_COMPONENTS: Record<
   TemplateSlug,
   React.ComponentType<{ data: PublicInvitationData }>
 > = {
-  "eternal-classic": EternalClassicTemplate,
-  "romantic-blossom": RomanticBlossomTemplate,
-  "modern-minimalist": ModernMinimalistTemplate,
-  "royal-javanese": RoyalJavaneseTemplate,
-  "islamic-emerald": IslamicEmeraldTemplate,
-  "botanical-garden": BotanicalGardenTemplate,
-  sundanese: SundaneseTemplate,
-  "beach-tropical": BeachTropicalTemplate,
-  "dark-luxury": DarkLuxuryTemplate,
+  "eternal-classic": dynamic(() =>
+    import("./templates/EternalClassicTemplate").then(
+      (m) => m.EternalClassicTemplate
+    )
+  ),
+  "romantic-blossom": dynamic(() =>
+    import("./templates/RomanticBlossomTemplate").then(
+      (m) => m.RomanticBlossomTemplate
+    )
+  ),
+  "modern-minimalist": dynamic(() =>
+    import("./templates/ModernMinimalistTemplate").then(
+      (m) => m.ModernMinimalistTemplate
+    )
+  ),
+  "royal-javanese": dynamic(() =>
+    import("./templates/RoyalJavaneseTemplate").then(
+      (m) => m.RoyalJavaneseTemplate
+    )
+  ),
+  "islamic-emerald": dynamic(() =>
+    import("./templates/IslamicEmeraldTemplate").then(
+      (m) => m.IslamicEmeraldTemplate
+    )
+  ),
+  "botanical-garden": dynamic(() =>
+    import("./templates/BotanicalGardenTemplate").then(
+      (m) => m.BotanicalGardenTemplate
+    )
+  ),
+  sundanese: dynamic(() =>
+    import("./templates/SundaneseTemplate").then((m) => m.SundaneseTemplate)
+  ),
+  "beach-tropical": dynamic(() =>
+    import("./templates/BeachTropicalTemplate").then(
+      (m) => m.BeachTropicalTemplate
+    )
+  ),
+  "dark-luxury": dynamic(() =>
+    import("./templates/DarkLuxuryTemplate").then((m) => m.DarkLuxuryTemplate)
+  ),
 };
 
 export function InvitationRenderer({
@@ -38,7 +65,8 @@ export function InvitationRenderer({
   showDemoBar?: boolean;
 }) {
   const SelectedTemplate =
-    TEMPLATE_REGISTRY[data.templateSlug] || EternalClassicTemplate;
+    TEMPLATE_COMPONENTS[data.templateSlug] ||
+    TEMPLATE_COMPONENTS["eternal-classic"];
 
   return (
     <div className="relative">

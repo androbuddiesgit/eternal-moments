@@ -324,6 +324,7 @@ export function RoyalJavaneseTemplate({
 
               <div className="mt-12 grid gap-7 md:grid-cols-2">
                 {events.map((evt) => {
+                  const mapsUrl = safeExternalUrl(evt.maps_url);
                   const calendarUrl = buildGoogleCalendarUrl({
                     title: `${evt.title} — ${couple.groom_name} & ${couple.bride_name}`,
                     date: evt.event_date,
@@ -366,9 +367,9 @@ export function RoyalJavaneseTemplate({
                       </div>
 
                       <div className="mt-7 flex flex-wrap justify-center gap-3">
-                        {safeExternalUrl(evt.maps_url) && (
+                        {mapsUrl && (
                           <a
-                            href={safeExternalUrl(evt.maps_url)!}
+                            href={mapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-2.5 text-xs font-semibold text-[#1B140E] transition hover:bg-[#E6C87A]"

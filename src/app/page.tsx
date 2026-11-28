@@ -249,7 +249,7 @@ export default function LandingPage() {
               Curated Editorial Themes
             </p>
             <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
-              Enam Karakter Desain yang Sepenuhnya Berbeda
+              Sembilan Karakter Desain yang Sepenuhnya Berbeda
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-dark-brown-light sm:text-base">
               Mulai dari Luxury Editorial, Adat Jawa Keraton, Islami Modern, hingga

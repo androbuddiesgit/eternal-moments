@@ -222,6 +222,12 @@ export async function getInvitationWorkspaceData(
       .order("sort_order", { ascending: true }),
   ]);
 
+  // A templates query error must surface, not silently degrade: the
+  // workspace editor would otherwise offer fake "tpl-*" template ids.
+  if (templatesRes.error) {
+    throw new Error("Gagal memuat daftar template.");
+  }
+
   return {
     invitation: invitationRow as unknown as Invitation,
     couple: coupleRes.data as CoupleProfile | null,
@@ -229,10 +235,9 @@ export async function getInvitationWorkspaceData(
     stories: (storiesRes.data as LoveStory[]) ?? [],
     gallery: (galleryRes.data as GalleryImage[]) ?? [],
     gifts: (giftsRes.data as WeddingGift[]) ?? [],
-    templates:
-      ((templatesRes.data as InvitationTemplate[])?.length ?? 0) > 0
-        ? (templatesRes.data as InvitationTemplate[])
-        : TEMPLATE_CATALOG,
+    // Empty DB list stays empty — never the hardcoded catalog (see
+    // getActiveTemplates below for why the fallback is dangerous).
+    templates: (templatesRes.data as InvitationTemplate[]) ?? [],
   };
 }
 
@@ -274,12 +279,16 @@ export async function getOwnerWishes(
 export async function getActiveTemplates(): Promise<InvitationTemplate[]> {
   if (!isSupabaseConfigured()) return TEMPLATE_CATALOG;
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("invitation_templates")
     .select("*")
     .eq("is_active", true)
     .order("sort_order", { ascending: true });
-  return (data as InvitationTemplate[])?.length
-    ? (data as InvitationTemplate[])
-    : TEMPLATE_CATALOG;
+  if (error) {
+    throw new Error("Gagal memuat daftar template.");
+  }
+  // An empty table returns [] — never the hardcoded catalog. The catalog
+  // rows carry fake "tpl-*" ids, and showing them as if they were live
+  // hides a sync that never ran (and breaks template-apply downstream).
+  return (data as InvitationTemplate[]) ?? [];
 }

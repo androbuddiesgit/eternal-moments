@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { TEMPLATE_REGISTRY } from "@/lib/templates";
 
 export const runtime = "edge";
 
@@ -10,6 +11,17 @@ export async function GET(request: Request) {
     60
   );
 
+  // Template-aware palette: ?template=<slug> renders the OG card in that
+  // template's own colors instead of always using Eternal Classic ivory/gold.
+  const tpl = TEMPLATE_REGISTRY.find(
+    (t) => t.slug === searchParams.get("template")
+  );
+  const palette = tpl?.config.palette ?? ["#F8F5EF", "#E8D9C5"];
+  const accent = tpl?.accent_color ?? "#B99A63";
+  const bgFrom = palette[0] ?? "#F8F5EF";
+  const bgTo = palette[1] ?? "#E8D9C5";
+  const ink = palette[3] ?? "#44382F";
+
   return new ImageResponse(
     (
       <div
@@ -20,8 +32,8 @@ export async function GET(request: Request) {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #F8F5EF 0%, #E8D9C5 100%)",
-          color: "#44382F",
+          background: `linear-gradient(135deg, ${bgFrom} 0%, ${bgTo} 100%)`,
+          color: ink,
           padding: "60px",
           position: "relative",
         }}
@@ -30,7 +42,7 @@ export async function GET(request: Request) {
           style={{
             position: "absolute",
             inset: "28px",
-            border: "2px solid rgba(185, 154, 99, 0.55)",
+            border: `2px solid ${accent}`,
             display: "flex",
           }}
         />
@@ -39,7 +51,7 @@ export async function GET(request: Request) {
             fontSize: 22,
             letterSpacing: "0.35em",
             textTransform: "uppercase",
-            color: "#967947",
+            color: accent,
             marginBottom: 24,
           }}
         >
@@ -61,7 +73,7 @@ export async function GET(request: Request) {
           style={{
             width: 120,
             height: 2,
-            backgroundColor: "#B99A63",
+            backgroundColor: accent,
             marginBottom: 24,
           }}
         />
@@ -69,7 +81,7 @@ export async function GET(request: Request) {
           style={{
             fontSize: 26,
             letterSpacing: "0.14em",
-            color: "#66574C",
+            color: ink,
           }}
         >
           {date}
@@ -81,7 +93,7 @@ export async function GET(request: Request) {
             fontSize: 18,
             letterSpacing: "0.28em",
             textTransform: "uppercase",
-            color: "#967947",
+            color: accent,
           }}
         >
           ETERNAL MOMENTS

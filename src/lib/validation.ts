@@ -44,16 +44,6 @@ export function sanitizeText(value: string, maxLength = 1000): string {
     .slice(0, maxLength);
 }
 
-export function isValidHttpUrl(value: string | null | undefined): boolean {
-  if (!value) return true;
-  try {
-    const parsed = new URL(value);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
-  } catch {
-    return value.startsWith("/");
-  }
-}
-
 export const slugSchema = z
   .string()
   .min(3, "Slug minimal 3 karakter")

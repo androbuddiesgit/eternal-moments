@@ -82,7 +82,7 @@ export async function POST(request: Request) {
 
     if (insertError) {
       return NextResponse.json(
-        { error: insertError.message || "Gagal menyimpan tamu." },
+        { error: "Gagal menyimpan tamu." },
         { status: 500 }
       );
     }

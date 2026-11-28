@@ -40,6 +40,11 @@ export async function generateMetadata({
 
   const ogImage =
     data.invitation.og_image_url || data.invitation.hero_image_url || fallbackOg;
+  // Only the generated /api/og fallback is actually 1200x630 — a user or
+  // Unsplash photo has its own aspect ratio, so don't declare dimensions
+  // for it or scrapers will crop it unpredictably.
+  const isGeneratedOg =
+    !data.invitation.og_image_url && !data.invitation.hero_image_url;
 
   return {
     title,
@@ -53,8 +58,7 @@ export async function generateMetadata({
       images: [
         {
           url: ogImage,
-          width: 1200,
-          height: 630,
+          ...(isGeneratedOg ? { width: 1200, height: 630 } : {}),
           alt: title,
         },
       ],

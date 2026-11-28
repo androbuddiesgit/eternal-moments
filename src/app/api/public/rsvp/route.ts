@@ -96,16 +96,21 @@ export async function POST(request: Request) {
 
     // Resolve guest if a valid personal guestToken is provided
     let resolvedGuestId: string | null = null;
+    let resolvedGuestMaxGuests: number | null = null;
     if (guestToken) {
       const { data: guestRow } = await admin
         .from("guests")
-        .select("id")
+        .select("id, max_guests")
         .eq("invitation_id", invitationId)
         .eq("guest_token", guestToken)
         .maybeSingle();
 
       if (guestRow?.id) {
         resolvedGuestId = guestRow.id;
+        resolvedGuestMaxGuests =
+          typeof guestRow.max_guests === "number"
+            ? guestRow.max_guests
+            : null;
       }
     }
 
@@ -146,6 +151,21 @@ export async function POST(request: Request) {
             "Konfirmasi atas nama tersebut sudah tercatat untuk undangan ini.",
         },
         { status: 409 }
+      );
+    }
+
+    // A guest cannot claim more seats than the owner allotted them.
+    if (
+      resolvedGuestId &&
+      attendance === "attending" &&
+      resolvedGuestMaxGuests !== null &&
+      guestCount > resolvedGuestMaxGuests
+    ) {
+      return NextResponse.json(
+        {
+          error: `Jumlah tamu melebihi batas undangan ini (maksimal ${resolvedGuestMaxGuests} orang).`,
+        },
+        { status: 400 }
       );
     }
 

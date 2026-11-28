@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   ArrowRight,
@@ -15,6 +15,27 @@ import {
 import { BrandLogo } from "@/components/shared/Logo";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { TEMPLATE_SLUGS } from "@/lib/templates";
+
+/**
+ * Captures a template picked on the homepage ("Pilih Tema" links to
+ * /register?template=<slug>) and stores it for the invitation wizard.
+ * Rendered inside <Suspense> because useSearchParams needs a boundary.
+ */
+function TemplateChoiceCapture() {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const tpl = searchParams.get("template");
+    if (tpl && (TEMPLATE_SLUGS as string[]).includes(tpl)) {
+      try {
+        sessionStorage.setItem("eternal-moments-template", tpl);
+      } catch {
+        // sessionStorage unavailable — the wizard keeps its default.
+      }
+    }
+  }, [searchParams]);
+  return null;
+}
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -80,6 +101,9 @@ export default function RegisterPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-12">
+      <Suspense>
+        <TemplateChoiceCapture />
+      </Suspense>
       <div className="relative hidden flex-col justify-between overflow-hidden bg-dark-brown p-12 text-ivory lg:col-span-5 lg:flex">
         <img
           src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
@@ -103,7 +127,7 @@ export default function RegisterPage() {
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-soft-gold-light" />
-              3 tema eksklusif siap pakai &amp; live preview
+              9 tema eksklusif siap pakai &amp; live preview
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-soft-gold-light" />

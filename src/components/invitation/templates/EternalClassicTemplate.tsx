@@ -355,6 +355,7 @@ export function EternalClassicTemplate({
 
               <div className="mt-14 grid gap-7 md:grid-cols-2">
                 {events.map((evt) => {
+                  const mapsUrl = safeExternalUrl(evt.maps_url);
                   const calendarUrl = buildGoogleCalendarUrl({
                     title: `${evt.title} — ${couple.groom_name} & ${couple.bride_name}`,
                     date: evt.event_date,
@@ -407,9 +408,9 @@ export function EternalClassicTemplate({
                         </div>
 
                         <div className="mt-7 flex flex-wrap justify-center gap-3">
-                          {safeExternalUrl(evt.maps_url) && (
+                          {mapsUrl && (
                             <a
-                              href={safeExternalUrl(evt.maps_url)!}
+                              href={mapsUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 rounded-full bg-[#44382F] px-5 py-2.5 text-xs font-medium tracking-wider text-[#F8F5EF] transition hover:bg-[#2B221C]"

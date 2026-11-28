@@ -320,6 +320,7 @@ export function ModernMinimalistTemplate({
 
               <div className="grid divide-y divide-neutral-200 border border-neutral-200 md:grid-cols-2 md:divide-x md:divide-y-0">
                 {events.map((evt) => {
+                  const mapsUrl = safeExternalUrl(evt.maps_url);
                   const calendarUrl = buildGoogleCalendarUrl({
                     title: `${evt.title} — ${couple.groom_name} & ${couple.bride_name}`,
                     date: evt.event_date,
@@ -362,9 +363,9 @@ export function ModernMinimalistTemplate({
                       </div>
 
                       <div className="mt-8 flex flex-wrap gap-3">
-                        {safeExternalUrl(evt.maps_url) && (
+                        {mapsUrl && (
                           <a
-                            href={safeExternalUrl(evt.maps_url)!}
+                            href={mapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 bg-neutral-900 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-neutral-800"

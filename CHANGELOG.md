@@ -6,6 +6,40 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.5.0] — 2026-11-28
+
+### Added
+- **Template Auto-Seed**: `src/lib/templates.ts` (`TEMPLATE_REGISTRY`, 9 template) sebagai single source of truth metadata; `syncTemplates()` (`src/lib/templates-sync.ts`) menulis registry ke `invitation_templates` — migrasi SQL per template tidak lagi diperlukan (0006 adalah migrasi seed terakhir, dipertahankan sebagai riwayat). Sync otomatis (insert-only) saat super_admin membuka `/dashboard/templates`, tombol **Sync Template**, dan CLI `npm run sync:templates`.
+- **OG image sadar template**: `/api/og?template=<slug>` memakai palet template sendiri, bukan selalu ivory/gold Eternal Classic.
+
+### Fixed
+- **Template-apply gagal dengan error DB mentah saat tabel kosong**: `TemplatesManager` tidak lagi memakai id palsu `tpl-*` sebagai `template_id`; gagal dengan pesan jelas "belum tersinkron — klik Sync Template".
+- **Fallback katalog diam-diam**: `getActiveTemplates()` dan `getInvitationWorkspaceData()` tidak lagi mengembalikan `TEMPLATE_CATALOG` saat DB kosong/error — mengembalikan list kosong + banner, supaya sync yang belum jalan tidak tersembunyi.
+- **Auto-sync menimpa edit DB**: sync otomatis di dashboard kini insert-only; full upsert hanya dari tombol/CLI.
+- **Metadata drift**: 3 string katalog (`modern-minimalist` subtitle/deskripsi, `romantic-blossom` deskripsi) diselaraskan dengan registry/SQL; `highlights` kini ikut tersinkron.
+- **Link "Pilih Tema" mati**: `?template=` di homepage kini diteruskan lewat register ke wizard (via `sessionStorage`, tervalidasi).
+- **OG metadata**: dimensi 1200×630 hanya dideklarasikan untuk gambar OG hasil generate; foto Unsplash tidak lagi diklaim 1200×630.
+- **RSVP melebihi kuota tamu**: `guestCount` kini dicek terhadap `max_guests` tamu.
+- **Performa**: `InvitationRenderer` memuat template secara dinamis (`next/dynamic`) — halaman undangan/demo tidak lagi mengangkut 9 template + Framer Motion sekaligus.
+
+### Security
+- **Sync template kini super_admin-only** (sebelumnya admin juga boleh).
+- **Guest token 40 → 128 bit** (`randomBytes(16)`).
+- **Rate limiting**: `extractClientIp` memakai entri XFF terakhir (nilai dari proxy tepercaya sendiri), bukan entri pertama yang bisa dipalsukan client.
+- **`RATE_LIMIT_SALT` wajib di production**: `hashIp()` melempar error bila variabel tidak diset saat `NODE_ENV=production` (fallback default publik hanya untuk dev).
+- **Kebocoran pesan error DB** ke client dihapus di route guests, admin/users PATCH, dan sync.
+- **`server-only` guard** di `src/lib/supabase/admin.ts` dan `src/lib/templates-sync.ts` — import dari Client Component kini gagal saat build.
+- **Hapus `isValidHttpUrl` (dead code)**; hapus 9 non-null assertion `!` pada link Google Maps template (satu pemanggilan `safeExternalUrl` per kartu).
+
+### Known Issues (audit 28 Nov 2026 — belum diperbaiki, butuh migrasi DB / keputusan)
+- **CRITICAL — self-promotion ke super_admin**: policy UPDATE `profiles` tidak membatasi kolom; user login bisa mengubah `role` sendiri. Perlu trigger `BEFORE UPDATE` + pengetatan policy (belum diterapkan — butuh migrasi + tes live).
+- **Kuota undangan hanya dicek di client**: insert langsung ke Supabase melewati batas paket. Perlu trigger `BEFORE INSERT` / route server.
+- **User pertama auto-jadi super_admin** (migrasi 0004): siapa pun yang daftar pertama di deploy baru jadi super_admin.
+- **Rate limiter tidak atomik/persisten** (Map per-proses + check-then-act); wishes auto-approved tanpa moderasi.
+- **Gambar belum `next/image`** (57 tag `<img>`, tanpa dimensi/placeholder) dan 9 template masih ~4.700 baris dengan ~40% scaffolding duplikat (rencana refactor `TemplateShell`).
+
+---
+
 ## [1.4.0] — 2026-11-28
 
 ### Added

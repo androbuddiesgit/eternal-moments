@@ -110,6 +110,8 @@ export function FloatingMusicPlayer({
     if (shouldStart) {
       void startPlayback();
     }
+    // Reason: startPlayback is intentionally omitted — including it would
+    // retrigger playback whenever the callback identity changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldStart]);
 

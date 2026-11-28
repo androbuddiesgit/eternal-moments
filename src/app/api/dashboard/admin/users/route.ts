@@ -142,7 +142,10 @@ export async function PATCH(request: Request) {
       .single();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      return NextResponse.json(
+        { error: "Gagal memperbarui paket pengguna." },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ ok: true, profile: updated });

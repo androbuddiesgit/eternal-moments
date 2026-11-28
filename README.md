@@ -69,6 +69,19 @@ Buka **Supabase Dashboard → SQL Editor** (atau gunakan Supabase CLI `supabase 
 5. `supabase/migrations/0005_seed_more_templates.sql`
 6. `supabase/migrations/0006_seed_templates_batch2.sql`
 
+### Menambah Template Baru — Auto-Seed (tanpa SQL)
+
+Sejak v1.5.0, template baru **tidak lagi butuh migrasi SQL**. Migrasi `0006` adalah migrasi seed terakhir dan dipertahankan hanya sebagai catatan riwayat.
+
+1. Buat komponen template di `src/components/invitation/templates/` (+ wiring ke `InvitationRenderer`, `demo-data`, `validation`, `sitemap`, dsb. — lihat template yang sudah ada).
+2. Tambah SATU entry ke `TEMPLATE_REGISTRY` di `src/lib/templates.ts` (slug, name, subtitle, description, `preview_image_url`, `accent_color`, `sort_order`, `config` `{palette, style, highlights}`).
+3. Deploy. Baris `invitation_templates` terisi otomatis lewat `syncTemplates()` (`src/lib/templates-sync.ts`):
+   - Otomatis (insert-only) saat super_admin membuka `/dashboard/templates` — kunjungan halaman tidak pernah menimpa edit/nonaktif di DB.
+   - Tombol **Sync Template** di halaman template (full upsert, super_admin only).
+   - CLI: `npm run sync:templates` (butuh `.env.local`; jalankan `npm install` sekali untuk `tsx`).
+
+Verifikasi pertama kali: jalankan CLI, pastikan 9 baris di tabel Supabase, dan pastikan POST ke `/api/dashboard/admin/templates/sync` sebagai non-admin mengembalikan 403.
+
 ### 4. Jalankan Development Server
 ```bash
 npm run dev

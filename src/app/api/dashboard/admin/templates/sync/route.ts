@@ -10,8 +10,9 @@ import { syncTemplates } from "@/lib/templates-sync";
  * POST /api/dashboard/admin/templates/sync
  *
  * Upserts TEMPLATE_REGISTRY into `public.invitation_templates`.
- * Admin-only (role "admin" or "super_admin"); the Service Role key is used
- * server-side only, never exposed to the browser.
+ * Super-admin-only: templates are shared storefront content for all
+ * tenants, so the sync gate matches the admin/users route. The Service
+ * Role key is used server-side only, never exposed to the browser.
  */
 async function verifyAdmin() {
   const supabase = await createClient();
@@ -27,7 +28,7 @@ async function verifyAdmin() {
     .eq("id", user.id)
     .maybeSingle();
 
-  if (profile?.role !== "admin" && profile?.role !== "super_admin") {
+  if (profile?.role !== "super_admin") {
     return null;
   }
   return user;
@@ -49,14 +50,10 @@ export async function POST() {
 
     const result = await syncTemplates();
     return NextResponse.json({ ok: true, ...result });
-  } catch (error) {
+  } catch {
+    // Generic message on purpose: never leak DB/config error text to the client.
     return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Gagal sinkronisasi template.",
-      },
+      { error: "Gagal sinkronisasi template." },
       { status: 500 }
     );
   }

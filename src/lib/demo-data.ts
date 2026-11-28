@@ -33,7 +33,7 @@ export const TEMPLATE_CATALOG: InvitationTemplate[] = [
     name: "Romantic Blossom",
     subtitle: "Dusty Rose & Botanical Floral",
     description:
-      "Nuansa taman romantis dengan ornamen ilustrasi bunga lembut, sapuan warna dusty rose, dan komposisi editorial yang puitis.",
+      "Nuansa taman romantis dengan ornamen ilustrasi bunga lembut, sapuan warna dusty rose, dan komposisi editorial yang hangat.",
     preview_image_url:
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
     accent_color: "#C99A9A",
@@ -53,9 +53,9 @@ export const TEMPLATE_CATALOG: InvitationTemplate[] = [
     id: "tpl-modern-minimalist",
     slug: "modern-minimalist",
     name: "Modern Minimalist",
-    subtitle: "Clean White & Editorial Typography",
+    subtitle: "Clean White & High-Fashion Editorial",
     description:
-      "Estetika majalah mode modern dengan ruang putih lega, garis arsitektural tipis, tipografi kontras tinggi, dan komposisi asimetris.",
+      "Estetika majalah mode modern dengan ruang putih lega, garis arsitektural tipis, tipografi kontras tinggi, dan tata letak asimetris.",
     preview_image_url:
       "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80",
     accent_color: "#2B221C",
@@ -328,6 +328,9 @@ export function getDemoInvitationData(
   };
 
   const c = coupleMap[templateSlug];
+  if (!c) {
+    throw new Error(`Unknown template slug: ${templateSlug}`);
+  }
 
   const demoIdSuffix: Record<TemplateSlug, string> = {
     "eternal-classic": "1",

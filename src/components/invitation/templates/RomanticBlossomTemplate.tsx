@@ -332,6 +332,7 @@ export function RomanticBlossomTemplate({
 
               <div className="mt-12 grid gap-7 md:grid-cols-2">
                 {events.map((evt) => {
+                  const mapsUrl = safeExternalUrl(evt.maps_url);
                   const calendarUrl = buildGoogleCalendarUrl({
                     title: `${evt.title} — ${couple.groom_name} & ${couple.bride_name}`,
                     date: evt.event_date,
@@ -372,9 +373,9 @@ export function RomanticBlossomTemplate({
                       </p>
 
                       <div className="mt-7 flex flex-wrap gap-3">
-                        {safeExternalUrl(evt.maps_url) && (
+                        {mapsUrl && (
                           <a
-                            href={safeExternalUrl(evt.maps_url)!}
+                            href={mapsUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 rounded-full bg-[#A37272] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#8E5F5F]"

@@ -47,6 +47,7 @@ export interface TemplateDefinition {
   config: {
     palette: string[];
     style: string;
+    highlights?: string[];
   };
 }
 
@@ -65,6 +66,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#F8F5EF", "#E8D9C5", "#B99A63", "#44382F"],
       style: "classic-editorial",
+      highlights: [
+        "Wax-Seal Envelope Opening",
+        "Arch Portrait Frame & Gold Hairlines",
+        "Alternating Serif Love Timeline",
+      ],
     },
   },
   {
@@ -81,6 +87,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#FDF8F7", "#F7ECEC", "#C99A9A", "#44382F"],
       style: "botanical-romantic",
+      highlights: [
+        "Botanical Petal Veil Opening",
+        "Hand-Drawn Floral Wreath Accents",
+        "Romantic Storybook Cards & Organic Grid",
+      ],
     },
   },
   {
@@ -97,6 +108,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#FFFFFF", "#FAFAF8", "#8A8178", "#1A1817"],
       style: "vogue-minimalist",
+      highlights: [
+        "Split-Curtain Lookbook Opening",
+        "High-Fashion Magazine Cover Hero",
+        "Swiss Grid Gallery & Architectural Rules",
+      ],
     },
   },
   {
@@ -113,6 +129,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#1B140E", "#2A1F16", "#D4AF37", "#F5ECD7"],
       style: "keraton-heritage",
+      highlights: [
+        "Gunungan Wayang Gold Opening",
+        "Ukiran Batik & Keraton Velvet Palette",
+        "Nuansa Tradisional Berkelas & Sakral",
+      ],
     },
   },
   {
@@ -129,6 +150,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#14332B", "#F4F8F6", "#C7A562", "#1D473C"],
       style: "islamic-modern",
+      highlights: [
+        "Kaligrafi Bismillah & Mihrab Arch",
+        "Ornamen Bintang Geometris Islami",
+        "Palette Zamrud Teduh & Elegan",
+      ],
     },
   },
   {
@@ -145,6 +171,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#F6F4EE", "#5A6E58", "#C47D61", "#2E352D"],
       style: "rustic-botanical",
+      highlights: [
+        "Kartu Linen & Ilustrasi Daun Zaitun",
+        "Bingkai Polaroid Rustic Intimate",
+        "Cocok untuk Garden & Outdoor Wedding",
+      ],
     },
   },
   {
@@ -161,6 +192,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#2E0D0D", "#451515", "#C9A227", "#F7EFE3"],
       style: "sundanese-heritage",
+      highlights: [
+        "Mahkota Siger Emas",
+        "Motif Mega Mendung Khas Cirebon",
+        "Nuansa Adat Sunda yang Anggun",
+      ],
     },
   },
   {
@@ -177,6 +213,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#F7F1E5", "#FFFFFF", "#1F5F6B", "#23414A"],
       style: "beach-tropical",
+      highlights: [
+        "Daun Palem & Ombak Pantai",
+        "Palet Biru Laut & Pasir Hangat",
+        "Nuansa Liburan Tropis yang Ringan",
+      ],
     },
   },
   {
@@ -193,6 +234,11 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
     config: {
       palette: ["#0D0D0F", "#17171B", "#C6A15B", "#F2EDE3"],
       style: "dark-luxury",
+      highlights: [
+        "Black-Tie Evening Elegance",
+        "Garis Emas Tipis & Monogram Berlian",
+        "Suasana Malam Mewah & Intim",
+      ],
     },
   },
 ];

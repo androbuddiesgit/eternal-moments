@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
 import type { InvitationTemplate, TemplateSlug } from "@/types/database";
+import { TEMPLATE_SLUGS } from "@/lib/templates";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { buildAdminWhatsAppUrl } from "@/lib/plans";
@@ -29,6 +30,21 @@ export function CreateInvitationWizard({
   const [weddingDate, setWeddingDate] = useState("");
   const [templateSlug, setTemplateSlug] =
     useState<TemplateSlug>("eternal-classic");
+
+  // Honor a template picked on the homepage ("Pilih Tema" →
+  // /register?template=<slug>), stored by the register page in
+  // sessionStorage. Invalid values are ignored (schema validates anyway).
+  useEffect(() => {
+    try {
+      const stored = sessionStorage.getItem("eternal-moments-template");
+      if (stored && (TEMPLATE_SLUGS as string[]).includes(stored)) {
+        setTemplateSlug(stored as TemplateSlug);
+        sessionStorage.removeItem("eternal-moments-template");
+      }
+    } catch {
+      // sessionStorage unavailable — keep the default template.
+    }
+  }, []);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

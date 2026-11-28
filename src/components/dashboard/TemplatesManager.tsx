@@ -45,7 +45,18 @@ export function TemplatesManager({
         .eq("slug", tpl.slug)
         .maybeSingle();
 
-      const targetTemplateId = dbTpl?.id || tpl.id;
+      // Never fall back to `tpl.id`: when the list comes from the local
+      // catalog fallback, `tpl.id` is a fake "tpl-<slug>" string, not a
+      // UUID — using it as `template_id` fails with an opaque Postgres
+      // error. Abort with a clear message instead.
+      if (!dbTpl?.id) {
+        setFeedback(
+          `Template "${tpl.name}" belum tersinkron ke database. Klik "Sync Template" terlebih dahulu.`
+        );
+        return;
+      }
+
+      const targetTemplateId = dbTpl.id;
       const { error } = await supabase
         .from("invitations")
         .update({ template_id: targetTemplateId })
@@ -56,7 +67,7 @@ export function TemplatesManager({
         setFeedback(`Tema "${tpl.name}" berhasil diterapkan!`);
         router.refresh();
       } else {
-        setFeedback(error.message);
+        setFeedback("Gagal menerapkan tema. Coba lagi.");
       }
     } finally {
       setSavingSlug(null);
@@ -140,6 +151,15 @@ export function TemplatesManager({
       {feedback && (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           {feedback}
+        </div>
+      )}
+
+      {templates.length === 0 && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Belum ada template di database.{" "}
+          {isAdmin
+            ? 'Klik "Sync Template" untuk menyinkronkan template dari kode.'
+            : "Minta admin untuk menyinkronkan template."}
         </div>
       )}
 
