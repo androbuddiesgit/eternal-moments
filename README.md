@@ -5,22 +5,26 @@ Platform undangan pernikahan digital **multi-tenant** bergaya **Luxury Editorial
 ## Fitur Utama
 
 ### 1. Public Wedding Invitation
-- **3 Template Eksklusif Berkarakter Berbeda** (bukan sekadar ganti warna):
+- **6 Template Eksklusif Berkarakter Berbeda** (bukan sekadar ganti warna):
   - **Eternal Classic** (`/demo/eternal-classic`) — Ivory & Soft Gold, wax-seal envelope opening, arch portrait hero, alternating love timeline.
   - **Romantic Blossom** (`/demo/romantic-blossom`) — Dusty Rose & Botanical Floral, petal veil opening, organic editorial cards.
   - **Modern Minimalist** (`/demo/modern-minimalist`) — Clean White & High-Fashion Typography, split-curtain lookbook cover, Swiss gallery grid.
+  - **Royal Javanese** (`/demo/royal-javanese`) — Adat Jawa Keraton Gold & Dark Teak dengan ornamen Gunungan Wayang & sudut batik Kawung.
+  - **Islamic Emerald** (`/demo/islamic-emerald`) — Islami Modern dengan lengkung Mihrab, kaligrafi Bismillah, dan bintang geometris.
+  - **Botanical Sage** (`/demo/botanical-garden`) — Outdoor Rustic linen hangat, ilustrasi daun zaitun, dan bingkai Polaroid.
 - **12 Section Lengkap**: Opening Invitation (nama tamu personal + amplop interaktif), Hero + Real-Time Countdown, Opening Greeting, Couple Profile, Love Story Timeline, Wedding Events (Akad & Resepsi + Google Maps & Add to Calendar), Photo Gallery Lightbox, RSVP Form, Wedding Wishes, Wedding Gift (Rekening, QRIS, Alamat Kado + Salin Instan), Closing Section, dan Floating Music Player (tidak autoplay sebelum interaksi pengguna).
 - **SEO & WhatsApp Preview**: Dynamic server-side `generateMetadata`, Open Graph image generator (`/api/og`), dynamic `sitemap.xml`, dan `robots.txt`.
 
-### 2. Admin Dashboard (Multi-Tenant Studio)
+### 2. Admin Dashboard & Sistem Komersial 3 Paket
 - **Overview**: Statistik real-time (Total Undangan, Tamu, RSVP, Hadir, Tidak Hadir, Ucapan), grafik analitik RSVP, dan aktivitas terbaru.
 - **Invitation Management**: Buat undangan baru, edit slug, publish/draft/archive, toggle aktif, salin URL, dan pratinjau.
-- **Studio Editor 6-Tab**: Wedding Details, Couple Profile, Love Story CRUD, Gallery Upload (Supabase Storage), Events CRUD, dan Wedding Gift CRUD.
-- **Guest Management**: Tambah/hapus tamu, **Import CSV**, **Export CSV**, generate personal URL (`domain.com/slug/guest-token`), dan **QR Code PNG downloadable**.
+- **Studio Editor 6-Tab**: Wedding Details, Couple Profile, Love Story CRUD (tambah/edit/hapus), Gallery Upload (Supabase Storage), Events CRUD, dan Wedding Gift CRUD (termasuk toggle visibilitas publik).
+- **Guest Management**: Tambah/edit/hapus tamu, **Import CSV**, **Export CSV**, **Kirim WhatsApp 1-klik**, generate personal URL (`domain.com/slug/guest-token`), dan **QR Code PNG downloadable**.
 - **RSVP Management**: Filter, pencarian, dan **Export CSV**.
 - **Wedding Wishes Moderation**: Tampilkan/sembunyikan ucapan, tandai favorit, dan hapus.
-- **Template Settings**: Pratinjau dan terapkan tema secara instan.
-- **Account Settings**: Pembaruan profil & kata sandi.
+- **Template Settings**: Pratinjau dan terapkan 6 tema secara instan.
+- **Account Settings & White-Label**: Pembaruan profil, kata sandi, dan custom brand footer khusus Partner Jasa.
+- **Super Admin Panel (`/dashboard/admin`)**: Aktivasi 1-klik untuk Paket Mempelai (limit 1), Paket VIP Terima Beres, dan perpanjangan bulanan (+30 hari) untuk Paket Partner Jasa.
 
 ### 3. Keamanan & Isolasi Multi-Tenant
 - **Row Level Security (RLS)** aktif pada seluruh 11 tabel PostgreSQL.
@@ -58,6 +62,8 @@ Buka **Supabase Dashboard → SQL Editor** (atau gunakan Supabase CLI `supabase 
 1. `supabase/migrations/0001_initial_schema.sql`
 2. `supabase/migrations/0002_rls_and_storage.sql`
 3. `supabase/migrations/0003_seed_templates.sql`
+4. `supabase/migrations/0004_plans_and_whitelabel.sql`
+5. `supabase/migrations/0005_seed_more_templates.sql`
 
 ### 4. Jalankan Development Server
 ```bash
@@ -67,7 +73,12 @@ Buka `http://localhost:3000` untuk melihat landing page, atau:
 - `/demo/eternal-classic`
 - `/demo/romantic-blossom`
 - `/demo/modern-minimalist`
+- `/demo/royal-javanese`
+- `/demo/islamic-emerald`
+- `/demo/botanical-garden`
 - `/register` & `/login` untuk masuk ke Admin Dashboard.
+
+Lihat riwayat perubahan lengkap di [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 
