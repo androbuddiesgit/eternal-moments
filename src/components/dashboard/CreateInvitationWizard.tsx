@@ -79,6 +79,28 @@ export function CreateInvitationWizard({
         return;
       }
 
+      // Ensure owner profile row exists (self-healing for users created prior to trigger)
+      const { error: profileUpsertErr } = await supabase
+        .from("profiles")
+        .upsert(
+          {
+            id: user.id,
+            email: user.email || "",
+            full_name:
+              (user.user_metadata?.full_name as string | undefined) ||
+              user.email?.split("@")[0] ||
+              "Admin",
+          },
+          { onConflict: "id" }
+        );
+
+      if (profileUpsertErr) {
+        setError(
+          `Gagal menyiapkan profil akun: ${profileUpsertErr.message}`
+        );
+        return;
+      }
+
       // Resolve template UUID from DB
       const { data: tplRow } = await supabase
         .from("invitation_templates")

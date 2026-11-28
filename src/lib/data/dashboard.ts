@@ -50,19 +50,41 @@ export async function getAuthenticatedDashboardContext() {
       .order("created_at", { ascending: false }),
   ]);
 
-  return {
-    configured: true as const,
-    user,
-    profile: (profileData as Profile | null) ?? {
+  let resolvedProfile = profileData as Profile | null;
+  if (!resolvedProfile) {
+    const fallbackName =
+      (user.user_metadata?.full_name as string | undefined) ||
+      user.email?.split("@")[0] ||
+      "Admin";
+    const { data: upsertedProfile } = await supabase
+      .from("profiles")
+      .upsert(
+        {
+          id: user.id,
+          email: user.email || "",
+          full_name: fallbackName,
+        },
+        { onConflict: "id" }
+      )
+      .select("*")
+      .maybeSingle();
+
+    resolvedProfile = (upsertedProfile as Profile | null) ?? {
       id: user.id,
       email: user.email || "",
-      full_name: (user.user_metadata?.full_name as string | undefined) || null,
+      full_name: fallbackName,
       avatar_url: null,
       phone: null,
       role: "user",
       created_at: user.created_at,
       updated_at: user.created_at,
-    },
+    };
+  }
+
+  return {
+    configured: true as const,
+    user,
+    profile: resolvedProfile,
     invitations: (invData as unknown as Invitation[]) ?? [],
   };
 }

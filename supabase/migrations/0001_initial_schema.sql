@@ -49,6 +49,15 @@ CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
+-- Backfill profiles for any auth.users created before this migration
+INSERT INTO public.profiles (id, email, full_name)
+SELECT
+  id,
+  COALESCE(email, ''),
+  COALESCE(raw_user_meta_data->>'full_name', split_part(COALESCE(email, ''), '@', 1))
+FROM auth.users
+ON CONFLICT (id) DO NOTHING;
+
 -- 2. INVITATION TEMPLATES
 CREATE TABLE IF NOT EXISTS public.invitation_templates (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
