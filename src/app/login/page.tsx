@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { BrandLogo } from "@/components/shared/Logo";
+import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
@@ -18,6 +19,7 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -54,6 +56,40 @@ function LoginForm() {
       setError("Terjadi kesalahan saat masuk. Silakan coba lagi.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setError(null);
+
+    if (!configured) {
+      setError(
+        "Supabase belum dikonfigurasi. Isi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY di .env.local lalu restart server."
+      );
+      return;
+    }
+
+    setGoogleLoading(true);
+    try {
+      const supabase = createClient();
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+          // Preserves the ?redirect= destination through the callback route.
+          queryParams: { next: redirectTo },
+        },
+      });
+
+      if (oauthError) {
+        setError(oauthError.message);
+        setGoogleLoading(false);
+      }
+      // On success Supabase redirects the browser to Google, so the
+      // loading state is intentionally left on until navigation happens.
+    } catch {
+      setError("Gagal menghubungkan ke Google. Silakan coba lagi.");
+      setGoogleLoading(false);
     }
   }
 
@@ -128,7 +164,32 @@ function LoginForm() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={loading || googleLoading}
+            className="btn-outline-luxury mt-7 w-full bg-white py-3"
+          >
+            {googleLoading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Menghubungkan ke Google...
+              </>
+            ) : (
+              <>
+                <GoogleIcon />
+                Lanjutkan dengan Google
+              </>
+            )}
+          </button>
+
+          <div className="mt-6 flex items-center gap-3 text-xs text-dark-brown-muted">
+            <span className="h-px flex-1 bg-dark-brown/15" />
+            atau masuk dengan email
+            <span className="h-px flex-1 bg-dark-brown/15" />
+          </div>
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
             <div>
               <label htmlFor="email" className="label-luxury">
                 Alamat Email

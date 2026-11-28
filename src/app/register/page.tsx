@@ -13,6 +13,7 @@ import {
   User,
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/Logo";
+import { GoogleIcon } from "@/components/shared/GoogleIcon";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { TEMPLATE_SLUGS } from "@/lib/templates";
@@ -45,6 +46,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
@@ -96,6 +98,39 @@ export default function RegisterPage() {
       setError("Gagal mendaftarkan akun. Silakan coba beberapa saat lagi.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setError(null);
+    setSuccessMessage(null);
+
+    if (!configured) {
+      setError(
+        "Supabase belum dikonfigurasi. Lengkapi .env.local terlebih dahulu untuk mengaktifkan registrasi."
+      );
+      return;
+    }
+
+    setGoogleLoading(true);
+    try {
+      const supabase = createClient();
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (oauthError) {
+        setError(oauthError.message);
+        setGoogleLoading(false);
+      }
+      // On success Supabase redirects the browser to Google, so the
+      // loading state is intentionally left on until navigation happens.
+    } catch {
+      setError("Gagal menghubungkan ke Google. Silakan coba lagi.");
+      setGoogleLoading(false);
     }
   }
 
@@ -181,7 +216,32 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={loading || googleLoading}
+            className="btn-outline-luxury mt-7 w-full bg-white py-3"
+          >
+            {googleLoading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Menghubungkan ke Google...
+              </>
+            ) : (
+              <>
+                <GoogleIcon />
+                Daftar dengan Google
+              </>
+            )}
+          </button>
+
+          <div className="mt-6 flex items-center gap-3 text-xs text-dark-brown-muted">
+            <span className="h-px flex-1 bg-dark-brown/15" />
+            atau daftar dengan email
+            <span className="h-px flex-1 bg-dark-brown/15" />
+          </div>
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
             <div>
               <label htmlFor="fullName" className="label-luxury">
                 Nama Lengkap / Studio
