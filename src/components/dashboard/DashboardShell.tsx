@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -20,6 +20,7 @@ import {
   Palette,
   Settings,
   ShieldCheck,
+  ShoppingBag,
   SlidersHorizontal,
   Users,
   X,
@@ -50,6 +51,13 @@ export function DashboardShell({
   const searchParams = useSearchParams();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Catch-all: tutup drawer mobile setiap kali rute berubah (navigasi
+  // lewat switcher undangan, logo, link WA, atau sign-out tidak selalu
+  // melewati onClick Link di atas).
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   // Detect active invitation ID from route or fallback to first invitation
   const match = pathname.match(/^\/dashboard\/invitations\/([^/]+)/);
@@ -83,6 +91,12 @@ export function DashboardShell({
           href: "/dashboard/invitations/new",
           icon: FilePlus2,
           active: pathname === "/dashboard/invitations/new",
+        },
+        {
+          label: "Pesanan Saya",
+          href: "/dashboard/orders",
+          icon: ShoppingBag,
+          active: pathname === "/dashboard/orders",
         },
       ],
     },
@@ -175,6 +189,7 @@ export function DashboardShell({
   ];
 
   async function handleSignOut() {
+    setMobileOpen(false);
     if (isSupabaseConfigured()) {
       const supabase = createClient();
       await supabase.auth.signOut();
@@ -186,7 +201,9 @@ export function DashboardShell({
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[#FDFCFA] border-r border-champagne/80">
       <div className="flex h-20 items-center justify-between border-b border-champagne/70 px-5">
-        <BrandLogo href="/dashboard" />
+        <span onClick={() => setMobileOpen(false)}>
+          <BrandLogo href="/dashboard" />
+        </span>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
@@ -209,6 +226,7 @@ export function DashboardShell({
               const nextId = e.target.value;
               if (nextId) {
                 router.push(`/dashboard/invitations/${nextId}?tab=${activeTab}`);
+                setMobileOpen(false);
               }
             }}
             className="w-full rounded-xl border border-champagne-dark/70 bg-ivory px-3 py-2 text-xs font-medium text-dark-brown focus:border-soft-gold focus:outline-none"
@@ -229,6 +247,11 @@ export function DashboardShell({
             <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-dark-brown-muted">
               {group.label}
             </p>
+            {group.label === "Editor Undangan" && invitations.length === 0 && (
+              <p className="mb-1.5 px-3 text-[11px] leading-snug text-dark-brown-muted">
+                Buat undangan dulu untuk mengedit
+              </p>
+            )}
             <div className="space-y-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
@@ -236,6 +259,11 @@ export function DashboardShell({
                   <Link
                     key={item.label}
                     href={item.href}
+                    title={
+                      group.label === "Editor Undangan" && invitations.length === 0
+                        ? "Belum ada undangan — Anda akan diarahkan ke halaman buat undangan"
+                        : undefined
+                    }
                     onClick={() => setMobileOpen(false)}
                     className={cn(
                       "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all",
@@ -292,6 +320,7 @@ export function DashboardShell({
             )}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
             className="mt-2.5 block w-full rounded-full bg-soft-gold/15 py-1.5 text-center text-[11px] font-medium text-soft-gold-dark transition hover:bg-soft-gold/25"
           >
             {profile?.plan_type === "agency"
@@ -328,7 +357,7 @@ export function DashboardShell({
   return (
     <div className="flex min-h-screen bg-ivory">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-68 shrink-0 lg:block lg:w-72">
+      <aside className="hidden shrink-0 lg:block lg:w-72">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 

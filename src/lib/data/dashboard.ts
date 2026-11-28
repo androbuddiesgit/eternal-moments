@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -17,7 +18,9 @@ import type {
   WeddingWish,
 } from "@/types/database";
 
-export async function getAuthenticatedDashboardContext() {
+// Dibungkus cache(): layout.tsx dan admin/page.tsx memanggil fungsi ini
+// dalam satu request yang sama — panggilan kedua memakai hasil pertama.
+export const getAuthenticatedDashboardContext = cache(async function getAuthenticatedDashboardContext() {
   if (!isSupabaseConfigured()) {
     return {
       configured: false as const,
@@ -87,7 +90,7 @@ export async function getAuthenticatedDashboardContext() {
     profile: resolvedProfile,
     invitations: (invData as unknown as Invitation[]) ?? [],
   };
-}
+});
 
 export async function getDashboardOverviewData(invitationIds: string[]) {
   const emptyStats: DashboardStats = {

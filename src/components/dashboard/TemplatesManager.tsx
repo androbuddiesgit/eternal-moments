@@ -51,7 +51,9 @@ export function TemplatesManager({
       // error. Abort with a clear message instead.
       if (!dbTpl?.id) {
         setFeedback(
-          `Template "${tpl.name}" belum tersinkron ke database. Klik "Sync Template" terlebih dahulu.`
+          isAdmin
+            ? `Template "${tpl.name}" belum tersinkron ke database. Klik "Sync Template" terlebih dahulu.`
+            : `Template "${tpl.name}" belum tersinkron ke database. Minta admin untuk menyinkronkan template.`
         );
         return;
       }
@@ -154,6 +156,18 @@ export function TemplatesManager({
         </div>
       )}
 
+      {invitations.length === 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <span>Buat undangan dulu untuk menerapkan tema.</span>
+          <Link
+            href="/dashboard/invitations/new"
+            className="rounded-full bg-dark-brown px-3.5 py-1.5 text-xs font-medium text-ivory"
+          >
+            Buat Undangan
+          </Link>
+        </div>
+      )}
+
       {templates.length === 0 && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
           Belum ada template di database.{" "}
@@ -216,6 +230,11 @@ export function TemplatesManager({
                   <button
                     type="button"
                     disabled={!selectedInvId || savingSlug === tpl.slug}
+                    title={
+                      !selectedInvId
+                        ? "Buat undangan terlebih dahulu"
+                        : undefined
+                    }
                     onClick={() => applyTemplate(tpl)}
                     className="btn-luxury flex-1 py-2 text-xs"
                   >

@@ -13,6 +13,13 @@ const updateUserPlanSchema = z.object({
   invitationLimit: z.coerce.number().int().min(0).max(9999),
   extendDays: z.coerce.number().int().min(0).max(3650).optional(),
   clearExpiry: z.boolean().optional(),
+  // Nonaktifkan akun: set semua undangan milik user jadi draft + tidak
+  // aktif, supaya pencabutan benar-benar berlaku (undangan yang sudah
+  // terbit tidak boleh tetap live hanya karena paketnya dicabut).
+  revokeInvitations: z.boolean().optional().default(false),
+  // Tanggal kedaluwarsa kustom (format "YYYY-MM-DD"); disimpan sebagai
+  // akhir hari WIB (23:59:59+07:00). clearExpiry menang bila keduanya dikirim.
+  setExpiry: z.string().optional(),
 });
 
 const deleteUserSchema = z.object({
@@ -52,30 +59,64 @@ export async function GET() {
     }
 
     const admin = createAdminClient();
-    const [{ data: profiles }, { data: invitations }] = await Promise.all([
+    const [
+      { data: profiles },
+      { data: invitations },
+      { data: orders },
+    ] = await Promise.all([
       admin
         .from("profiles")
-        .select("*")
+        .select(
+          "id, email, full_name, role, plan_type, invitation_limit, subscription_ends_at, custom_brand_name, created_at"
+        )
         .order("created_at", { ascending: false }),
       admin.from("invitations").select("id, owner_id, title, slug, status"),
+      // Tabel orders dibuat migrasi 0010; bila belum dijalankan di Supabase,
+      // query ini gagal — jangan sampai itu meruntuhkan seluruh daftar user.
+      admin
+        .from("orders")
+        .select("id, user_id, package_name, status, created_at")
+        .order("created_at", { ascending: false }),
     ]);
 
     const invCountByOwner = new Map<string, number>();
+    const invsByOwner = new Map<string, NonNullable<typeof invitations>>();
     for (const inv of invitations ?? []) {
       invCountByOwner.set(
         inv.owner_id,
         (invCountByOwner.get(inv.owner_id) ?? 0) + 1
       );
+      const list = invsByOwner.get(inv.owner_id) ?? [];
+      list.push(inv);
+      invsByOwner.set(inv.owner_id, list);
+    }
+
+    // Pesanan terbaru per user (orders sudah diurutkan created_at desc,
+    // jadi entri pertama per user_id adalah yang terbaru).
+    const latestOrderByUser = new Map<
+      string,
+      { package_name: string; status: string }
+    >();
+    for (const o of orders ?? []) {
+      if (!latestOrderByUser.has(o.user_id)) {
+        latestOrderByUser.set(o.user_id, {
+          package_name: o.package_name,
+          status: o.status,
+        });
+      }
     }
 
     const users = (profiles ?? []).map((p) => ({
       ...p,
       invitation_count: invCountByOwner.get(p.id) ?? 0,
+      invitations: invsByOwner.get(p.id) ?? [],
+      latest_order: latestOrderByUser.get(p.id) ?? null,
     }));
 
     return NextResponse.json({
       ok: true,
       users,
+      total: users.length,
       currentUserId: adminUser.id,
     });
   } catch {
@@ -109,8 +150,23 @@ export async function PATCH(request: Request) {
       );
     }
 
-    const { userId, planType, invitationLimit, extendDays, clearExpiry } =
-      parsed.data;
+    const {
+      userId,
+      planType,
+      invitationLimit,
+      extendDays,
+      clearExpiry,
+      revokeInvitations,
+      setExpiry,
+    } = parsed.data;
+
+    // Admin tidak boleh mengubah paketnya sendiri (cerminan guard DELETE).
+    if (userId === adminUser.id) {
+      return NextResponse.json(
+        { error: "Tidak dapat mengubah paket sendiri." },
+        { status: 403 }
+      );
+    }
 
     const admin = createAdminClient();
     const { data: targetProfile } = await admin
@@ -121,7 +177,13 @@ export async function PATCH(request: Request) {
 
     let nextSubscriptionEndsAt: string | null | undefined = undefined;
     if (clearExpiry) {
+      // clearExpiry menang atas setExpiry bila keduanya dikirim.
       nextSubscriptionEndsAt = null;
+    } else if (setExpiry) {
+      // Tanggal kustom = akhir hari WIB pada tanggal tersebut.
+      nextSubscriptionEndsAt = new Date(
+        `${setExpiry}T23:59:59+07:00`
+      ).toISOString();
     } else if (extendDays && extendDays > 0) {
       const baseTime =
         targetProfile?.subscription_ends_at &&
@@ -154,6 +216,25 @@ export async function PATCH(request: Request) {
         { error: "Gagal memperbarui paket pengguna." },
         { status: 500 }
       );
+    }
+
+    // Pencabutan nyata: bila paket dicabut ke free dengan revokeInvitations,
+    // semua undangan milik user ditarik ke draft + nonaktif supaya tidak
+    // ada undangan terbit yang tetap live setelah paketnya dicabut.
+    if (planType === "free" && revokeInvitations) {
+      const { error: revokeError } = await admin
+        .from("invitations")
+        .update({ status: "draft", is_active: false })
+        .eq("owner_id", userId);
+      if (revokeError) {
+        return NextResponse.json(
+          {
+            error:
+              "Paket diperbarui, tetapi gagal mencabut undangan pengguna.",
+          },
+          { status: 500 }
+        );
+      }
     }
 
     return NextResponse.json({ ok: true, profile: updated });
