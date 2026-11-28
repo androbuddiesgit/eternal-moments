@@ -15,6 +15,10 @@ const updateUserPlanSchema = z.object({
   clearExpiry: z.boolean().optional(),
 });
 
+const deleteUserSchema = z.object({
+  userId: z.string().uuid(),
+});
+
 async function verifySuperAdmin() {
   const supabase = await createClient();
   const {
@@ -69,7 +73,11 @@ export async function GET() {
       invitation_count: invCountByOwner.get(p.id) ?? 0,
     }));
 
-    return NextResponse.json({ ok: true, users });
+    return NextResponse.json({
+      ok: true,
+      users,
+      currentUserId: adminUser.id,
+    });
   } catch {
     return NextResponse.json(
       { error: "Gagal mengambil data pengguna." },
@@ -152,6 +160,80 @@ export async function PATCH(request: Request) {
   } catch {
     return NextResponse.json(
       { error: "Gagal memperbarui paket pengguna." },
+      { status: 400 }
+    );
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    if (!isSupabaseConfigured() || !isServiceRoleConfigured()) {
+      return NextResponse.json(
+        { error: "Supabase Service Role belum dikonfigurasi." },
+        { status: 503 }
+      );
+    }
+
+    const adminUser = await verifySuperAdmin();
+    if (!adminUser) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
+    const body = await request.json();
+    const parsed = deleteUserSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Input tidak valid." },
+        { status: 400 }
+      );
+    }
+
+    const { userId } = parsed.data;
+
+    // Admin tidak boleh menghapus akunnya sendiri.
+    if (userId === adminUser.id) {
+      return NextResponse.json(
+        { error: "Tidak dapat menghapus akun sendiri." },
+        { status: 403 }
+      );
+    }
+
+    const admin = createAdminClient();
+    const { data: targetProfile } = await admin
+      .from("profiles")
+      .select("role")
+      .eq("id", userId)
+      .maybeSingle();
+
+    if (!targetProfile) {
+      return NextResponse.json(
+        { error: "Pengguna tidak ditemukan." },
+        { status: 404 }
+      );
+    }
+
+    // Akun Super Admin lain tidak boleh dihapus.
+    if (targetProfile.role === "super_admin") {
+      return NextResponse.json(
+        { error: "Akun Super Admin tidak dapat dihapus." },
+        { status: 403 }
+      );
+    }
+
+    // Menghapus auth user akan menghapus profil, undangan, dan semua data
+    // turunannya secara otomatis lewat ON DELETE CASCADE.
+    const { error } = await admin.auth.admin.deleteUser(userId);
+    if (error) {
+      return NextResponse.json(
+        { error: "Gagal menghapus pengguna." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json(
+      { error: "Gagal menghapus pengguna." },
       { status: 400 }
     );
   }

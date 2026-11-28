@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   CalendarPlus,
   CheckCircle2,
@@ -10,7 +10,9 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Trash2,
   UserCheck,
+  X,
 } from "lucide-react";
 import type { PlanType, Profile } from "@/types/database";
 import { getPlanLabel, getRemainingDays } from "@/lib/plans";
@@ -27,6 +29,9 @@ export function SuperAdminPanel() {
   const [search, setSearch] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const confirmRef = useRef<HTMLDivElement | null>(null);
 
   async function loadUsers() {
     setLoading(true);
@@ -39,6 +44,7 @@ export function SuperAdminPanel() {
         return;
       }
       setUsers(payload.users || []);
+      setCurrentUserId(payload.currentUserId ?? null);
     } catch {
       setError("Gagal terhubung ke server.");
     } finally {
@@ -49,6 +55,21 @@ export function SuperAdminPanel() {
   useEffect(() => {
     void loadUsers();
   }, []);
+
+  // Klik di luar area konfirmasi membatalkan mode hapus.
+  useEffect(() => {
+    if (!confirmDeleteId) return;
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        confirmRef.current &&
+        !confirmRef.current.contains(e.target as Node)
+      ) {
+        setConfirmDeleteId(null);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [confirmDeleteId]);
 
   async function updatePlan(params: {
     userId: string;
@@ -86,6 +107,33 @@ export function SuperAdminPanel() {
       setFeedback(`Berhasil: ${params.label}`);
     } finally {
       setBusyId(null);
+    }
+  }
+
+  async function deleteUser(user: AdminUserRow) {
+    setBusyId(user.id);
+    setFeedback(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/dashboard/admin/users", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: user.id }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        setError(payload.error || "Gagal menghapus pengguna.");
+        return;
+      }
+      setUsers((prev) => prev.filter((u) => u.id !== user.id));
+      setFeedback(
+        `Berhasil: akun ${user.email} beserta semua undangannya telah dihapus permanen.`
+      );
+    } catch {
+      setError("Gagal terhubung ke server.");
+    } finally {
+      setBusyId(null);
+      setConfirmDeleteId(null);
     }
   }
 
@@ -165,7 +213,7 @@ export function SuperAdminPanel() {
                   <th className="px-5 py-3.5">Paket Aktif</th>
                   <th className="px-5 py-3.5">Kuota</th>
                   <th className="px-5 py-3.5">Masa Aktif</th>
-                  <th className="px-5 py-3.5 text-right">Aktivasi Cepat (1-Klik)</th>
+                  <th className="px-5 py-3.5 text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-champagne/50">
@@ -277,6 +325,52 @@ export function SuperAdminPanel() {
                             )}
                             Partner +30hr
                           </button>
+
+                          {/* Hapus akun: tidak tampil untuk diri sendiri & Super Admin lain */}
+                          {u.id !== currentUserId &&
+                            u.role !== "super_admin" &&
+                            (confirmDeleteId === u.id ? (
+                              <div
+                                ref={confirmRef}
+                                className="flex flex-col items-end gap-1.5"
+                              >
+                                <p className="max-w-56 text-right text-[11px] leading-snug text-red-600">
+                                  Akun {u.email} dan semua undangannya (
+                                  {u.invitation_count}) akan dihapus
+                                  permanen. Tindakan ini tidak bisa
+                                  dibatalkan.
+                                </p>
+                                <div className="flex gap-1.5">
+                                  <button
+                                    type="button"
+                                    disabled={busyId === u.id}
+                                    onClick={() => void deleteUser(u)}
+                                    className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-red-700 disabled:opacity-40"
+                                  >
+                                    <Trash2 className="h-3 w-3" />
+                                    Ya, Hapus Permanen
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteId(null)}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-champagne bg-white px-2.5 py-1.5 text-[11px] font-medium text-dark-brown hover:border-soft-gold"
+                                  >
+                                    <X className="h-3 w-3" />
+                                    Batal
+                                  </button>
+                                </div>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={busyId === u.id}
+                                onClick={() => setConfirmDeleteId(u.id)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-red-600 hover:bg-red-50 disabled:opacity-40"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                                Hapus
+                              </button>
+                            ))}
                         </div>
                       </td>
                     </tr>
