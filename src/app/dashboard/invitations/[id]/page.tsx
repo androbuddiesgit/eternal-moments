@@ -38,6 +38,7 @@ export default async function InvitationEditorPage({
 
   return (
     <InvitationWorkspaceEditor
+      key={workspace.invitation.id}
       initialTab={tab || "details"}
       workspace={workspace}
     />

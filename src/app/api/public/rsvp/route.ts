@@ -56,6 +56,24 @@ export async function POST(request: Request) {
 
     const admin = createAdminClient();
 
+    // Persistent DB-backed rate limit across serverless cold starts (max 6 RSVPs / 10 min per IP)
+    const tenMinAgoIso = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const { count: recentIpCount } = await admin
+      .from("rsvps")
+      .select("id", { count: "exact", head: true })
+      .eq("ip_hash", ipHash)
+      .gte("created_at", tenMinAgoIso);
+
+    if ((recentIpCount ?? 0) >= 6) {
+      return NextResponse.json(
+        {
+          error:
+            "Terlalu banyak pengiriman RSVP dari perangkat ini. Silakan coba lagi beberapa menit kemudian.",
+        },
+        { status: 429, headers: { "Retry-After": "600" } }
+      );
+    }
+
     // Ensure invitation is active & published
     const { data: invitation, error: invError } = await admin
       .from("invitations")

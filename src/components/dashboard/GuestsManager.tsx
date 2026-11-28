@@ -7,16 +7,18 @@ import {
   Copy,
   Download,
   Loader2,
+  Pencil,
   Plus,
   QrCode,
   Search,
+  Send,
   Trash2,
   Upload,
   X,
 } from "lucide-react";
 import type { Guest, Invitation } from "@/types/database";
 import { createClient } from "@/lib/supabase/client";
-import { downloadCsv, getSiteUrl } from "@/lib/utils";
+import { buildWhatsAppShareUrl, downloadCsv, getSiteUrl } from "@/lib/utils";
 
 export function GuestsManager({
   invitations,
@@ -43,6 +45,8 @@ export function GuestsManager({
     url: string;
     dataUrl: string;
   } | null>(null);
+  const [editingGuest, setEditingGuest] = useState<Guest | null>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
 
   const invMap = new Map(invitations.map((i) => [i.id, i]));
 
@@ -185,6 +189,36 @@ export function GuestsManager({
     const { error } = await supabase.from("guests").delete().eq("id", id);
     if (!error) {
       setGuests((prev) => prev.filter((g) => g.id !== id));
+    }
+  }
+
+  async function handleSaveEditGuest(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingGuest || !editingGuest.name.trim()) return;
+    setSavingEdit(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("guests")
+        .update({
+          name: editingGuest.name.trim(),
+          phone: editingGuest.phone?.trim() || null,
+          group_name: editingGuest.group_name?.trim() || null,
+          max_guests: Math.min(20, Math.max(1, Number(editingGuest.max_guests) || 2)),
+        })
+        .eq("id", editingGuest.id);
+
+      if (!error) {
+        setGuests((prev) =>
+          prev.map((g) => (g.id === editingGuest.id ? editingGuest : g))
+        );
+        setEditingGuest(null);
+        setMessage("Data tamu berhasil diperbarui.");
+      } else {
+        setMessage(error.message);
+      }
+    } finally {
+      setSavingEdit(false);
     }
   }
 
@@ -385,6 +419,23 @@ export function GuestsManager({
                         </td>
                         <td className="px-5 py-3.5">
                           <div className="flex items-center justify-end gap-1.5">
+                            <a
+                              href={buildWhatsAppShareUrl({
+                                phone: guest.phone,
+                                guestName: guest.name,
+                                invitationTitle:
+                                  invMap.get(guest.invitation_id)?.title ||
+                                  "Undangan Pernikahan",
+                                guestUrl: buildGuestUrl(guest),
+                              })}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Kirim via WhatsApp"
+                              className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2.5 py-1.5 text-xs text-emerald-700 hover:bg-emerald-100"
+                            >
+                              <Send className="h-3.5 w-3.5" />
+                              WA
+                            </a>
                             <button
                               type="button"
                               onClick={() => handleCopyUrl(guest)}
@@ -412,7 +463,16 @@ export function GuestsManager({
                             </button>
                             <button
                               type="button"
+                              onClick={() => setEditingGuest({ ...guest })}
+                              title="Edit Tamu"
+                              className="rounded-lg border border-champagne bg-white p-1.5 text-dark-brown-light hover:border-soft-gold hover:text-dark-brown"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => deleteGuest(guest.id)}
+                              title="Hapus Tamu"
                               className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -427,6 +487,108 @@ export function GuestsManager({
             </div>
           </div>
         </>
+      )}
+
+      {/* Edit Guest Modal */}
+      {editingGuest && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          onClick={() => setEditingGuest(null)}
+        >
+          <form
+            onSubmit={handleSaveEditGuest}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md space-y-4 rounded-3xl border border-champagne bg-ivory p-6 shadow-2xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="font-display text-2xl font-medium text-dark-brown">
+                Edit Data Tamu
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditingGuest(null)}
+                className="rounded-lg p-1 text-dark-brown-muted hover:bg-champagne/40"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div>
+              <label className="label-luxury">Nama Tamu *</label>
+              <input
+                type="text"
+                required
+                value={editingGuest.name}
+                onChange={(e) =>
+                  setEditingGuest({ ...editingGuest, name: e.target.value })
+                }
+                className="input-luxury"
+              />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="label-luxury">WhatsApp / HP</label>
+                <input
+                  type="text"
+                  value={editingGuest.phone || ""}
+                  onChange={(e) =>
+                    setEditingGuest({ ...editingGuest, phone: e.target.value })
+                  }
+                  className="input-luxury"
+                />
+              </div>
+              <div>
+                <label className="label-luxury">Grup</label>
+                <input
+                  type="text"
+                  value={editingGuest.group_name || ""}
+                  onChange={(e) =>
+                    setEditingGuest({
+                      ...editingGuest,
+                      group_name: e.target.value,
+                    })
+                  }
+                  className="input-luxury"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="label-luxury">Kuota Tamu</label>
+              <input
+                type="number"
+                min={1}
+                max={20}
+                value={editingGuest.max_guests}
+                onChange={(e) =>
+                  setEditingGuest({
+                    ...editingGuest,
+                    max_guests: Number(e.target.value),
+                  })
+                }
+                className="input-luxury"
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setEditingGuest(null)}
+                className="btn-outline-luxury py-2 text-xs"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                className="btn-luxury py-2 text-xs"
+              >
+                {savingEdit ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  "Simpan Perubahan"
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
       )}
 
       {/* QR Code Modal */}

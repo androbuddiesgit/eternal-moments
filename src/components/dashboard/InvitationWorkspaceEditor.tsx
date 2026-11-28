@@ -271,6 +271,28 @@ export function InvitationWorkspaceEditor({
     }
   }
 
+  async function updateStory(story: LoveStory) {
+    setSaving(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("love_stories")
+        .update({
+          stage_label: story.stage_label,
+          title: story.title.trim(),
+          story_date: story.story_date?.trim() || null,
+          description: story.description.trim(),
+          photo_url: story.photo_url || null,
+        })
+        .eq("id", story.id);
+
+      if (error) showToast("err", error.message);
+      else showToast("ok", `Bab "${story.title}" diperbarui.`);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function deleteStory(id: string) {
     const supabase = createClient();
     const { error } = await supabase.from("love_stories").delete().eq("id", id);
@@ -447,6 +469,25 @@ export function InvitationWorkspaceEditor({
       }
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function toggleGiftPublic(gift: WeddingGift) {
+    const supabase = createClient();
+    const nextPublic = !gift.is_public;
+    const { error } = await supabase
+      .from("wedding_gifts")
+      .update({ is_public: nextPublic })
+      .eq("id", gift.id);
+
+    if (!error) {
+      setGifts((prev) =>
+        prev.map((g) => (g.id === gift.id ? { ...g, is_public: nextPublic } : g))
+      );
+      showToast(
+        "ok",
+        nextPublic ? "Hadiah ditampilkan di publik." : "Hadiah disembunyikan dari publik."
+      );
     }
   }
 
@@ -967,30 +1008,87 @@ export function InvitationWorkspaceEditor({
             </button>
           </form>
 
-          <div className="space-y-3">
-            {stories.map((story) => (
-              <div
-                key={story.id}
-                className="editorial-card flex items-start justify-between gap-4 p-5"
-              >
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-soft-gold-dark">
-                    {story.stage_label} · {story.story_date || "-"}
-                  </p>
-                  <h4 className="mt-1 font-display text-lg font-medium">
-                    {story.title}
-                  </h4>
-                  <p className="mt-1 text-sm text-dark-brown-light">
-                    {story.description}
-                  </p>
+          <div className="space-y-4">
+            {stories.map((story, idx) => (
+              <div key={story.id} className="editorial-card space-y-3 p-5">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div>
+                    <label className="label-luxury">Tahap</label>
+                    <select
+                      value={story.stage_label}
+                      onChange={(e) => {
+                        const next = [...stories];
+                        next[idx] = { ...story, stage_label: e.target.value };
+                        setStories(next);
+                      }}
+                      className="input-luxury"
+                    >
+                      <option value="First Meeting">First Meeting</option>
+                      <option value="First Date">First Date</option>
+                      <option value="Relationship">Relationship</option>
+                      <option value="Engagement">Engagement</option>
+                      <option value="Wedding Day">Wedding Day</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="label-luxury">Judul Momen</label>
+                    <input
+                      type="text"
+                      value={story.title}
+                      onChange={(e) => {
+                        const next = [...stories];
+                        next[idx] = { ...story, title: e.target.value };
+                        setStories(next);
+                      }}
+                      className="input-luxury"
+                    />
+                  </div>
+                  <div>
+                    <label className="label-luxury">Waktu / Tahun</label>
+                    <input
+                      type="text"
+                      value={story.story_date || ""}
+                      onChange={(e) => {
+                        const next = [...stories];
+                        next[idx] = { ...story, story_date: e.target.value };
+                        setStories(next);
+                      }}
+                      className="input-luxury"
+                    />
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => deleteStory(story.id)}
-                  className="rounded-xl border border-red-200 p-2 text-red-600 hover:bg-red-50"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+                <div>
+                  <label className="label-luxury">Cerita</label>
+                  <textarea
+                    rows={2}
+                    value={story.description}
+                    onChange={(e) => {
+                      const next = [...stories];
+                      next[idx] = { ...story, description: e.target.value };
+                      setStories(next);
+                    }}
+                    className="input-luxury"
+                  />
+                </div>
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => updateStory(story)}
+                    className="btn-luxury py-1.5 text-xs"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    Simpan Bab
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteStory(story.id)}
+                    className="rounded-xl border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                    title="Hapus Bab"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
@@ -1431,13 +1529,27 @@ export function InvitationWorkspaceEditor({
                     </p>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => deleteGift(g.id)}
-                  className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleGiftPublic(g)}
+                    className={cn(
+                      "rounded-full px-3 py-1 text-[11px] font-medium transition",
+                      g.is_public
+                        ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                        : "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                    )}
+                  >
+                    {g.is_public ? "Publik" : "Disembunyikan"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteGift(g.id)}
+                    className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>

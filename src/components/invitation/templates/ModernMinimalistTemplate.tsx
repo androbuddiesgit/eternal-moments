@@ -10,7 +10,11 @@ import {
   MapPin,
 } from "lucide-react";
 import type { PublicInvitationData } from "@/types/database";
-import { buildGoogleCalendarUrl, formatIndonesianDate } from "@/lib/utils";
+import {
+  buildGoogleCalendarUrl,
+  formatIndonesianDate,
+  safeExternalUrl,
+} from "@/lib/utils";
 import { CountdownTimer } from "@/components/invitation/shared/CountdownTimer";
 import { FloatingMusicPlayer } from "@/components/invitation/shared/FloatingMusicPlayer";
 import { GalleryLightbox } from "@/components/invitation/shared/GalleryLightbox";
@@ -41,7 +45,7 @@ export function ModernMinimalistTemplate({
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, y: -30 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 grid min-h-screen bg-white lg:grid-cols-12"
+            className="fixed inset-0 z-50 grid min-h-[100dvh] overflow-y-auto bg-white lg:grid-cols-12"
           >
             <div className="relative hidden overflow-hidden bg-neutral-100 lg:col-span-6 lg:block">
               {invitation.cover_image_url && (
@@ -358,9 +362,9 @@ export function ModernMinimalistTemplate({
                       </div>
 
                       <div className="mt-8 flex flex-wrap gap-3">
-                        {evt.maps_url && (
+                        {safeExternalUrl(evt.maps_url) && (
                           <a
-                            href={evt.maps_url}
+                            href={safeExternalUrl(evt.maps_url)!}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 bg-neutral-900 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-neutral-800"

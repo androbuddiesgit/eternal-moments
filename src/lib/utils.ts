@@ -85,6 +85,48 @@ export function buildGoogleCalendarUrl(params: {
   return `https://calendar.google.com/calendar/render?${search.toString()}`;
 }
 
+export function safeExternalUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function buildWhatsAppShareUrl(params: {
+  phone?: string | null;
+  guestName: string;
+  invitationTitle: string;
+  guestUrl: string;
+}): string {
+  const text = [
+    `Kepada Yth. ${params.guestName},`,
+    "",
+    `Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara *${params.invitationTitle}*.`,
+    "",
+    "Buka undangan digital personal Anda di tautan berikut:",
+    params.guestUrl,
+    "",
+    "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Terima kasih.",
+  ].join("\n");
+
+  const digits = (params.phone || "").replace(/\D/g, "");
+  const normalizedPhone = digits.startsWith("0")
+    ? `62${digits.slice(1)}`
+    : digits;
+
+  const base = normalizedPhone
+    ? `https://wa.me/${normalizedPhone}`
+    : "https://wa.me/";
+  return `${base}?text=${encodeURIComponent(text)}`;
+}
+
 export function downloadCsv(filename: string, headers: string[], rows: (string | number | null | undefined)[][]) {
   const escapeCell = (val: string | number | null | undefined) => {
     const str = String(val ?? "");

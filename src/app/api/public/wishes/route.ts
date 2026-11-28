@@ -49,6 +49,24 @@ export async function POST(request: Request) {
     const { invitationId, guestToken, senderName, message } = parsed.data;
     const admin = createAdminClient();
 
+    // Persistent DB-backed rate limit across serverless cold starts (max 5 wishes / 10 min per IP)
+    const tenMinAgoIso = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const { count: recentIpCount } = await admin
+      .from("wedding_wishes")
+      .select("id", { count: "exact", head: true })
+      .eq("ip_hash", ipHash)
+      .gte("created_at", tenMinAgoIso);
+
+    if ((recentIpCount ?? 0) >= 5) {
+      return NextResponse.json(
+        {
+          error:
+            "Terlalu banyak pengiriman ucapan dari perangkat ini. Silakan coba lagi beberapa menit kemudian.",
+        },
+        { status: 429, headers: { "Retry-After": "600" } }
+      );
+    }
+
     const { data: invitation, error: invError } = await admin
       .from("invitations")
       .select("id, is_active, status, show_wishes_section")

@@ -11,7 +11,11 @@ import {
   MapPin,
 } from "lucide-react";
 import type { PublicInvitationData } from "@/types/database";
-import { buildGoogleCalendarUrl, formatIndonesianDate } from "@/lib/utils";
+import {
+  buildGoogleCalendarUrl,
+  formatIndonesianDate,
+  safeExternalUrl,
+} from "@/lib/utils";
 import {
   FloralDivider,
   WaxSealMonogram,
@@ -50,7 +54,7 @@ export function EternalClassicTemplate({
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, y: -40 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#2B221C] px-5 py-10 text-center text-[#F8F5EF]"
+            className="fixed inset-0 z-50 flex min-h-[100dvh] flex-col items-center justify-center overflow-y-auto bg-[#2B221C] px-5 py-10 text-center text-[#F8F5EF]"
           >
             {invitation.cover_image_url && (
               <img
@@ -403,9 +407,9 @@ export function EternalClassicTemplate({
                         </div>
 
                         <div className="mt-7 flex flex-wrap justify-center gap-3">
-                          {evt.maps_url && (
+                          {safeExternalUrl(evt.maps_url) && (
                             <a
-                              href={evt.maps_url}
+                              href={safeExternalUrl(evt.maps_url)!}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 rounded-full bg-[#44382F] px-5 py-2.5 text-xs font-medium tracking-wider text-[#F8F5EF] transition hover:bg-[#2B221C]"
