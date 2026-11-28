@@ -163,7 +163,7 @@ export default function LandingPage() {
               <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-champagne pt-7">
                 <div>
                   <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
-                    3 Tema
+                    6 Tema
                   </p>
                   <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
                     Desain Eksklusif
@@ -249,11 +249,11 @@ export default function LandingPage() {
               Curated Editorial Themes
             </p>
             <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
-              Tiga Karakter Desain yang Sepenuhnya Berbeda
+              Enam Karakter Desain yang Sepenuhnya Berbeda
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-dark-brown-light sm:text-base">
-              Bukan sekadar ganti palet warna — setiap tema memiliki komposisi opening,
-              tipografi, tata letak galeri, dan atmosfer romantis tersendiri.
+              Mulai dari Luxury Editorial, Adat Jawa Keraton, Islami Modern, hingga
+              Botanical Garden — setiap tema punya komposisi, ornamen, dan atmosfer tersendiri.
             </p>
             <FloralDivider className="mt-6" />
           </div>

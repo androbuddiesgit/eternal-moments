@@ -6,6 +6,9 @@ import type { PublicInvitationData, TemplateSlug } from "@/types/database";
 import { EternalClassicTemplate } from "./templates/EternalClassicTemplate";
 import { RomanticBlossomTemplate } from "./templates/RomanticBlossomTemplate";
 import { ModernMinimalistTemplate } from "./templates/ModernMinimalistTemplate";
+import { RoyalJavaneseTemplate } from "./templates/RoyalJavaneseTemplate";
+import { IslamicEmeraldTemplate } from "./templates/IslamicEmeraldTemplate";
+import { BotanicalGardenTemplate } from "./templates/BotanicalGardenTemplate";
 import { TEMPLATE_CATALOG } from "@/lib/demo-data";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +19,9 @@ const TEMPLATE_REGISTRY: Record<
   "eternal-classic": EternalClassicTemplate,
   "romantic-blossom": RomanticBlossomTemplate,
   "modern-minimalist": ModernMinimalistTemplate,
+  "royal-javanese": RoyalJavaneseTemplate,
+  "islamic-emerald": IslamicEmeraldTemplate,
+  "botanical-garden": BotanicalGardenTemplate,
 };
 
 export function InvitationRenderer({

@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
  * - Uses HTML5 <audio loop> when a custom MP3/audio URL is set.
  * - Falls back to a soft Web Audio API ambient romantic piano arpeggio when no custom MP3 is configured.
  */
+import type { ThemeVariant } from "./CountdownTimer";
+
 export function FloatingMusicPlayer({
   musicUrl,
   musicTitle,
@@ -21,7 +23,7 @@ export function FloatingMusicPlayer({
   musicTitle: string | null;
   musicArtist?: string | null;
   shouldStart: boolean;
-  variant?: "classic" | "blossom" | "minimalist";
+  variant?: ThemeVariant;
 }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -142,7 +144,13 @@ export function FloatingMusicPlayer({
           variant === "blossom" &&
             "border-dusty-rose/45 bg-[#FFF9F8]/95 text-[#543E3E]",
           variant === "minimalist" &&
-            "border-neutral-300 bg-white/95 text-neutral-900"
+            "border-neutral-300 bg-white/95 text-neutral-900",
+          variant === "javanese" &&
+            "border-[#D4AF37]/50 bg-[#241A12]/95 text-[#F5ECD7]",
+          variant === "emerald" &&
+            "border-[#C7A562]/50 bg-[#14332B]/95 text-[#F4F8F6]",
+          variant === "botanical" &&
+            "border-[#5A6E58]/40 bg-[#F6F4EE]/95 text-[#2E352D]"
         )}
       >
         <button
@@ -153,7 +161,10 @@ export function FloatingMusicPlayer({
             "flex h-10 w-10 items-center justify-center rounded-full transition-transform active:scale-95",
             variant === "classic" && "bg-dark-brown text-ivory",
             variant === "blossom" && "bg-dusty-rose-dark text-white",
-            variant === "minimalist" && "bg-neutral-900 text-white"
+            variant === "minimalist" && "bg-neutral-900 text-white",
+            variant === "javanese" && "bg-[#D4AF37] text-[#1B140E]",
+            variant === "emerald" && "bg-[#C7A562] text-[#14332B]",
+            variant === "botanical" && "bg-[#5A6E58] text-[#F6F4EE]"
           )}
         >
           {isPlaying ? (

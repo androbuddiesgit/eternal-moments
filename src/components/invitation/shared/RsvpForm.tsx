@@ -5,6 +5,8 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import type { PublicGuestContext } from "@/types/database";
 import { cn } from "@/lib/utils";
 
+import type { ThemeVariant } from "./CountdownTimer";
+
 export function RsvpForm({
   invitationId,
   guestContext,
@@ -14,7 +16,7 @@ export function RsvpForm({
   invitationId: string;
   guestContext: PublicGuestContext;
   isDemo?: boolean;
-  variant?: "classic" | "blossom" | "minimalist";
+  variant?: ThemeVariant;
 }) {
   const defaultName =
     guestContext.display_name &&
@@ -98,7 +100,13 @@ export function RsvpForm({
           variant === "blossom" &&
             "rounded-[2rem] border border-dusty-rose/35 bg-white/90 shadow-card",
           variant === "minimalist" &&
-            "border border-neutral-200 bg-neutral-50/80"
+            "border border-neutral-200 bg-neutral-50/80",
+          variant === "javanese" &&
+            "rounded-3xl border border-[#D4AF37]/40 bg-[#261C14] text-[#F5ECD7] shadow-xl",
+          variant === "emerald" &&
+            "rounded-3xl border border-[#1D473C]/25 bg-white shadow-card text-[#14332B]",
+          variant === "botanical" &&
+            "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]"
         )}
       >
         <div
@@ -131,7 +139,13 @@ export function RsvpForm({
           "rounded-3xl border border-soft-gold/30 bg-white/85 shadow-card",
         variant === "blossom" &&
           "rounded-[2rem] border border-dusty-rose/35 bg-white/90 shadow-card",
-        variant === "minimalist" && "border border-neutral-200 bg-white"
+        variant === "minimalist" && "border border-neutral-200 bg-white",
+        variant === "javanese" &&
+          "rounded-3xl border border-[#D4AF37]/35 bg-[#241A12]/95 text-[#F5ECD7] shadow-xl",
+        variant === "emerald" &&
+          "rounded-3xl border border-[#1D473C]/20 bg-white shadow-card text-[#14332B]",
+        variant === "botanical" &&
+          "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]"
       )}
     >
       {/* Honeypot anti-spam field */}
@@ -187,8 +201,16 @@ export function RsvpForm({
                     "border-dusty-rose-dark bg-dusty-rose-dark text-white",
                   active && variant === "minimalist" &&
                     "border-neutral-900 bg-neutral-900 text-white",
+                  active && variant === "javanese" &&
+                    "border-[#D4AF37] bg-[#D4AF37] text-[#1B140E]",
+                  active && variant === "emerald" &&
+                    "border-[#14332B] bg-[#14332B] text-[#F4F8F6]",
+                  active && variant === "botanical" &&
+                    "border-[#5A6E58] bg-[#5A6E58] text-[#F6F4EE]",
                   !active &&
-                    "border-champagne-dark/60 bg-white/70 text-dark-brown-light hover:border-soft-gold"
+                    (variant === "javanese"
+                      ? "border-[#D4AF37]/30 bg-[#1B140E]/70 text-[#F5ECD7]/80 hover:border-[#D4AF37]"
+                      : "border-champagne-dark/60 bg-white/70 text-dark-brown-light hover:border-soft-gold")
                 )}
               >
                 {opt.label}
@@ -253,7 +275,13 @@ export function RsvpForm({
           variant === "blossom" &&
             "rounded-full bg-dusty-rose-dark text-white hover:bg-[#8E5F5F]",
           variant === "minimalist" &&
-            "rounded-none bg-neutral-900 text-white hover:bg-neutral-800 uppercase tracking-[0.18em] text-xs"
+            "rounded-none bg-neutral-900 text-white hover:bg-neutral-800 uppercase tracking-[0.18em] text-xs",
+          variant === "javanese" &&
+            "rounded-full bg-[#D4AF37] text-[#1B140E] hover:bg-[#E6C87A] font-semibold",
+          variant === "emerald" &&
+            "rounded-full bg-[#14332B] text-[#F4F8F6] hover:bg-[#1D473C]",
+          variant === "botanical" &&
+            "rounded-full bg-[#5A6E58] text-[#F6F4EE] hover:bg-[#495B47]"
         )}
       >
         {submitting ? (

@@ -5,6 +5,8 @@ import { Heart, Loader2, MessageSquareHeart, Send } from "lucide-react";
 import type { PublicGuestContext, WeddingWish } from "@/types/database";
 import { cn, formatRelativeTime } from "@/lib/utils";
 
+import type { ThemeVariant } from "./CountdownTimer";
+
 export function WishesSection({
   invitationId,
   initialWishes,
@@ -16,7 +18,7 @@ export function WishesSection({
   initialWishes: WeddingWish[];
   guestContext: PublicGuestContext;
   isDemo?: boolean;
-  variant?: "classic" | "blossom" | "minimalist";
+  variant?: ThemeVariant;
 }) {
   const defaultName =
     guestContext.display_name &&
@@ -103,7 +105,13 @@ export function WishesSection({
             "rounded-3xl border border-soft-gold/30 bg-white/85 shadow-card",
           variant === "blossom" &&
             "rounded-[2rem] border border-dusty-rose/35 bg-white/90 shadow-card",
-          variant === "minimalist" && "border border-neutral-200 bg-white"
+          variant === "minimalist" && "border border-neutral-200 bg-white",
+          variant === "javanese" &&
+            "rounded-3xl border border-[#D4AF37]/35 bg-[#241A12]/95 text-[#F5ECD7] shadow-xl",
+          variant === "emerald" &&
+            "rounded-3xl border border-[#1D473C]/20 bg-white shadow-card text-[#14332B]",
+          variant === "botanical" &&
+            "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]"
         )}
       >
         <div className="hidden" aria-hidden="true">
@@ -170,7 +178,13 @@ export function WishesSection({
             variant === "blossom" &&
               "rounded-full bg-dusty-rose-dark text-white hover:bg-[#8E5F5F]",
             variant === "minimalist" &&
-              "rounded-none bg-neutral-900 text-white hover:bg-neutral-800 uppercase tracking-[0.18em] text-xs"
+              "rounded-none bg-neutral-900 text-white hover:bg-neutral-800 uppercase tracking-[0.18em] text-xs",
+            variant === "javanese" &&
+              "rounded-full bg-[#D4AF37] text-[#1B140E] hover:bg-[#E6C87A] font-semibold",
+            variant === "emerald" &&
+              "rounded-full bg-[#14332B] text-[#F4F8F6] hover:bg-[#1D473C]",
+            variant === "botanical" &&
+              "rounded-full bg-[#5A6E58] text-[#F6F4EE] hover:bg-[#495B47]"
           )}
         >
           {submitting ? (
@@ -208,7 +222,13 @@ export function WishesSection({
                   variant === "blossom" &&
                     "rounded-[1.5rem] border border-dusty-rose/25 bg-white/85",
                   variant === "minimalist" &&
-                    "border-b border-neutral-200 bg-transparent px-1 py-4"
+                    "border-b border-neutral-200 bg-transparent px-1 py-4",
+                  variant === "javanese" &&
+                    "rounded-2xl border border-[#D4AF37]/30 bg-[#241A12]/85 text-[#F5ECD7]",
+                  variant === "emerald" &&
+                    "rounded-2xl border border-[#1D473C]/15 bg-white text-[#14332B]",
+                  variant === "botanical" &&
+                    "rounded-2xl border border-[#5A6E58]/20 bg-white/90 text-[#2E352D]"
                 )}
               >
                 <div className="flex items-center justify-between gap-2">

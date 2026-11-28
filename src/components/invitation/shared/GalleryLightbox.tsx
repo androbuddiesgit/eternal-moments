@@ -6,12 +6,14 @@ import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { GalleryImage } from "@/types/database";
 import { cn } from "@/lib/utils";
 
+import type { ThemeVariant } from "./CountdownTimer";
+
 export function GalleryLightbox({
   images,
   variant = "classic",
 }: {
   images: GalleryImage[];
-  variant?: "classic" | "blossom" | "minimalist";
+  variant?: ThemeVariant;
 }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -47,9 +49,9 @@ export function GalleryLightbox({
       <div
         className={cn(
           "grid gap-3 sm:gap-5",
-          variant === "classic" && "grid-cols-2 md:grid-cols-3",
-          variant === "blossom" && "grid-cols-2 md:grid-cols-3",
-          variant === "minimalist" && "grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3"
+          variant === "minimalist"
+            ? "grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3"
+            : "grid-cols-2 md:grid-cols-3"
         )}
       >
         {images.map((img, idx) => (
@@ -67,7 +69,16 @@ export function GalleryLightbox({
                   idx % 3 === 1 ? "aspect-[3/4]" : "aspect-square"
                 ),
               variant === "minimalist" &&
-                "rounded-none aspect-[4/5] bg-neutral-100"
+                "rounded-none aspect-[4/5] bg-neutral-100",
+              variant === "javanese" &&
+                "rounded-2xl border border-[#D4AF37]/40 bg-[#241A12] aspect-[4/5] shadow-lg",
+              variant === "emerald" &&
+                "rounded-t-[4rem] rounded-b-xl border border-[#C7A562]/40 bg-[#14332B]/20 aspect-[4/5]",
+              variant === "botanical" &&
+                cn(
+                  "rounded-2xl border-4 border-white bg-white shadow-card",
+                  idx % 2 === 0 ? "aspect-[4/5]" : "aspect-square"
+                )
             )}
           >
             <img

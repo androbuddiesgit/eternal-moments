@@ -40,7 +40,7 @@ export const COMMERCIAL_PACKAGES: CommercialPackage[] = [
       "Halo Admin Eternal Moments, saya tertarik aktivasi *Paket Mempelai Mandiri (Rp 49.000)* untuk buat 1 undangan digital sendiri.",
     features: [
       "Akses dashboard mandiri (maksimal 1 undangan)",
-      "Bebas pilih 3 tema luxury editorial",
+      "Bebas pilih 6 tema eksklusif (Editorial, Jawa, Islami, Garden)",
       "Tamu personal tanpa batas + QR Code & Kirim WA",
       "Galeri foto, Love Story, Musik latar & Amplop Digital",
       "Kelola RSVP real-time & moderasi ucapan doa",

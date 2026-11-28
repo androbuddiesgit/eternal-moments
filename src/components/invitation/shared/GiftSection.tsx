@@ -5,12 +5,14 @@ import { Check, Copy, CreditCard, Gift, MapPin, QrCode } from "lucide-react";
 import type { WeddingGift } from "@/types/database";
 import { cn } from "@/lib/utils";
 
+import type { ThemeVariant } from "./CountdownTimer";
+
 export function GiftSection({
   gifts,
   variant = "classic",
 }: {
   gifts: WeddingGift[];
-  variant?: "classic" | "blossom" | "minimalist";
+  variant?: ThemeVariant;
 }) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -50,7 +52,13 @@ export function GiftSection({
               variant === "blossom" &&
                 "rounded-[1.8rem] border border-dusty-rose/30 bg-white/90 shadow-card",
               variant === "minimalist" &&
-                "border border-neutral-200 bg-white"
+                "border border-neutral-200 bg-white",
+              variant === "javanese" &&
+                "rounded-3xl border border-[#D4AF37]/40 bg-[#241A12] text-[#F5ECD7] shadow-xl",
+              variant === "emerald" &&
+                "rounded-3xl border border-[#1D473C]/20 bg-white text-[#14332B] shadow-card",
+              variant === "botanical" &&
+                "rounded-3xl border border-[#5A6E58]/25 bg-white/90 text-[#2E352D] shadow-card"
             )}
           >
             <div>
@@ -132,7 +140,13 @@ export function GiftSection({
                   variant === "blossom" &&
                     "rounded-full border border-dusty-rose/45 bg-dusty-rose-soft/60 hover:bg-dusty-rose-soft text-[#543E3E]",
                   variant === "minimalist" &&
-                    "rounded-none border border-neutral-900 bg-transparent hover:bg-neutral-900 hover:text-white text-neutral-900 uppercase"
+                    "rounded-none border border-neutral-900 bg-transparent hover:bg-neutral-900 hover:text-white text-neutral-900 uppercase",
+                  variant === "javanese" &&
+                    "rounded-full border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#F5ECD7] hover:text-[#1B140E]",
+                  variant === "emerald" &&
+                    "rounded-full border border-[#14332B]/40 bg-[#F4F8F6] hover:bg-[#14332B] hover:text-white text-[#14332B]",
+                  variant === "botanical" &&
+                    "rounded-full border border-[#5A6E58]/40 bg-[#F6F4EE] hover:bg-[#5A6E58] hover:text-white text-[#2E352D]"
                 )}
               >
                 {isCopied ? (

@@ -71,6 +71,72 @@ export const TEMPLATE_CATALOG: InvitationTemplate[] = [
     sort_order: 3,
     created_at: "2026-01-01T00:00:00Z",
   },
+  {
+    id: "tpl-royal-javanese",
+    slug: "royal-javanese",
+    name: "Royal Javanese",
+    subtitle: "Keraton Gold & Adat Jawa",
+    description:
+      "Kemegahan adat Jawa klasik bernuansa keraton dengan ornamen Gunungan emas, ukiran batik halus, dan atmosfer hangat berwibawa.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#D4AF37",
+    is_active: true,
+    config: {
+      palette: ["#1B140E", "#2A1F16", "#D4AF37", "#F5ECD7"],
+      highlights: [
+        "Gunungan Wayang Gold Opening",
+        "Ukiran Batik & Keraton Velvet Palette",
+        "Nuansa Tradisional Berkelas & Sakral",
+      ],
+    },
+    sort_order: 4,
+    created_at: "2026-01-01T00:00:00Z",
+  },
+  {
+    id: "tpl-islamic-emerald",
+    slug: "islamic-emerald",
+    name: "Islamic Emerald",
+    subtitle: "Islami Modern & Sage Mihrab",
+    description:
+      "Desain Islami kontemporer yang teduh dengan lengkung Mihrab elegan, pola bintang geometris, sentuhan zamrud lembut dan emas.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#1D473C",
+    is_active: true,
+    config: {
+      palette: ["#14332B", "#F4F8F6", "#C7A562", "#1D473C"],
+      highlights: [
+        "Kaligrafi Bismillah & Mihrab Arch",
+        "Ornamen Bintang Geometris Islami",
+        "Palette Zamrud Teduh & Elegan",
+      ],
+    },
+    sort_order: 5,
+    created_at: "2026-01-01T00:00:00Z",
+  },
+  {
+    id: "tpl-botanical-garden",
+    slug: "botanical-garden",
+    name: "Botanical Sage",
+    subtitle: "Outdoor Rustic & Olive Linen",
+    description:
+      "Nuansa taman outdoor yang segar dan intim dengan tekstur linen hangat, ilustrasi daun zaitun, dan aksen terracotta organik.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#5A6E58",
+    is_active: true,
+    config: {
+      palette: ["#F6F4EE", "#5A6E58", "#C47D61", "#2E352D"],
+      highlights: [
+        "Kartu Linen & Ilustrasi Daun Zaitun",
+        "Bingkai Polaroid Rustic Intimate",
+        "Cocok untuk Garden & Outdoor Wedding",
+      ],
+    },
+    sort_order: 6,
+    created_at: "2026-01-01T00:00:00Z",
+  },
 ];
 
 export function getDemoInvitationData(
@@ -124,6 +190,39 @@ export function getDemoInvitationData(
       hero: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1600&q=85",
       cover:
         "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
+    },
+    "royal-javanese": {
+      groom: "Bagas",
+      groomFull: "R. Bagas Prawira Kusuma, S.H.",
+      bride: "Sekar",
+      brideFull: "R.A. Sekar Arum Ningrum, S.Pd.",
+      hero: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=85",
+    },
+    "islamic-emerald": {
+      groom: "Fajar",
+      groomFull: "Muhammad Fajar Ramadhan, S.T.",
+      bride: "Aisyah",
+      brideFull: "Aisyah Humaira Azzahra, S.Ked.",
+      hero: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85",
+    },
+    "botanical-garden": {
+      groom: "Dimas",
+      groomFull: "Dimas Aditya Pratama, S.E.",
+      bride: "Klara",
+      brideFull: "Klara Melati Putri, S.Sn.",
+      hero: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85",
       closing:
         "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
     },

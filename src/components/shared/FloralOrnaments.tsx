@@ -176,3 +176,229 @@ export function WaxSealMonogram({
     </div>
   );
 }
+
+/**
+ * Hand-crafted stylized Javanese Gunungan Wayang SVG emblem
+ */
+export function GununganOrnament({
+  className,
+  color = "#D4AF37",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 170"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      {/* Outer Gunungan Silhouette */}
+      <path
+        d="M60 6C42 34 22 68 18 112C16 132 28 148 44 152H76C92 148 104 132 102 112C98 68 78 34 60 6Z"
+        stroke={color}
+        strokeWidth="1.6"
+        fill={color}
+        fillOpacity="0.08"
+      />
+      {/* Inner Ornamental Arch */}
+      <path
+        d="M60 22C47 44 33 72 30 108C29 124 38 136 50 139H70C82 136 91 124 90 108C87 72 73 44 60 22Z"
+        stroke={color}
+        strokeWidth="1"
+        opacity="0.7"
+      />
+      {/* Tree of Life Trunk & Branches */}
+      <path
+        d="M60 36V146M60 68C49 63 44 56 41 48M60 68C71 63 76 56 79 48M60 92C45 86 38 78 35 68M60 92C75 86 82 78 85 68M60 116C48 112 41 106 37 98M60 116C72 112 79 106 83 98"
+        stroke={color}
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      {/* Pedestal Base */}
+      <path
+        d="M36 156H84M44 162H76"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <circle cx="60" cy="28" r="2.5" fill={color} />
+      <circle cx="60" cy="82" r="3.2" fill={color} fillOpacity="0.85" />
+    </svg>
+  );
+}
+
+/**
+ * Javanese Kawung-inspired subtle corner flourish
+ */
+export function BatikCornerOrnament({
+  className,
+  color = "#D4AF37",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("pointer-events-none select-none", className)}
+      aria-hidden="true"
+    >
+      <path
+        d="M8 112V24C8 15 15 8 24 8H112"
+        stroke={color}
+        strokeWidth="1.3"
+        opacity="0.65"
+      />
+      <path
+        d="M16 96V30C16 22 22 16 30 16H96"
+        stroke={color}
+        strokeWidth="0.9"
+        opacity="0.4"
+      />
+      <ellipse
+        cx="32"
+        cy="32"
+        rx="10"
+        ry="5"
+        transform="rotate(45 32 32)"
+        stroke={color}
+        strokeWidth="1"
+        opacity="0.6"
+      />
+      <ellipse
+        cx="32"
+        cy="32"
+        rx="10"
+        ry="5"
+        transform="rotate(-45 32 32)"
+        stroke={color}
+        strokeWidth="1"
+        opacity="0.6"
+      />
+      <circle cx="32" cy="32" r="2" fill={color} opacity="0.7" />
+    </svg>
+  );
+}
+
+/**
+ * Islamic 8-point Rub el Hizb geometric star emblem
+ */
+export function IslamicStarOrnament({
+  className,
+  color = "#C7A562",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      <rect
+        x="14"
+        y="14"
+        width="36"
+        height="36"
+        stroke={color}
+        strokeWidth="1.2"
+        fill={color}
+        fillOpacity="0.08"
+      />
+      <rect
+        x="14"
+        y="14"
+        width="36"
+        height="36"
+        transform="rotate(45 32 32)"
+        stroke={color}
+        strokeWidth="1.2"
+        fill={color}
+        fillOpacity="0.08"
+      />
+      <circle cx="32" cy="32" r="7" stroke={color} strokeWidth="1" />
+      <circle cx="32" cy="32" r="2.2" fill={color} />
+    </svg>
+  );
+}
+
+/**
+ * Olive / Eucalyptus botanical branch for Outdoor Garden template
+ */
+export function OliveBranchOrnament({
+  className,
+  color = "#5A6E58",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 160 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 24C48 16 112 16 148 24"
+        stroke={color}
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+      <path
+        d="M44 19C36 10 26 9 20 14C28 20 36 22 44 19Z"
+        fill={color}
+        fillOpacity="0.22"
+        stroke={color}
+        strokeWidth="0.9"
+      />
+      <path
+        d="M66 17C59 7 50 5 44 10C51 17 59 19 66 17Z"
+        fill={color}
+        fillOpacity="0.22"
+        stroke={color}
+        strokeWidth="0.9"
+      />
+      <path
+        d="M94 17C101 7 110 5 116 10C109 17 101 19 94 17Z"
+        fill={color}
+        fillOpacity="0.22"
+        stroke={color}
+        strokeWidth="0.9"
+      />
+      <path
+        d="M116 19C124 10 134 9 140 14C132 20 124 22 116 19Z"
+        fill={color}
+        fillOpacity="0.22"
+        stroke={color}
+        strokeWidth="0.9"
+      />
+      <path
+        d="M54 20C48 29 40 32 34 30C40 23 47 20 54 20Z"
+        fill={color}
+        fillOpacity="0.18"
+        stroke={color}
+        strokeWidth="0.9"
+      />
+      <path
+        d="M106 20C112 29 120 32 126 30C120 23 113 20 106 20Z"
+        fill={color}
+        fillOpacity="0.18"
+        stroke={color}
+        strokeWidth="0.9"
+      />
+      <circle cx="80" cy="18" r="2.8" fill="#C47D61" />
+    </svg>
+  );
+}

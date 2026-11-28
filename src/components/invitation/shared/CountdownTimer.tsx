@@ -28,13 +28,21 @@ function computeTimeLeft(targetIso: string | null): TimeLeft {
   };
 }
 
+export type ThemeVariant =
+  | "classic"
+  | "blossom"
+  | "minimalist"
+  | "javanese"
+  | "emerald"
+  | "botanical";
+
 export function CountdownTimer({
   targetDate,
   variant = "classic",
   className,
 }: {
   targetDate: string | null;
-  variant?: "classic" | "blossom" | "minimalist";
+  variant?: ThemeVariant;
   className?: string;
 }) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
@@ -89,7 +97,13 @@ export function CountdownTimer({
               "rounded-2xl border border-soft-gold/35 bg-white/75 px-2 py-3.5 shadow-sm backdrop-blur-sm sm:px-5 sm:py-4",
             variant === "blossom" &&
               "rounded-3xl border border-dusty-rose/35 bg-white/80 px-2 py-3.5 shadow-sm backdrop-blur-sm sm:px-5 sm:py-4",
-            variant === "minimalist" && "px-3 py-2 sm:px-6"
+            variant === "minimalist" && "px-3 py-2 sm:px-6",
+            variant === "javanese" &&
+              "rounded-2xl border border-[#D4AF37]/40 bg-[#261C14]/85 px-2 py-3.5 shadow-lg backdrop-blur-sm sm:px-5 sm:py-4",
+            variant === "emerald" &&
+              "rounded-t-full rounded-b-xl border border-[#C7A562]/45 bg-[#14332B]/90 px-2 py-4 shadow-md sm:px-5",
+            variant === "botanical" &&
+              "rounded-2xl border border-[#5A6E58]/30 bg-white/85 px-2 py-3.5 shadow-sm sm:px-5 sm:py-4"
           )}
         >
           <span
@@ -97,7 +111,10 @@ export function CountdownTimer({
               "font-display text-2xl font-medium tabular-nums sm:text-3xl",
               variant === "classic" && "text-dark-brown",
               variant === "blossom" && "text-[#543E3E]",
-              variant === "minimalist" && "text-neutral-900 font-light"
+              variant === "minimalist" && "text-neutral-900 font-light",
+              variant === "javanese" && "text-[#F5ECD7]",
+              variant === "emerald" && "text-[#F4F8F6]",
+              variant === "botanical" && "text-[#2E352D]"
             )}
           >
             {String(item.value).padStart(2, "0")}
@@ -107,7 +124,10 @@ export function CountdownTimer({
               "mt-1 text-[10px] uppercase tracking-[0.2em]",
               variant === "classic" && "text-soft-gold-dark",
               variant === "blossom" && "text-dusty-rose-dark",
-              variant === "minimalist" && "text-neutral-500"
+              variant === "minimalist" && "text-neutral-500",
+              variant === "javanese" && "text-[#D4AF37]",
+              variant === "emerald" && "text-[#C7A562]",
+              variant === "botanical" && "text-[#5A6E58]"
             )}
           >
             {item.label}
