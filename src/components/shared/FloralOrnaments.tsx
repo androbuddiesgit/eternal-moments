@@ -402,3 +402,255 @@ export function OliveBranchOrnament({
     </svg>
   );
 }
+
+/**
+ * Stylized Sundanese Siger crown — tiered golden headdress for Sundanese Adat
+ */
+export function SigerOrnament({
+  className,
+  color = "#C9A227",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 96"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      {/* Crown base band */}
+      <path
+        d="M16 80H104"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M22 88H98"
+        stroke={color}
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.6"
+      />
+      {/* Tiered crown body */}
+      <path
+        d="M22 80L30 46L44 62L60 20L76 62L90 46L98 80Z"
+        stroke={color}
+        strokeWidth="1.6"
+        fill={color}
+        fillOpacity="0.1"
+        strokeLinejoin="round"
+      />
+      {/* Inner arches */}
+      <path
+        d="M60 34V72M60 52C50 48 44 42 41 34M60 52C70 48 76 42 79 34"
+        stroke={color}
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      {/* Peak jewels */}
+      <circle cx="30" cy="42" r="2.6" fill={color} />
+      <circle cx="60" cy="16" r="3.2" fill={color} />
+      <circle cx="90" cy="42" r="2.6" fill={color} />
+      <circle cx="44" cy="58" r="1.8" fill={color} opacity="0.8" />
+      <circle cx="76" cy="58" r="1.8" fill={color} opacity="0.8" />
+      {/* Base beads */}
+      <circle cx="34" cy="80" r="1.6" fill={color} opacity="0.7" />
+      <circle cx="60" cy="80" r="1.6" fill={color} opacity="0.7" />
+      <circle cx="86" cy="80" r="1.6" fill={color} opacity="0.7" />
+    </svg>
+  );
+}
+
+/**
+ * Mega Mendung batik cloud band — layered Cirebon cloud scallops
+ */
+export function MegaMendungOrnament({
+  className,
+  color = "#C9A227",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 240 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <path
+        d="M0 26a15 13 0 0 1 30 0a15 13 0 0 1 30 0a15 13 0 0 1 30 0a15 13 0 0 1 30 0a15 13 0 0 1 30 0a15 13 0 0 1 30 0a15 13 0 0 1 30 0a15 13 0 0 1 30 0"
+        stroke={color}
+        strokeWidth="1.2"
+        fill={color}
+        fillOpacity="0.08"
+      />
+      <path
+        d="M15 38a11 9 0 0 1 22 0a11 9 0 0 1 22 0a11 9 0 0 1 22 0a11 9 0 0 1 22 0a11 9 0 0 1 22 0a11 9 0 0 1 22 0a11 9 0 0 1 22 0a11 9 0 0 1 22 0"
+        stroke={color}
+        strokeWidth="0.9"
+        opacity="0.55"
+      />
+      <circle cx="30" cy="12" r="1.8" fill={color} opacity="0.7" />
+      <circle cx="90" cy="8" r="1.8" fill={color} opacity="0.7" />
+      <circle cx="150" cy="12" r="1.8" fill={color} opacity="0.7" />
+      <circle cx="210" cy="8" r="1.8" fill={color} opacity="0.7" />
+    </svg>
+  );
+}
+
+/**
+ * Tropical palm frond — long curved stem with tapered leaflets
+ */
+export function PalmLeafOrnament({
+  className,
+  color = "#1F5F6B",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      <path
+        d="M60 112C56 76 56 42 62 8"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      <path
+        d="M59 96C40 92 24 82 14 66C32 68 48 78 59 96Z"
+        fill={color}
+        fillOpacity="0.16"
+        stroke={color}
+        strokeWidth="1"
+      />
+      <path
+        d="M59 78C42 72 28 60 20 44C36 48 50 60 59 78Z"
+        fill={color}
+        fillOpacity="0.16"
+        stroke={color}
+        strokeWidth="1"
+      />
+      <path
+        d="M60 60C46 52 36 40 30 26C44 32 54 44 60 60Z"
+        fill={color}
+        fillOpacity="0.16"
+        stroke={color}
+        strokeWidth="1"
+      />
+      <path
+        d="M60 96C79 92 95 82 105 66C87 68 71 78 60 96Z"
+        fill={color}
+        fillOpacity="0.16"
+        stroke={color}
+        strokeWidth="1"
+      />
+      <path
+        d="M61 78C78 72 92 60 100 44C84 48 70 60 61 78Z"
+        fill={color}
+        fillOpacity="0.16"
+        stroke={color}
+        strokeWidth="1"
+      />
+      <path
+        d="M61 60C75 52 85 40 91 26C77 32 67 44 61 60Z"
+        fill={color}
+        fillOpacity="0.16"
+        stroke={color}
+        strokeWidth="1"
+      />
+      <circle cx="62" cy="8" r="2.4" fill={color} />
+    </svg>
+  );
+}
+
+/**
+ * Gentle ocean wave divider — two stacked wave lines
+ */
+export function WaveDivider({
+  className,
+  color = "#1F5F6B",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 200 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <path
+        d="M0 12C25 2 50 2 75 12C100 22 125 22 150 12C175 2 190 2 200 12"
+        stroke={color}
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      <path
+        d="M0 19C25 11 50 11 75 19C100 26 125 26 150 19C175 11 190 11 200 19"
+        stroke={color}
+        strokeWidth="0.9"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Art-deco diamond emblem — nested diamonds for Dark Luxury
+ */
+export function LuxeDiamondOrnament({
+  className,
+  color = "#C6A15B",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      <path
+        d="M32 4L60 32L32 60L4 32Z"
+        stroke={color}
+        strokeWidth="1.2"
+        fill={color}
+        fillOpacity="0.06"
+      />
+      <path
+        d="M32 15L49 32L32 49L15 32Z"
+        stroke={color}
+        strokeWidth="1"
+        opacity="0.85"
+      />
+      <circle cx="32" cy="32" r="3" fill={color} />
+      <circle cx="32" cy="4" r="1.6" fill={color} opacity="0.8" />
+      <circle cx="32" cy="60" r="1.6" fill={color} opacity="0.8" />
+      <circle cx="4" cy="32" r="1.6" fill={color} opacity="0.8" />
+      <circle cx="60" cy="32" r="1.6" fill={color} opacity="0.8" />
+    </svg>
+  );
+}

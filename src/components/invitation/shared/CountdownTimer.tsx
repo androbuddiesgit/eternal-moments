@@ -34,7 +34,10 @@ export type ThemeVariant =
   | "minimalist"
   | "javanese"
   | "emerald"
-  | "botanical";
+  | "botanical"
+  | "sundanese"
+  | "beach"
+  | "luxury";
 
 export function CountdownTimer({
   targetDate,
@@ -103,7 +106,13 @@ export function CountdownTimer({
             variant === "emerald" &&
               "rounded-t-full rounded-b-xl border border-[#C7A562]/45 bg-[#14332B]/90 px-2 py-4 shadow-md sm:px-5",
             variant === "botanical" &&
-              "rounded-2xl border border-[#5A6E58]/30 bg-white/85 px-2 py-3.5 shadow-sm sm:px-5 sm:py-4"
+              "rounded-2xl border border-[#5A6E58]/30 bg-white/85 px-2 py-3.5 shadow-sm sm:px-5 sm:py-4",
+            variant === "sundanese" &&
+              "rounded-2xl border border-[#C9A227]/40 bg-[#451515]/85 px-2 py-3.5 shadow-lg backdrop-blur-sm sm:px-5 sm:py-4",
+            variant === "beach" &&
+              "rounded-3xl border border-[#1F5F6B]/25 bg-white/85 px-2 py-3.5 shadow-sm backdrop-blur-sm sm:px-5 sm:py-4",
+            variant === "luxury" &&
+              "border border-[#C6A15B]/35 bg-[#17171B]/90 px-2 py-3.5 shadow-lg backdrop-blur-sm sm:px-5 sm:py-4"
           )}
         >
           <span
@@ -114,7 +123,10 @@ export function CountdownTimer({
               variant === "minimalist" && "text-neutral-900 font-light",
               variant === "javanese" && "text-[#F5ECD7]",
               variant === "emerald" && "text-[#F4F8F6]",
-              variant === "botanical" && "text-[#2E352D]"
+              variant === "botanical" && "text-[#2E352D]",
+              variant === "sundanese" && "text-[#F7EFE3]",
+              variant === "beach" && "text-[#23414A]",
+              variant === "luxury" && "text-[#F2EDE3] font-light"
             )}
           >
             {String(item.value).padStart(2, "0")}
@@ -127,7 +139,10 @@ export function CountdownTimer({
               variant === "minimalist" && "text-neutral-500",
               variant === "javanese" && "text-[#D4AF37]",
               variant === "emerald" && "text-[#C7A562]",
-              variant === "botanical" && "text-[#5A6E58]"
+              variant === "botanical" && "text-[#5A6E58]",
+              variant === "sundanese" && "text-[#C9A227]",
+              variant === "beach" && "text-[#1F5F6B]",
+              variant === "luxury" && "text-[#C6A15B]"
             )}
           >
             {item.label}

@@ -106,7 +106,13 @@ export function RsvpForm({
           variant === "emerald" &&
             "rounded-3xl border border-[#1D473C]/25 bg-white shadow-card text-[#14332B]",
           variant === "botanical" &&
-            "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]"
+            "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]",
+          variant === "sundanese" &&
+            "rounded-3xl border border-[#C9A227]/40 bg-[#451515] text-[#F7EFE3] shadow-xl",
+          variant === "beach" &&
+            "rounded-3xl border border-[#1F5F6B]/25 bg-white shadow-card text-[#23414A]",
+          variant === "luxury" &&
+            "border border-[#C6A15B]/35 bg-[#17171B] text-[#F2EDE3]"
         )}
       >
         <div
@@ -114,7 +120,10 @@ export function RsvpForm({
             "mx-auto flex h-12 w-12 items-center justify-center rounded-full",
             variant === "classic" && "bg-champagne/60 text-soft-gold-dark",
             variant === "blossom" && "bg-dusty-rose-soft text-dusty-rose-dark",
-            variant === "minimalist" && "bg-neutral-900 text-white"
+            variant === "minimalist" && "bg-neutral-900 text-white",
+            variant === "sundanese" && "bg-[#C9A227]/20 text-[#C9A227]",
+            variant === "beach" && "bg-[#1F5F6B]/10 text-[#1F5F6B]",
+            variant === "luxury" && "bg-[#C6A15B]/15 text-[#C6A15B]"
           )}
         >
           <CheckCircle2 className="h-6 w-6" />
@@ -145,7 +154,13 @@ export function RsvpForm({
         variant === "emerald" &&
           "rounded-3xl border border-[#1D473C]/20 bg-white shadow-card text-[#14332B]",
         variant === "botanical" &&
-          "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]"
+          "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]",
+        variant === "sundanese" &&
+          "rounded-3xl border border-[#C9A227]/35 bg-[#3A0B0B]/95 text-[#F7EFE3] shadow-xl",
+        variant === "beach" &&
+          "rounded-3xl border border-[#1F5F6B]/25 bg-white/90 shadow-card text-[#23414A]",
+        variant === "luxury" &&
+          "border border-[#C6A15B]/35 bg-[#17171B]/95 text-[#F2EDE3]"
       )}
     >
       {/* Honeypot anti-spam field */}
@@ -207,9 +222,19 @@ export function RsvpForm({
                     "border-[#14332B] bg-[#14332B] text-[#F4F8F6]",
                   active && variant === "botanical" &&
                     "border-[#5A6E58] bg-[#5A6E58] text-[#F6F4EE]",
+                  active && variant === "sundanese" &&
+                    "border-[#C9A227] bg-[#C9A227] text-[#2E0D0D]",
+                  active && variant === "beach" &&
+                    "border-[#1F5F6B] bg-[#1F5F6B] text-white",
+                  active && variant === "luxury" &&
+                    "border-[#C6A15B] bg-[#C6A15B] text-[#0D0D0F]",
                   !active &&
                     (variant === "javanese"
                       ? "border-[#D4AF37]/30 bg-[#1B140E]/70 text-[#F5ECD7]/80 hover:border-[#D4AF37]"
+                      : variant === "sundanese"
+                      ? "border-[#C9A227]/30 bg-[#2E0D0D]/70 text-[#F7EFE3]/80 hover:border-[#C9A227]"
+                      : variant === "luxury"
+                      ? "border-[#C6A15B]/30 bg-[#0D0D0F]/70 text-[#F2EDE3]/80 hover:border-[#C6A15B]"
                       : "border-champagne-dark/60 bg-white/70 text-dark-brown-light hover:border-soft-gold")
                 )}
               >
@@ -281,7 +306,13 @@ export function RsvpForm({
           variant === "emerald" &&
             "rounded-full bg-[#14332B] text-[#F4F8F6] hover:bg-[#1D473C]",
           variant === "botanical" &&
-            "rounded-full bg-[#5A6E58] text-[#F6F4EE] hover:bg-[#495B47]"
+            "rounded-full bg-[#5A6E58] text-[#F6F4EE] hover:bg-[#495B47]",
+          variant === "sundanese" &&
+            "rounded-full bg-[#C9A227] text-[#2E0D0D] hover:bg-[#E3C766] font-semibold",
+          variant === "beach" &&
+            "rounded-full bg-[#1F5F6B] text-white hover:bg-[#2E6E7E]",
+          variant === "luxury" &&
+            "bg-[#C6A15B] text-[#0D0D0F] hover:bg-[#D9BC7E] uppercase tracking-[0.18em] text-xs font-semibold"
         )}
       >
         {submitting ? (

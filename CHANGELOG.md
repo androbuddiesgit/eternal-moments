@@ -6,6 +6,23 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.4.0] — 2026-11-28
+
+### Added
+- **3 Template Undangan Baru (Total 9 Tema Eksklusif)**:
+  - **Sundanese Adat** (`sundanese`): Adat Sunda bernuansa merah marun-emas dengan mahkota Siger, motif Mega Mendung khas Cirebon, dan sapaan Panganten Sunda.
+  - **Beach Tropical** (`beach-tropical`): Pantai tropis biru laut & pasir dengan daun palem, pembatas ombak, dan aksen koral — cocok untuk pernikahan tepi pantai dan Bali.
+  - **Dark Luxury** (`dark-luxury`): Black-tie elegan hitam pekat & emas sampanye dengan monogram berlian art-deco, garis emas tipis, dan tipografi serif ringan.
+- **Ornamen SVG Baru**: `SigerOrnament`, `MegaMendungOrnament`, `PalmLeafOrnament`, `WaveDivider`, dan `LuxeDiamondOrnament` di `src/components/shared/FloralOrnaments.tsx`.
+- **Migrasi Database**: `supabase/migrations/0006_seed_templates_batch2.sql` untuk seed 3 template baru ke PostgreSQL.
+- **Demo & Sitemap**: Rute live preview `/demo/sundanese`, `/demo/beach-tropical`, `/demo/dark-luxury` serta pembaruan `sitemap.ts` dan landing page.
+
+### Changed
+- Memperluas dukungan varian tema (`sundanese`, `beach`, `luxury`) pada seluruh komponen interaktif: `CountdownTimer`, `FloatingMusicPlayer`, `GalleryLightbox`, `RsvpForm`, `WishesSection`, dan `GiftSection`.
+- Demo invitation ID kini memakai peta suffix per template (1–9) agar tiap demo punya ID unik, menggantikan ternary lama yang menyamakan semua template baru ke "3".
+
+---
+
 ## [1.3.0] — 2026-11-28 (`dcd10a8`)
 
 ### Added

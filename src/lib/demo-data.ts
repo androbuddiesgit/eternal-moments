@@ -137,6 +137,72 @@ export const TEMPLATE_CATALOG: InvitationTemplate[] = [
     sort_order: 6,
     created_at: "2026-01-01T00:00:00Z",
   },
+  {
+    id: "tpl-sundanese",
+    slug: "sundanese",
+    name: "Sundanese Adat",
+    subtitle: "Siger Gold & Mega Mendung",
+    description:
+      "Kemegahan adat Sunda dengan mahkota Siger emas, motif Mega Mendung khas Cirebon, dan nuansa merah marun hangat yang berwibawa.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#C9A227",
+    is_active: true,
+    config: {
+      palette: ["#2E0D0D", "#451515", "#C9A227", "#F7EFE3"],
+      highlights: [
+        "Mahkota Siger Emas",
+        "Motif Mega Mendung Khas Cirebon",
+        "Nuansa Adat Sunda yang Anggun",
+      ],
+    },
+    sort_order: 7,
+    created_at: "2026-01-01T00:00:00Z",
+  },
+  {
+    id: "tpl-beach-tropical",
+    slug: "beach-tropical",
+    name: "Beach Tropical",
+    subtitle: "Ocean Blue & Sandy Shores",
+    description:
+      "Suasana pantai yang segar dan lapang dengan daun palem, biru laut, dan aksen koral — cocok untuk pernikahan tepi pantai dan Bali.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#1F5F6B",
+    is_active: true,
+    config: {
+      palette: ["#F7F1E5", "#FFFFFF", "#1F5F6B", "#23414A"],
+      highlights: [
+        "Daun Palem & Ombak Pantai",
+        "Palet Biru Laut & Pasir Hangat",
+        "Nuansa Liburan Tropis yang Ringan",
+      ],
+    },
+    sort_order: 8,
+    created_at: "2026-01-01T00:00:00Z",
+  },
+  {
+    id: "tpl-dark-luxury",
+    slug: "dark-luxury",
+    name: "Dark Luxury",
+    subtitle: "Black Tie & Champagne Gold",
+    description:
+      "Elegansi black-tie dengan latar hitam pekat, garis emas tipis, dan tipografi serif mewah untuk perayaan malam yang berkelas.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#C6A15B",
+    is_active: true,
+    config: {
+      palette: ["#0D0D0F", "#17171B", "#C6A15B", "#F2EDE3"],
+      highlights: [
+        "Black-Tie Evening Elegance",
+        "Garis Emas Tipis & Monogram Berlian",
+        "Suasana Malam Mewah & Intim",
+      ],
+    },
+    sort_order: 9,
+    created_at: "2026-01-01T00:00:00Z",
+  },
 ];
 
 export function getDemoInvitationData(
@@ -226,21 +292,60 @@ export function getDemoInvitationData(
       closing:
         "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
     },
+    sundanese: {
+      groom: "Rangga",
+      groomFull: "Rangga Gumilang Purnama, S.T.",
+      bride: "Kirana",
+      brideFull: "Kirana Dewi Lestari, S.E.",
+      hero: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
+    },
+    "beach-tropical": {
+      groom: "Bayu",
+      groomFull: "Bayu Samudra Wijaya, S.Kel.",
+      bride: "Maya",
+      brideFull: "Maya Kirana Sari, S.Pi.",
+      hero: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1400&q=85",
+    },
+    "dark-luxury": {
+      groom: "Arka",
+      groomFull: "Arka Pradana Mahesa, M.B.A.",
+      bride: "Sofia",
+      brideFull: "Sofia Amelia Rahmawati, S.E.",
+      hero: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85",
+    },
   };
 
   const c = coupleMap[templateSlug];
+
+  const demoIdSuffix: Record<TemplateSlug, string> = {
+    "eternal-classic": "1",
+    "romantic-blossom": "2",
+    "modern-minimalist": "3",
+    "royal-javanese": "4",
+    "islamic-emerald": "5",
+    "botanical-garden": "6",
+    sundanese: "7",
+    "beach-tropical": "8",
+    "dark-luxury": "9",
+  };
 
   return {
     isDemo: true,
     templateSlug,
     invitation: {
-      id: `00000000-0000-0000-0000-00000000000${
-        templateSlug === "eternal-classic"
-          ? "1"
-          : templateSlug === "romantic-blossom"
-          ? "2"
-          : "3"
-      }`,
+      id: `00000000-0000-0000-0000-00000000000${demoIdSuffix[templateSlug]}`,
       owner_id: "demo-owner",
       template_id: `tpl-${templateSlug}`,
       slug: `${c.groom.toLowerCase()}-${c.bride.toLowerCase()}`,

@@ -5,13 +5,16 @@ Platform undangan pernikahan digital **multi-tenant** bergaya **Luxury Editorial
 ## Fitur Utama
 
 ### 1. Public Wedding Invitation
-- **6 Template Eksklusif Berkarakter Berbeda** (bukan sekadar ganti warna):
+- **9 Template Eksklusif Berkarakter Berbeda** (bukan sekadar ganti warna):
   - **Eternal Classic** (`/demo/eternal-classic`) — Ivory & Soft Gold, wax-seal envelope opening, arch portrait hero, alternating love timeline.
   - **Romantic Blossom** (`/demo/romantic-blossom`) — Dusty Rose & Botanical Floral, petal veil opening, organic editorial cards.
   - **Modern Minimalist** (`/demo/modern-minimalist`) — Clean White & High-Fashion Typography, split-curtain lookbook cover, Swiss gallery grid.
   - **Royal Javanese** (`/demo/royal-javanese`) — Adat Jawa Keraton Gold & Dark Teak dengan ornamen Gunungan Wayang & sudut batik Kawung.
   - **Islamic Emerald** (`/demo/islamic-emerald`) — Islami Modern dengan lengkung Mihrab, kaligrafi Bismillah, dan bintang geometris.
   - **Botanical Sage** (`/demo/botanical-garden`) — Outdoor Rustic linen hangat, ilustrasi daun zaitun, dan bingkai Polaroid.
+  - **Sundanese Adat** (`/demo/sundanese`) — Adat Sunda mahkota Siger emas & Mega Mendung dengan nuansa merah marun berwibawa.
+  - **Beach Tropical** (`/demo/beach-tropical`) — Pantai Bali biru laut & pasir dengan daun palem dan aksen koral.
+  - **Dark Luxury** (`/demo/dark-luxury`) — Black-tie hitam pekat & emas sampanye dengan garis emas tipis dan monogram berlian.
 - **12 Section Lengkap**: Opening Invitation (nama tamu personal + amplop interaktif), Hero + Real-Time Countdown, Opening Greeting, Couple Profile, Love Story Timeline, Wedding Events (Akad & Resepsi + Google Maps & Add to Calendar), Photo Gallery Lightbox, RSVP Form, Wedding Wishes, Wedding Gift (Rekening, QRIS, Alamat Kado + Salin Instan), Closing Section, dan Floating Music Player (tidak autoplay sebelum interaksi pengguna).
 - **SEO & WhatsApp Preview**: Dynamic server-side `generateMetadata`, Open Graph image generator (`/api/og`), dynamic `sitemap.xml`, dan `robots.txt`.
 
@@ -22,7 +25,7 @@ Platform undangan pernikahan digital **multi-tenant** bergaya **Luxury Editorial
 - **Guest Management**: Tambah/edit/hapus tamu, **Import CSV**, **Export CSV**, **Kirim WhatsApp 1-klik**, generate personal URL (`domain.com/slug/guest-token`), dan **QR Code PNG downloadable**.
 - **RSVP Management**: Filter, pencarian, dan **Export CSV**.
 - **Wedding Wishes Moderation**: Tampilkan/sembunyikan ucapan, tandai favorit, dan hapus.
-- **Template Settings**: Pratinjau dan terapkan 6 tema secara instan.
+- **Template Settings**: Pratinjau dan terapkan 9 tema secara instan.
 - **Account Settings & White-Label**: Pembaruan profil, kata sandi, dan custom brand footer khusus Partner Jasa.
 - **Super Admin Panel (`/dashboard/admin`)**: Aktivasi 1-klik untuk Paket Mempelai (limit 1), Paket VIP Terima Beres, dan perpanjangan bulanan (+30 hari) untuk Paket Partner Jasa.
 
@@ -64,6 +67,7 @@ Buka **Supabase Dashboard → SQL Editor** (atau gunakan Supabase CLI `supabase 
 3. `supabase/migrations/0003_seed_templates.sql`
 4. `supabase/migrations/0004_plans_and_whitelabel.sql`
 5. `supabase/migrations/0005_seed_more_templates.sql`
+6. `supabase/migrations/0006_seed_templates_batch2.sql`
 
 ### 4. Jalankan Development Server
 ```bash
@@ -76,6 +80,9 @@ Buka `http://localhost:3000` untuk melihat landing page, atau:
 - `/demo/royal-javanese`
 - `/demo/islamic-emerald`
 - `/demo/botanical-garden`
+- `/demo/sundanese`
+- `/demo/beach-tropical`
+- `/demo/dark-luxury`
 - `/register` & `/login` untuk masuk ke Admin Dashboard.
 
 Lihat riwayat perubahan lengkap di [CHANGELOG.md](./CHANGELOG.md).

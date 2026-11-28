@@ -78,7 +78,16 @@ export function GalleryLightbox({
                 cn(
                   "rounded-2xl border-4 border-white bg-white shadow-card",
                   idx % 2 === 0 ? "aspect-[4/5]" : "aspect-square"
-                )
+                ),
+              variant === "sundanese" &&
+                "rounded-2xl border border-[#C9A227]/40 bg-[#451515] aspect-[4/5] shadow-lg",
+              variant === "beach" &&
+                cn(
+                  "rounded-[2rem] border-4 border-white bg-white shadow-card",
+                  idx % 2 === 0 ? "aspect-[4/5]" : "aspect-square"
+                ),
+              variant === "luxury" &&
+                "border border-[#C6A15B]/35 bg-[#17171B] aspect-[4/5]"
             )}
           >
             <img

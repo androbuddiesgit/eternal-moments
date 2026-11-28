@@ -111,7 +111,13 @@ export function WishesSection({
           variant === "emerald" &&
             "rounded-3xl border border-[#1D473C]/20 bg-white shadow-card text-[#14332B]",
           variant === "botanical" &&
-            "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]"
+            "rounded-3xl border border-[#5A6E58]/25 bg-white/90 shadow-card text-[#2E352D]",
+          variant === "sundanese" &&
+            "rounded-3xl border border-[#C9A227]/35 bg-[#3A0B0B]/95 text-[#F7EFE3] shadow-xl",
+          variant === "beach" &&
+            "rounded-3xl border border-[#1F5F6B]/25 bg-white/90 shadow-card text-[#23414A]",
+          variant === "luxury" &&
+            "border border-[#C6A15B]/35 bg-[#17171B]/95 text-[#F2EDE3]"
         )}
       >
         <div className="hidden" aria-hidden="true">
@@ -184,7 +190,13 @@ export function WishesSection({
             variant === "emerald" &&
               "rounded-full bg-[#14332B] text-[#F4F8F6] hover:bg-[#1D473C]",
             variant === "botanical" &&
-              "rounded-full bg-[#5A6E58] text-[#F6F4EE] hover:bg-[#495B47]"
+              "rounded-full bg-[#5A6E58] text-[#F6F4EE] hover:bg-[#495B47]",
+            variant === "sundanese" &&
+              "rounded-full bg-[#C9A227] text-[#2E0D0D] hover:bg-[#E3C766] font-semibold",
+            variant === "beach" &&
+              "rounded-full bg-[#1F5F6B] text-white hover:bg-[#2E6E7E]",
+            variant === "luxury" &&
+              "bg-[#C6A15B] text-[#0D0D0F] hover:bg-[#D9BC7E] uppercase tracking-[0.18em] text-xs font-semibold"
           )}
         >
           {submitting ? (
@@ -228,7 +240,13 @@ export function WishesSection({
                   variant === "emerald" &&
                     "rounded-2xl border border-[#1D473C]/15 bg-white text-[#14332B]",
                   variant === "botanical" &&
-                    "rounded-2xl border border-[#5A6E58]/20 bg-white/90 text-[#2E352D]"
+                    "rounded-2xl border border-[#5A6E58]/20 bg-white/90 text-[#2E352D]",
+                  variant === "sundanese" &&
+                    "rounded-2xl border border-[#C9A227]/30 bg-[#451515]/85 text-[#F7EFE3]",
+                  variant === "beach" &&
+                    "rounded-2xl border border-[#1F5F6B]/20 bg-white/90 text-[#23414A]",
+                  variant === "luxury" &&
+                    "border border-[#C6A15B]/30 bg-[#17171B]/85 text-[#F2EDE3]"
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -241,7 +259,13 @@ export function WishesSection({
                         variant === "blossom" &&
                           "bg-dusty-rose-soft text-dusty-rose-dark",
                         variant === "minimalist" &&
-                          "bg-neutral-100 text-neutral-800"
+                          "bg-neutral-100 text-neutral-800",
+                        variant === "sundanese" &&
+                          "bg-[#C9A227]/20 text-[#C9A227]",
+                        variant === "beach" &&
+                          "bg-[#1F5F6B]/10 text-[#1F5F6B]",
+                        variant === "luxury" &&
+                          "bg-[#C6A15B]/15 text-[#C6A15B]"
                       )}
                     >
                       {wish.sender_name.slice(0, 1).toUpperCase()}

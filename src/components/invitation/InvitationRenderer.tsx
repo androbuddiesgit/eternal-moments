@@ -9,6 +9,9 @@ import { ModernMinimalistTemplate } from "./templates/ModernMinimalistTemplate";
 import { RoyalJavaneseTemplate } from "./templates/RoyalJavaneseTemplate";
 import { IslamicEmeraldTemplate } from "./templates/IslamicEmeraldTemplate";
 import { BotanicalGardenTemplate } from "./templates/BotanicalGardenTemplate";
+import { SundaneseTemplate } from "./templates/SundaneseTemplate";
+import { BeachTropicalTemplate } from "./templates/BeachTropicalTemplate";
+import { DarkLuxuryTemplate } from "./templates/DarkLuxuryTemplate";
 import { TEMPLATE_CATALOG } from "@/lib/demo-data";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +25,9 @@ const TEMPLATE_REGISTRY: Record<
   "royal-javanese": RoyalJavaneseTemplate,
   "islamic-emerald": IslamicEmeraldTemplate,
   "botanical-garden": BotanicalGardenTemplate,
+  sundanese: SundaneseTemplate,
+  "beach-tropical": BeachTropicalTemplate,
+  "dark-luxury": DarkLuxuryTemplate,
 };
 
 export function InvitationRenderer({

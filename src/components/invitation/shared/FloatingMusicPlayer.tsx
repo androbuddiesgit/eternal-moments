@@ -150,7 +150,13 @@ export function FloatingMusicPlayer({
           variant === "emerald" &&
             "border-[#C7A562]/50 bg-[#14332B]/95 text-[#F4F8F6]",
           variant === "botanical" &&
-            "border-[#5A6E58]/40 bg-[#F6F4EE]/95 text-[#2E352D]"
+            "border-[#5A6E58]/40 bg-[#F6F4EE]/95 text-[#2E352D]",
+          variant === "sundanese" &&
+            "border-[#C9A227]/50 bg-[#3A0B0B]/95 text-[#F7EFE3]",
+          variant === "beach" &&
+            "border-[#1F5F6B]/40 bg-white/95 text-[#23414A]",
+          variant === "luxury" &&
+            "border-[#C6A15B]/50 bg-[#17171B]/95 text-[#F2EDE3]"
         )}
       >
         <button
@@ -164,7 +170,10 @@ export function FloatingMusicPlayer({
             variant === "minimalist" && "bg-neutral-900 text-white",
             variant === "javanese" && "bg-[#D4AF37] text-[#1B140E]",
             variant === "emerald" && "bg-[#C7A562] text-[#14332B]",
-            variant === "botanical" && "bg-[#5A6E58] text-[#F6F4EE]"
+            variant === "botanical" && "bg-[#5A6E58] text-[#F6F4EE]",
+            variant === "sundanese" && "bg-[#C9A227] text-[#2E0D0D]",
+            variant === "beach" && "bg-[#1F5F6B] text-white",
+            variant === "luxury" && "bg-[#C6A15B] text-[#0D0D0F]"
           )}
         >
           {isPlaying ? (

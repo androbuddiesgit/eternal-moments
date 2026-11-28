@@ -58,7 +58,13 @@ export function GiftSection({
               variant === "emerald" &&
                 "rounded-3xl border border-[#1D473C]/20 bg-white text-[#14332B] shadow-card",
               variant === "botanical" &&
-                "rounded-3xl border border-[#5A6E58]/25 bg-white/90 text-[#2E352D] shadow-card"
+                "rounded-3xl border border-[#5A6E58]/25 bg-white/90 text-[#2E352D] shadow-card",
+              variant === "sundanese" &&
+                "rounded-3xl border border-[#C9A227]/40 bg-[#451515] text-[#F7EFE3] shadow-xl",
+              variant === "beach" &&
+                "rounded-3xl border border-[#1F5F6B]/20 bg-white text-[#23414A] shadow-card",
+              variant === "luxury" &&
+                "border border-[#C6A15B]/35 bg-[#17171B] text-[#F2EDE3]"
             )}
           >
             <div>
@@ -68,7 +74,10 @@ export function GiftSection({
                     "inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em]",
                     variant === "classic" && "text-soft-gold-dark",
                     variant === "blossom" && "text-dusty-rose-dark",
-                    variant === "minimalist" && "text-neutral-500"
+                    variant === "minimalist" && "text-neutral-500",
+                    variant === "sundanese" && "text-[#C9A227]",
+                    variant === "beach" && "text-[#1F5F6B]",
+                    variant === "luxury" && "text-[#C6A15B]"
                   )}
                 >
                   {gift.gift_type === "address" ? (
@@ -146,7 +155,13 @@ export function GiftSection({
                   variant === "emerald" &&
                     "rounded-full border border-[#14332B]/40 bg-[#F4F8F6] hover:bg-[#14332B] hover:text-white text-[#14332B]",
                   variant === "botanical" &&
-                    "rounded-full border border-[#5A6E58]/40 bg-[#F6F4EE] hover:bg-[#5A6E58] hover:text-white text-[#2E352D]"
+                    "rounded-full border border-[#5A6E58]/40 bg-[#F6F4EE] hover:bg-[#5A6E58] hover:text-white text-[#2E352D]",
+                  variant === "sundanese" &&
+                    "rounded-full border border-[#C9A227] bg-[#C9A227]/15 hover:bg-[#C9A227] text-[#F7EFE3] hover:text-[#2E0D0D]",
+                  variant === "beach" &&
+                    "rounded-full border border-[#1F5F6B]/40 bg-[#F7F1E5] hover:bg-[#1F5F6B] hover:text-white text-[#23414A]",
+                  variant === "luxury" &&
+                    "border border-[#C6A15B] bg-transparent hover:bg-[#C6A15B] hover:text-[#0D0D0F] text-[#F2EDE3] uppercase"
                 )}
               >
                 {isCopied ? (

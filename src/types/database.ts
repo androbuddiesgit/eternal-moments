@@ -4,7 +4,10 @@ export type TemplateSlug =
   | "modern-minimalist"
   | "royal-javanese"
   | "islamic-emerald"
-  | "botanical-garden";
+  | "botanical-garden"
+  | "sundanese"
+  | "beach-tropical"
+  | "dark-luxury";
 
 export type InvitationStatus = "draft" | "published" | "archived";
 export type EventType = "akad" | "resepsi" | "other";

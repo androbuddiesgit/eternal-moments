@@ -12,6 +12,9 @@ const ALLOWED_DEMOS = new Set<TemplateSlug>([
   "royal-javanese",
   "islamic-emerald",
   "botanical-garden",
+  "sundanese",
+  "beach-tropical",
+  "dark-luxury",
 ]);
 
 export async function generateMetadata({

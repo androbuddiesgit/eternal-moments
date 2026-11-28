@@ -23,6 +23,9 @@ const VALID_TEMPLATES = new Set<TemplateSlug>([
   "royal-javanese",
   "islamic-emerald",
   "botanical-garden",
+  "sundanese",
+  "beach-tropical",
+  "dark-luxury",
 ]);
 
 function normalizeTemplateSlug(slug: string | null | undefined): TemplateSlug {
