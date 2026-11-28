@@ -45,6 +45,8 @@ export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,6 +66,18 @@ export default function RegisterPage() {
 
     if (password.length < 8) {
       setError("Kata sandi minimal 8 karakter untuk keamanan akun Anda.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Konfirmasi kata sandi tidak cocok dengan kata sandi Anda.");
+      return;
+    }
+
+    if (!termsAccepted) {
+      setError(
+        "Anda harus menyetujui Syarat & Ketentuan dan Kebijakan Privasi untuk membuat akun."
+      );
       return;
     }
 
@@ -141,8 +155,8 @@ export default function RegisterPage() {
       </Suspense>
       <div className="relative hidden flex-col justify-between overflow-hidden bg-dark-brown p-12 text-ivory lg:col-span-5 lg:flex">
         <img
-          src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
-          alt="Romantic couple editorial"
+          src="https://images.unsplash.com/photo-1761574043467-27b3d0e8aa57?auto=format&fit=crop&w=1200&q=80"
+          alt="Pasangan pengantin editorial mewah"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
         <div className="relative z-10">
@@ -297,6 +311,53 @@ export default function RegisterPage() {
                   className="input-luxury pl-10"
                 />
               </div>
+            </div>
+
+            <div>
+              <label htmlFor="confirmPassword" className="label-luxury">
+                Konfirmasi Kata Sandi
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-dark-brown-muted" />
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Ulangi kata sandi Anda"
+                  className="input-luxury pl-10"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5">
+              <input
+                id="terms"
+                type="checkbox"
+                required
+                checked={termsAccepted}
+                onChange={(e) => setTermsAccepted(e.target.checked)}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-soft-gold-dark"
+              />
+              <label htmlFor="terms" className="text-sm text-dark-brown-light">
+                Saya menyetujui{" "}
+                <Link
+                  href="/terms"
+                  className="font-medium text-soft-gold-dark underline-offset-4 hover:underline"
+                >
+                  Syarat &amp; Ketentuan
+                </Link>{" "}
+                dan{" "}
+                <Link
+                  href="/privacy-policy"
+                  className="font-medium text-soft-gold-dark underline-offset-4 hover:underline"
+                >
+                  Kebijakan Privasi
+                </Link>
+              </label>
             </div>
 
             <button

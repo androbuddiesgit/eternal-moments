@@ -13,6 +13,7 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || "/dashboard";
+  const callbackError = searchParams.get("error");
   const configured = isSupabaseConfigured();
 
   const [email, setEmail] = useState("");
@@ -98,8 +99,8 @@ function LoginForm() {
       {/* Editorial Left Column */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-dark-brown p-12 text-ivory lg:col-span-5 lg:flex">
         <img
-          src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=85"
-          alt="Wedding editorial atmosphere"
+          src="https://images.unsplash.com/photo-1761574043467-27b3d0e8aa57?auto=format&fit=crop&w=1200&q=80"
+          alt="Pasangan pengantin editorial mewah"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
         <div className="relative z-10">
@@ -157,6 +158,13 @@ function LoginForm() {
             </div>
           )}
 
+          {callbackError === "auth_callback_failed" && (
+            <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>Sesi masuk gagal. Silakan coba lagi.</span>
+            </div>
+          )}
+
           {error && (
             <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -210,11 +218,19 @@ function LoginForm() {
             </div>
 
             <div>
-              <label htmlFor="password" className="label-luxury">
-                Kata Sandi
-              </label>
+              <div className="flex items-center justify-between">
+                <label htmlFor="password" className="label-luxury">
+                  Kata Sandi
+                </label>
+                <Link
+                  href="/forgot-password"
+                  className="text-xs font-medium text-soft-gold-dark underline-offset-4 hover:underline"
+                >
+                  Lupa kata sandi?
+                </Link>
+              </div>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-dark-brown-muted" />
+              <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-dark-brown-muted" />
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
