@@ -7,6 +7,7 @@ import {
   BookHeart,
   CalendarClock,
   CheckSquare,
+  Crown,
   FilePlus2,
   FolderHeart,
   Gift,
@@ -18,6 +19,7 @@ import {
   MessageSquareHeart,
   Palette,
   Settings,
+  ShieldCheck,
   SlidersHorizontal,
   Users,
   X,
@@ -25,6 +27,11 @@ import {
 import { BrandLogo } from "@/components/shared/Logo";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import {
+  buildAdminWhatsAppUrl,
+  getPlanLabel,
+  getRemainingDays,
+} from "@/lib/plans";
 import type { Invitation, Profile } from "@/types/database";
 import { cn } from "@/lib/utils";
 
@@ -153,6 +160,16 @@ export function DashboardShell({
           icon: Settings,
           active: pathname === "/dashboard/settings",
         },
+        ...(profile?.role === "super_admin"
+          ? [
+              {
+                label: "Super Admin Panel",
+                href: "/dashboard/admin",
+                icon: ShieldCheck,
+                active: pathname === "/dashboard/admin",
+              },
+            ]
+          : []),
       ],
     },
   ];
@@ -241,6 +258,43 @@ export function DashboardShell({
           </div>
         ))}
       </nav>
+
+      {/* Plan & Quota Card */}
+      <div className="mx-3 mb-2 rounded-2xl border border-champagne bg-ivory/90 p-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-dark-brown">
+            <Crown className="h-3.5 w-3.5 text-soft-gold-dark" />
+            {getPlanLabel(profile)}
+          </span>
+          <span className="text-[11px] text-dark-brown-muted">
+            {invitations.length}/{profile?.role === "super_admin" ? "∞" : profile?.invitation_limit ?? 1}
+          </span>
+        </div>
+        {profile?.plan_type === "agency" && profile?.subscription_ends_at && (
+          <p className="mt-1 text-[10px] text-dark-brown-muted">
+            {(() => {
+              const d = getRemainingDays(profile.subscription_ends_at);
+              return d !== null && d < 0
+                ? "Langganan berakhir — perpanjang sekarang"
+                : `Aktif ${d} hari lagi`;
+            })()}
+          </p>
+        )}
+        {profile?.role !== "super_admin" && (
+          <a
+            href={buildAdminWhatsAppUrl(
+              `Halo Admin Eternal Moments, saya (${profile?.email || "user"}) ingin upgrade/perpanjang paket akun saya.`
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 block w-full rounded-full bg-soft-gold/15 py-1.5 text-center text-[11px] font-medium text-soft-gold-dark transition hover:bg-soft-gold/25"
+          >
+            {profile?.plan_type === "agency"
+              ? "Perpanjang via WA"
+              : "Upgrade ke Partner (Unlimited)"}
+          </a>
+        )}
+      </div>
 
       {/* Account Footer */}
       <div className="border-t border-champagne/70 p-4">

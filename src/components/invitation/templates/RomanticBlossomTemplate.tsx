@@ -501,7 +501,7 @@ export function RomanticBlossomTemplate({
             </h3>
             <p className="mt-12 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-[#E5C6C6]/75">
               <Heart className="h-3 w-3 fill-[#E5C6C6]" />
-              Eternal Moments
+              {data.brandName || "Eternal Moments"}
             </p>
           </div>
         </section>

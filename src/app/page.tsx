@@ -16,6 +16,11 @@ import {
 import { BrandLogo } from "@/components/shared/Logo";
 import { FloralDivider } from "@/components/shared/FloralOrnaments";
 import { TEMPLATE_CATALOG } from "@/lib/demo-data";
+import {
+  ADMIN_WHATSAPP_DISPLAY,
+  buildAdminWhatsAppUrl,
+  COMMERCIAL_PACKAGES,
+} from "@/lib/plans";
 
 const FEATURES = [
   {
@@ -91,6 +96,9 @@ export default function LandingPage() {
             </a>
             <a href="#workflow" className="transition-colors hover:text-dark-brown">
               Cara Kerja
+            </a>
+            <a href="#pricing" className="transition-colors hover:text-dark-brown">
+              Harga Paket
             </a>
             <Link
               href="/demo/eternal-classic"
@@ -406,6 +414,150 @@ export default function LandingPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Commercial 3-Tier Pricing Section */}
+      <section id="pricing" className="py-20 sm:py-24">
+        <div className="editorial-container">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.26em] text-soft-gold-dark">
+              Pilihan Paket Terjangkau
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
+              Harga Pas untuk Mempelai &amp; Partner Usaha
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-dark-brown-light sm:text-base">
+              Pilih buat sendiri, terima beres dibuatkan admin, atau sewa aplikasi
+              bulanan untuk buka jasa undangan digital Anda sendiri.
+            </p>
+            <FloralDivider className="mt-6" />
+          </div>
+
+          <div className="mt-14 grid gap-7 lg:grid-cols-3">
+            {COMMERCIAL_PACKAGES.map((pkg) => (
+              <div
+                key={pkg.id}
+                className={`relative flex flex-col justify-between rounded-[2rem] border p-7 transition-all sm:p-8 ${
+                  pkg.highlighted
+                    ? "border-soft-gold bg-dark-brown text-ivory shadow-editorial lg:-translate-y-2"
+                    : "border-champagne/90 bg-white/90 text-dark-brown shadow-card"
+                }`}
+              >
+                <div>
+                  <span
+                    className={`inline-block rounded-full px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] ${
+                      pkg.highlighted
+                        ? "bg-soft-gold text-white"
+                        : "bg-champagne/55 text-soft-gold-dark"
+                    }`}
+                  >
+                    {pkg.badge}
+                  </span>
+
+                  <h3 className="mt-4 font-display text-2xl font-medium">
+                    {pkg.name}
+                  </h3>
+                  <p
+                    className={`mt-2 text-xs leading-relaxed ${
+                      pkg.highlighted ? "text-ivory/80" : "text-dark-brown-light"
+                    }`}
+                  >
+                    {pkg.tagline}
+                  </p>
+
+                  <div className="mt-6 border-y border-current/10 py-5">
+                    <p className="font-display text-4xl font-semibold tracking-tight">
+                      {pkg.priceLabel}
+                    </p>
+                    <p
+                      className={`mt-1 text-xs ${
+                        pkg.highlighted
+                          ? "text-champagne"
+                          : "text-dark-brown-muted"
+                      }`}
+                    >
+                      {pkg.billingNote}
+                    </p>
+                  </div>
+
+                  <ul className="mt-6 space-y-3 text-sm">
+                    {pkg.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            pkg.highlighted
+                              ? "text-soft-gold-light"
+                              : "text-soft-gold-dark"
+                          }`}
+                        />
+                        <span
+                          className={
+                            pkg.highlighted
+                              ? "text-ivory/90"
+                              : "text-dark-brown-light"
+                          }
+                        >
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 space-y-2.5">
+                  {pkg.ctaMode === "register" ? (
+                    <>
+                      <Link
+                        href="/register"
+                        className="btn-luxury w-full py-3 text-xs"
+                      >
+                        {pkg.ctaLabel}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                      <a
+                        href={buildAdminWhatsAppUrl(pkg.waMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-outline-luxury w-full py-2.5 text-xs"
+                      >
+                        Tanya Admin via WA
+                      </a>
+                    </>
+                  ) : (
+                    <a
+                      href={buildAdminWhatsAppUrl(pkg.waMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-medium tracking-wide transition ${
+                        pkg.highlighted
+                          ? "bg-soft-gold text-white hover:bg-soft-gold-dark"
+                          : "bg-dark-brown text-ivory hover:bg-dark-brown-deep"
+                      }`}
+                    >
+                      {pkg.ctaLabel}
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-10 text-center text-xs text-dark-brown-muted">
+            Pembayaran fleksibel melalui Transfer Bank, QRIS, E-Wallet, atau Lynk.id ·
+            Konfirmasi &amp; Konsultasi Admin WhatsApp:{" "}
+            <a
+              href={buildAdminWhatsAppUrl(
+                "Halo Admin Eternal Moments, saya ingin konsultasi paket undangan digital."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-soft-gold-dark hover:underline"
+            >
+              {ADMIN_WHATSAPP_DISPLAY}
+            </a>
+          </p>
         </div>
       </section>
 

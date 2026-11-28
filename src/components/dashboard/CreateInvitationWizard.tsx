@@ -6,13 +6,18 @@ import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
 import type { InvitationTemplate, TemplateSlug } from "@/types/database";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { buildAdminWhatsAppUrl } from "@/lib/plans";
 import { createInvitationSchema } from "@/lib/validation";
 import { slugify } from "@/lib/utils";
 
 export function CreateInvitationWizard({
   templates,
+  eligibility,
+  userEmail,
 }: {
   templates: InvitationTemplate[];
+  eligibility?: { allowed: boolean; reason?: string; limit: number };
+  userEmail?: string;
 }) {
   const router = useRouter();
   const [groomName, setGroomName] = useState("");
@@ -218,6 +223,35 @@ export function CreateInvitationWizard({
     } finally {
       setSaving(false);
     }
+  }
+
+  if (eligibility && !eligibility.allowed) {
+    return (
+      <div className="mx-auto max-w-2xl editorial-card space-y-4 p-8 text-center">
+        <p className="text-xs font-medium uppercase tracking-[0.22em] text-soft-gold-dark">
+          Batas Kuota Paket Tercapai
+        </p>
+        <h1 className="font-display text-3xl font-medium text-dark-brown">
+          Upgrade atau Perpanjang Paket Anda
+        </h1>
+        <p className="text-sm leading-relaxed text-dark-brown-light">
+          {eligibility.reason}
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 pt-3">
+          <a
+            href={buildAdminWhatsAppUrl(
+              `Halo Admin Eternal Moments, akun saya (${userEmail || ""}) sudah mencapai batas kuota undangan. Saya ingin upgrade/perpanjang ke Paket Partner Jasa (Rp 79.000/bulan).`
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-gold"
+          >
+            Hubungi Admin via WhatsApp
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    );
   }
 
   return (

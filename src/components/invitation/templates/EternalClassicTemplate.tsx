@@ -552,7 +552,7 @@ export function EternalClassicTemplate({
 
             <div className="mt-14 flex items-center justify-center gap-2 text-[11px] uppercase tracking-[0.22em] text-[#E8D9C5]/60">
               <Heart className="h-3 w-3 text-[#B99A63]" />
-              <span>Crafted with Eternal Moments</span>
+              <span>Crafted with {data.brandName || "Eternal Moments"}</span>
             </div>
           </div>
         </section>

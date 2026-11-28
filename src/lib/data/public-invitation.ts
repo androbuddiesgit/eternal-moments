@@ -99,6 +99,7 @@ const loadPublicInvitationCached = cache(
       wishesRes,
       giftsRes,
       guestRpcRes,
+      brandRpcRes,
     ] = await Promise.all([
       supabase
         .from("couple_profiles")
@@ -149,6 +150,9 @@ const loadPublicInvitationCached = cache(
             p_token: guestToken,
           })
         : Promise.resolve({ data: null, error: null }),
+      supabase.rpc("get_public_invitation_brand", {
+        p_invitation_id: invitation.id,
+      }),
     ]);
 
     let guestContext: PublicGuestContext = {
@@ -205,6 +209,10 @@ const loadPublicInvitationCached = cache(
       wishes: (wishesRes.data as WeddingWish[]) ?? [],
       gifts: (giftsRes.data as WeddingGift[]) ?? [],
       guestContext,
+      brandName:
+        typeof brandRpcRes.data === "string" && brandRpcRes.data.trim()
+          ? brandRpcRes.data.trim()
+          : "Eternal Moments",
       isDemo: false,
     };
   }

@@ -491,7 +491,7 @@ export function ModernMinimalistTemplate({
                 {couple.groom_name} &amp; {couple.bride_name}
               </h3>
               <p className="mt-10 text-[11px] uppercase tracking-[0.24em] text-neutral-500">
-                Eternal Moments — Modern Editorial Edition
+                {data.brandName || "Eternal Moments"} — Modern Editorial Edition
               </p>
             </div>
             <div className="md:col-span-5">

@@ -13,10 +13,16 @@ export function AccountSettingsForm({
 }) {
   const [fullName, setFullName] = useState(profile?.full_name || "");
   const [phone, setPhone] = useState(profile?.phone || "");
+  const [customBrandName, setCustomBrandName] = useState(
+    profile?.custom_brand_name || ""
+  );
   const [newPassword, setNewPassword] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+
+  const canWhiteLabel =
+    profile?.plan_type === "agency" || profile?.role === "super_admin";
 
   async function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
@@ -30,6 +36,9 @@ export function AccountSettingsForm({
         .update({
           full_name: fullName.trim(),
           phone: phone.trim() || null,
+          ...(canWhiteLabel
+            ? { custom_brand_name: customBrandName.trim() || null }
+            : {}),
         })
         .eq("id", profile.id);
 
@@ -115,6 +124,23 @@ export function AccountSettingsForm({
               onChange={(e) => setPhone(e.target.value)}
               placeholder="0812-3456-7890"
               className="input-luxury"
+            />
+          </div>
+          <div>
+            <label className="label-luxury">
+              White-Label Brand Footer (Khusus Paket Partner)
+            </label>
+            <input
+              type="text"
+              disabled={!canWhiteLabel}
+              value={customBrandName}
+              onChange={(e) => setCustomBrandName(e.target.value)}
+              placeholder={
+                canWhiteLabel
+                  ? "Contoh: Berkah Wedding Digital"
+                  : "Upgrade ke Paket Partner untuk ganti brand footer"
+              }
+              className={`input-luxury ${!canWhiteLabel ? "bg-ivory opacity-65" : ""}`}
             />
           </div>
         </div>

@@ -8,13 +8,20 @@ export type EventType = "akad" | "resepsi" | "other";
 export type AttendanceStatus = "attending" | "not_attending";
 export type GiftType = "bank" | "ewallet" | "qris" | "address";
 
+export type PlanType = "free" | "personal" | "vip" | "agency";
+export type UserRole = "user" | "admin" | "super_admin";
+
 export interface Profile {
   id: string;
   email: string;
   full_name: string | null;
   avatar_url: string | null;
   phone: string | null;
-  role: string;
+  role: UserRole | string;
+  plan_type?: PlanType;
+  invitation_limit?: number;
+  subscription_ends_at?: string | null;
+  custom_brand_name?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -201,6 +208,7 @@ export interface PublicInvitationData {
   wishes: WeddingWish[];
   gifts: WeddingGift[];
   guestContext: PublicGuestContext;
+  brandName?: string;
   isDemo?: boolean;
 }
 

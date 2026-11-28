@@ -1,9 +1,28 @@
-import { getActiveTemplates } from "@/lib/data/dashboard";
+import {
+  getActiveTemplates,
+  getAuthenticatedDashboardContext,
+} from "@/lib/data/dashboard";
+import { evaluateCreationEligibility } from "@/lib/plans";
 import { CreateInvitationWizard } from "@/components/dashboard/CreateInvitationWizard";
 
 export const dynamic = "force-dynamic";
 
 export default async function CreateInvitationPage() {
-  const templates = await getActiveTemplates();
-  return <CreateInvitationWizard templates={templates} />;
+  const [ctx, templates] = await Promise.all([
+    getAuthenticatedDashboardContext(),
+    getActiveTemplates(),
+  ]);
+
+  const eligibility = evaluateCreationEligibility(
+    ctx.profile,
+    ctx.invitations.length
+  );
+
+  return (
+    <CreateInvitationWizard
+      templates={templates}
+      eligibility={eligibility}
+      userEmail={ctx.profile?.email || ""}
+    />
+  );
 }
