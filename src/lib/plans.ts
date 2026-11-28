@@ -1,4 +1,5 @@
 import type { PlanType, Profile } from "@/types/database";
+import { TEMPLATE_REGISTRY } from "@/lib/templates";
 
 export const ADMIN_WHATSAPP_DISPLAY = "0898-7678-564";
 export const ADMIN_WHATSAPP_RAW = "628987678564";
@@ -40,7 +41,7 @@ export const COMMERCIAL_PACKAGES: CommercialPackage[] = [
       "Halo Admin Eternal Moments, saya tertarik aktivasi *Paket Mempelai Mandiri (Rp 49.000)* untuk buat 1 undangan digital sendiri.",
     features: [
       "Akses dashboard mandiri (maksimal 1 undangan)",
-      "Bebas pilih 9 tema eksklusif (Editorial, Adat, Islami, Garden, Pantai, Dark Luxury)",
+      `Bebas pilih ${TEMPLATE_REGISTRY.length} tema eksklusif`,
       "Tamu personal tanpa batas + QR Code & Kirim WA",
       "Galeri foto, Love Story, Musik latar & Amplop Digital",
       "Kelola RSVP real-time & moderasi ucapan doa",

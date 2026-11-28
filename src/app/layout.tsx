@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { TEMPLATE_REGISTRY } from "@/lib/templates";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -51,8 +52,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Eternal Moments",
     title: "Eternal Moments — Premium Digital Wedding Invitation Platform",
-    description:
-      "Ciptakan undangan pernikahan digital berkelas editorial dengan manajemen tamu, RSVP real-time, QR Code, dan 9 tema eksklusif siap pakai.",
+    description: `Ciptakan undangan pernikahan digital berkelas editorial dengan manajemen tamu, RSVP real-time, QR Code, dan ${TEMPLATE_REGISTRY.length} tema eksklusif siap pakai.`,
     images: [
       {
         url: "/api/og",

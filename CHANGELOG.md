@@ -6,6 +6,16 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.6.2] — 2026-11-28
+
+Footer tema ringkas + jumlah tema dinamis (tidak lagi hardcode "9").
+
+### Fixed
+- **Footer tidak lagi mendaftar semua tema**: kolom "Koleksi Tema" di footer kini hanya menampilkan jumlah tema + satu tautan "Lihat Semua Tema" (→ bagian template di homepage). Sebelumnya footer me-render seluruh daftar tema — makin banyak template (cron harian), makin ramai footer.
+- **Angka tema dinamis dari registry**: semua tulisan "9 tema" (hero, deskripsi fitur, heading koleksi, deskripsi OG, halaman register, fitur paket Mempelai) kini memakai `TEMPLATE_REGISTRY.length` / `TEMPLATE_CATALOG.length` — template ke-10 (Boho Rustic, 29 Nov) dan seterusnya terhitung otomatis tanpa edit manual. Heading "Sembilan Karakter..." menjadi "Karakter Desain..." (tanpa angka); daftar kategori di fitur paket dihapus karena akan basi saat tema Batak/Minang/dll masuk.
+
+---
+
 ## [1.6.1] — 2026-11-28
 
 Notifikasi email ke pemilik + bell di dashboard (RSVP baru, ucapan baru, pesanan baru).

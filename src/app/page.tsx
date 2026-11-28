@@ -77,7 +77,7 @@ const WORKFLOW_STEPS = [
   {
     step: "01",
     title: "Pilih Tema Editorial",
-    desc: "Pilih dari 9 tema berkarakter unik — dari Luxury Editorial hingga Adat Sunda — dan pratinjau seketika.",
+    desc: `Pilih dari ${TEMPLATE_CATALOG.length} tema berkarakter unik — dari Luxury Editorial hingga Adat Sunda — dan pratinjau seketika.`,
   },
   {
     step: "02",
@@ -261,7 +261,7 @@ export default async function LandingPage() {
               <div className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-champagne pt-7">
                 <div>
                   <p className="font-display text-2xl font-semibold text-dark-brown sm:text-3xl">
-                    9 Tema
+                    {TEMPLATE_CATALOG.length} Tema
                   </p>
                   <p className="mt-1 text-xs uppercase tracking-[0.14em] text-dark-brown-muted">
                     Desain Eksklusif
@@ -347,7 +347,7 @@ export default async function LandingPage() {
               Curated Editorial Themes
             </p>
             <h2 className="mt-3 font-display text-3xl font-medium text-dark-brown sm:text-4xl">
-              Sembilan Karakter Desain yang Sepenuhnya Berbeda
+              Karakter Desain yang Sepenuhnya Berbeda
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-dark-brown-light sm:text-base">
               Mulai dari Luxury Editorial, Adat Jawa Keraton, Islami Modern, hingga
@@ -792,18 +792,17 @@ export default async function LandingPage() {
               <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-dark-brown">
                 Koleksi Tema
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-dark-brown-light">
-                {TEMPLATE_CATALOG.map((tpl) => (
-                  <li key={tpl.slug}>
-                    <Link
-                      href={`/demo/${tpl.slug}`}
-                      className="transition-colors hover:text-dark-brown"
-                    >
-                      {tpl.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-4 text-sm leading-relaxed text-dark-brown-light">
+                {TEMPLATE_CATALOG.length} tema eksklusif siap pakai — dan
+                terus bertambah.
+              </p>
+              <Link
+                href="/#templates"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-soft-gold-dark hover:underline"
+              >
+                Lihat Semua Tema
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
 
             <div>
