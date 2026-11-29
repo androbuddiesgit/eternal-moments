@@ -203,8 +203,29 @@ export const TEMPLATE_CATALOG: InvitationTemplate[] = [
     sort_order: 9,
     created_at: "2026-01-01T00:00:00Z",
   },
+  {
+    id: "tpl-boho-rustic",
+    slug: "boho-rustic",
+    name: "Boho Rustic",
+    subtitle: "Terracotta & Pampas Grass",
+    description:
+      "Nuansa bohemian yang bebas dan hangat dengan dreamcatcher, rumput pampas, dan palet terracotta — cocok untuk pernikahan outdoor dan taman.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#B4663A",
+    is_active: true,
+    config: {
+      palette: ["#FBF6EE", "#F1E6D6", "#B4663A", "#3E2F23"],
+      highlights: [
+        "Dreamcatcher & Pampas Grass Opening",
+        "Palet Terracotta Hangat di Linen Krem",
+        "Nuansa Rustic Bebas & Outdoor",
+      ],
+    },
+    sort_order: 10,
+    created_at: "2026-01-01T00:00:00Z",
+  },
 ];
-
 /**
  * Per-template demo overrides — distinct date, venues, love-story beats,
  * wishes, parents and bios for every template. Royal Javanese keeps the
@@ -985,6 +1006,85 @@ const TEMPLATE_OVERRIDES: Record<TemplateSlug, DemoTemplateOverrides> = {
       },
     ],
   },
+  "boho-rustic": {
+    dateOffsetDays: 98,
+    groomParents: "Putra Kedua dari Bapak Adi Prasetyo & Ibu Ratna Wulandari",
+    groomBio:
+      "Fotografer alam bebas yang mengoleksi senja dari berbagai penjuru dunia, dan akhirnya menemukan cahaya terbaiknya di rumah.",
+    groomInstagram: "@bimaditya",
+    brideParents: "Putri Pertama dari Bapak H. Kirana Saputra & Ibu Hj. Ayu Lestari",
+    brideBio:
+      "Perancang busana bohemian yang menjahit kebebasan ke dalam setiap karyanya, dan menemukan pasangan untuk menari seumur hidup.",
+    brideInstagram: "@aylakirana",
+    akad: {
+      venue_name: "Amphitheater Garden, The Lodge Maribaya",
+      venue_address: "Jl. Maribaya No. 149/252, Lembang, Bandung Barat 40391",
+      maps_url: "https://maps.google.com/?q=The+Lodge+Maribaya+Lembang",
+      dress_code: "Earth Tones, Linen & Bohemian Chic",
+    },
+    resepsi: {
+      venue_name: "The Barn Ballroom, Mason Pine Hotel",
+      venue_address: "Jl. Raya Cisarua KM 77, Puncak, Bogor 16750",
+      maps_url: "https://maps.google.com/?q=Mason+Pine+Hotel+Bandung",
+      dress_code: "Rustic Formal / Bohemian Elegan",
+    },
+    stories: [
+      {
+        stage_label: "First Meeting",
+        title: "Bertemu di Festival Musik Senja",
+        story_date: "Oktober 2021",
+        description:
+          "Di antara denting gitar akustik dan lampu-lampu gantung, Bima yang sedang memotret panggung pertama kali melihat Ayla menari tanpa beban — dan lensa kameranya tak pernah berpaling.",
+        photo_url:
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stage_label: "First Date",
+        title: "Piknik & Lukisan di Bukit",
+        story_date: "Desember 2021",
+        description:
+          "Selembar tikar anyaman, buah-buahan, dan cat air. Ayla melukis langit sore; Bima memotretnya melukis — keduanya sama-sama jatuh cinta pada momen itu.",
+        photo_url:
+          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stage_label: "Relationship",
+        title: "Dua Tahun, Seribu Perjalanan",
+        story_date: "2022 — 2024",
+        description:
+          "Dari pantai tersembunyi hingga desa pegunungan, kami mengoleksi cerita di jalan — dan belajar bahwa kebebasan terasa paling indah saat dibagi berdua.",
+        photo_url:
+          "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stage_label: "Wedding Day",
+        title: "Janji di Bawah Langit Terbuka",
+        story_date: "Hari Bahagia Kami",
+        description:
+          "Di tengah taman dan rumput pampas, dengan doa keluarga dan sahabat, kami mengucap janji — bebas, tulus, dan selamanya.",
+        photo_url:
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+      },
+    ],
+    wishes: [
+      {
+        sender_name: "Nadia & Rizky Pratama",
+        message:
+          "Selamat Bima & Ayla! Semoga cinta kalian tetap sebebas angin dan sehangat senja — hari ini dan selamanya.",
+        minutesAgo: 65,
+      },
+      {
+        sender_name: "Keluarga Besar Prasetyo",
+        message: "Turut berbahagia! Semoga menjadi keluarga yang penuh tawa, petualangan, dan berkah.",
+        minutesAgo: 170,
+      },
+      {
+        sender_name: "The Wanderers",
+        message: "Two free souls, one beautiful journey. Happy wedding, lovebirds!",
+        minutesAgo: 290,
+      },
+    ],
+  },
 };
 
 export function getDemoInvitationData(
@@ -1109,6 +1209,17 @@ export function getDemoInvitationData(
       closing:
         "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=85",
     },
+    "boho-rustic": {
+      groom: "Bima",
+      groomFull: "Bima Aditya Prasetyo, S.T.",
+      bride: "Ayla",
+      brideFull: "Ayla Kirana Putri, S.E.",
+      hero: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
+    },
   };
 
   const c = coupleMap[templateSlug];
@@ -1154,6 +1265,7 @@ export function getDemoInvitationData(
     sundanese: "7",
     "beach-tropical": "8",
     "dark-luxury": "9",
+    "boho-rustic": "10",
   };
 
   return {

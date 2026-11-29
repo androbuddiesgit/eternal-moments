@@ -64,7 +64,9 @@ export function GiftSection({
               variant === "beach" &&
                 "rounded-3xl border border-[#1F5F6B]/20 bg-white text-[#23414A] shadow-card",
               variant === "luxury" &&
-                "border border-[#C6A15B]/35 bg-[#17171B] text-[#F2EDE3]"
+                "border border-[#C6A15B]/35 bg-[#17171B] text-[#F2EDE3]",
+              variant === "boho" &&
+                "rounded-3xl border border-[#B4663A]/30 bg-white/90 text-[#3E2F23] shadow-card"
             )}
           >
             <div>
@@ -77,7 +79,8 @@ export function GiftSection({
                     variant === "minimalist" && "text-neutral-500",
                     variant === "sundanese" && "text-[#C9A227]",
                     variant === "beach" && "text-[#1F5F6B]",
-                    variant === "luxury" && "text-[#C6A15B]"
+                    variant === "luxury" && "text-[#C6A15B]",
+                    variant === "boho" && "text-[#B4663A]"
                   )}
                 >
                   {gift.gift_type === "address" ? (
@@ -160,6 +163,8 @@ export function GiftSection({
                     "rounded-full border border-[#C9A227] bg-[#C9A227]/15 hover:bg-[#C9A227] text-[#F7EFE3] hover:text-[#2E0D0D]",
                   variant === "beach" &&
                     "rounded-full border border-[#1F5F6B]/40 bg-[#F7F1E5] hover:bg-[#1F5F6B] hover:text-white text-[#23414A]",
+                  variant === "boho" &&
+                    "rounded-full border border-[#B4663A]/40 bg-[#F1E6D6] hover:bg-[#B4663A] hover:text-white text-[#3E2F23]",
                   variant === "luxury" &&
                     "border border-[#C6A15B] bg-transparent hover:bg-[#C6A15B] hover:text-[#0D0D0F] text-[#F2EDE3] uppercase"
                 )}

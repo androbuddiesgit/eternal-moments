@@ -6,6 +6,17 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.6.4] — 2026-11-29
+
+Template undangan baru: **Boho Rustic** (template ke-10).
+
+### Added
+- **Template Boho Rustic** (`boho-rustic`, aksen terracotta `#B4663A`): nuansa bohemian bebas dan hangat — ornamen SVG baru `DreamcatcherOrnament` + `PampasOrnament` di `FloralOrnaments.tsx`, palet krem linen + terracotta + sage, opening dreamcatcher, 12 section lengkap (hero, salam, mempelai, kisah cinta, acara, galeri, RSVP, ucapan, hadiah, penutup) + pemutar musik mengambang. Varian tema `boho` ditambahkan ke seluruh komponen interaktif (CountdownTimer, FloatingMusicPlayer, GalleryLightbox, RsvpForm, WishesSection, GiftSection).
+- **Wiring template baru**: entry `TEMPLATE_REGISTRY` (sort_order 10, auto-seed tanpa migrasi SQL) + katalog & data demo per-template (pasangan Bima & Ayla, venue The Lodge Maribaya & Mason Pine Hotel) + `TemplateSlug` + validasi zod + `VALID_TEMPLATES` + sitemap demo `/demo/boho-rustic` + `InvitationRenderer` (dynamic import).
+- **Catatan foto**: foto preview/hero Unsplash template ini belum diverifikasi keaslian temanya secara visual (sama seperti catatan foto Royal Javanese sebelumnya) — ganti dengan foto boho autentik bila tersedia.
+
+---
+
 ## [1.6.3] — 2026-11-28
 
 Navigasi dashboard terasa instan + popup toast untuk semua aksi simpan.

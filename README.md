@@ -25,7 +25,7 @@ Platform undangan pernikahan digital **multi-tenant** bergaya **Luxury Editorial
 - **Guest Management**: Tambah/edit/hapus tamu, **Import CSV**, **Export CSV**, **Kirim WhatsApp 1-klik**, generate personal URL (`domain.com/slug/guest-token`), dan **QR Code PNG downloadable**.
 - **RSVP Management**: Filter, pencarian, dan **Export CSV**.
 - **Wedding Wishes Moderation**: Tampilkan/sembunyikan ucapan, tandai favorit, dan hapus.
-- **Template Settings**: Pratinjau dan terapkan 9 tema secara instan.
+- **Template Settings**: Pratinjau dan terapkan 10 tema secara instan.
 - **Account Settings & White-Label**: Pembaruan profil, kata sandi, dan custom brand footer khusus Partner Jasa.
 - **Super Admin Panel (`/dashboard/admin`)**: Aktivasi 1-klik untuk Paket Mempelai (limit 1), Paket VIP Terima Beres, dan perpanjangan bulanan (+30 hari) untuk Paket Partner Jasa.
 
@@ -80,7 +80,7 @@ Sejak v1.5.0, template baru **tidak lagi butuh migrasi SQL**. Migrasi `0006` ada
    - Tombol **Sync Template** di halaman template (full upsert, super_admin only).
    - CLI: `npm run sync:templates` (butuh `.env.local`; jalankan `npm install` sekali untuk `tsx`).
 
-Verifikasi pertama kali: jalankan CLI, pastikan 9 baris di tabel Supabase, dan pastikan POST ke `/api/dashboard/admin/templates/sync` sebagai non-admin mengembalikan 403.
+Verifikasi pertama kali: jalankan CLI, pastikan 10 baris di tabel Supabase, dan pastikan POST ke `/api/dashboard/admin/templates/sync` sebagai non-admin mengembalikan 403.
 
 ### 4. Jalankan Development Server
 ```bash

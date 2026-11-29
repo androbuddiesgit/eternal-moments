@@ -7,7 +7,8 @@ export type TemplateSlug =
   | "botanical-garden"
   | "sundanese"
   | "beach-tropical"
-  | "dark-luxury";
+  | "dark-luxury"
+  | "boho-rustic";
 
 export type InvitationStatus = "draft" | "published" | "archived";
 export type EventType = "akad" | "resepsi" | "other";

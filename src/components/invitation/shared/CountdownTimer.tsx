@@ -37,7 +37,8 @@ export type ThemeVariant =
   | "botanical"
   | "sundanese"
   | "beach"
-  | "luxury";
+  | "luxury"
+  | "boho";
 
 export function CountdownTimer({
   targetDate,
@@ -112,7 +113,9 @@ export function CountdownTimer({
             variant === "beach" &&
               "rounded-3xl border border-[#1F5F6B]/25 bg-white/85 px-2 py-3.5 shadow-sm backdrop-blur-sm sm:px-5 sm:py-4",
             variant === "luxury" &&
-              "border border-[#C6A15B]/35 bg-[#17171B]/90 px-2 py-3.5 shadow-lg backdrop-blur-sm sm:px-5 sm:py-4"
+              "border border-[#C6A15B]/35 bg-[#17171B]/90 px-2 py-3.5 shadow-lg backdrop-blur-sm sm:px-5 sm:py-4",
+            variant === "boho" &&
+              "rounded-3xl border border-[#B4663A]/35 bg-white/85 px-2 py-3.5 shadow-sm backdrop-blur-sm sm:px-5 sm:py-4"
           )}
         >
           <span
@@ -126,7 +129,8 @@ export function CountdownTimer({
               variant === "botanical" && "text-[#2E352D]",
               variant === "sundanese" && "text-[#F7EFE3]",
               variant === "beach" && "text-[#23414A]",
-              variant === "luxury" && "text-[#F2EDE3] font-light"
+              variant === "luxury" && "text-[#F2EDE3] font-light",
+              variant === "boho" && "text-[#3E2F23]"
             )}
           >
             {String(item.value).padStart(2, "0")}
@@ -142,7 +146,8 @@ export function CountdownTimer({
               variant === "botanical" && "text-[#5A6E58]",
               variant === "sundanese" && "text-[#C9A227]",
               variant === "beach" && "text-[#1F5F6B]",
-              variant === "luxury" && "text-[#C6A15B]"
+              variant === "luxury" && "text-[#C6A15B]",
+              variant === "boho" && "text-[#B4663A]"
             )}
           >
             {item.label}

@@ -654,3 +654,168 @@ export function LuxeDiamondOrnament({
     </svg>
   );
 }
+
+/**
+ * Boho dreamcatcher — woven ring, web spokes, hanging feathers & beads
+ */
+export function DreamcatcherOrnament({
+  className,
+  color = "#B4663A",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 150"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      {/* Hanging loop */}
+      <path
+        d="M60 4C60 4 52 12 52 20M60 4C60 4 68 12 68 20"
+        stroke={color}
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      {/* Outer ring */}
+      <circle cx="60" cy="52" r="32" stroke={color} strokeWidth="2" />
+      <circle
+        cx="60"
+        cy="52"
+        r="27"
+        stroke={color}
+        strokeWidth="0.9"
+        opacity="0.55"
+      />
+      {/* Web spokes */}
+      <path
+        d="M60 20V84M28 52H92M38 30L82 74M82 30L38 74M60 20L72 38M60 20L48 38M60 84L72 66M60 84L48 66M28 52L46 40M28 52L46 64M92 52L74 40M92 52L74 64"
+        stroke={color}
+        strokeWidth="0.8"
+        opacity="0.6"
+      />
+      <circle cx="60" cy="52" r="4" fill={color} fillOpacity="0.85" />
+      {/* Hanging strings */}
+      <path
+        d="M48 82V112M60 84V122M72 82V108"
+        stroke={color}
+        strokeWidth="1"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      {/* Beads */}
+      <circle cx="48" cy="94" r="2.2" fill={color} />
+      <circle cx="60" cy="100" r="2.2" fill={color} />
+      <circle cx="72" cy="92" r="2.2" fill={color} />
+      {/* Feathers */}
+      <path
+        d="M48 112C40 120 40 130 48 138C56 130 56 120 48 112Z"
+        stroke={color}
+        strokeWidth="1"
+        fill={color}
+        fillOpacity="0.14"
+      />
+      <path
+        d="M48 114V136"
+        stroke={color}
+        strokeWidth="0.8"
+        opacity="0.7"
+      />
+      <path
+        d="M60 122C52 130 52 140 60 148C68 140 68 130 60 122Z"
+        stroke={color}
+        strokeWidth="1"
+        fill={color}
+        fillOpacity="0.14"
+      />
+      <path
+        d="M60 124V146"
+        stroke={color}
+        strokeWidth="0.8"
+        opacity="0.7"
+      />
+      <path
+        d="M72 108C64 116 64 126 72 134C80 126 80 116 72 108Z"
+        stroke={color}
+        strokeWidth="1"
+        fill={color}
+        fillOpacity="0.14"
+      />
+      <path
+        d="M72 110V132"
+        stroke={color}
+        strokeWidth="0.8"
+        opacity="0.7"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Pampas grass band — three feathery plumes on crossed stems
+ */
+export function PampasOrnament({
+  className,
+  color = "#8A9B7A",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 240 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      {/* Stems */}
+      <path
+        d="M60 46C70 30 78 16 84 6M120 46V8M180 46C170 30 162 16 156 6"
+        stroke={color}
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      {/* Left plume */}
+      <path
+        d="M84 6C76 10 72 20 76 28C80 20 84 12 84 6ZM84 6C90 12 92 22 88 30C86 22 84 14 84 6ZM84 6C78 14 78 24 84 32"
+        stroke={color}
+        strokeWidth="0.9"
+        fill={color}
+        fillOpacity="0.12"
+      />
+      {/* Center plume */}
+      <path
+        d="M120 8C110 12 106 24 112 34C116 24 119 15 120 8ZM120 8C130 12 134 24 128 34C124 24 121 15 120 8ZM120 8C112 16 112 28 120 38"
+        stroke={color}
+        strokeWidth="0.9"
+        fill={color}
+        fillOpacity="0.12"
+      />
+      {/* Right plume */}
+      <path
+        d="M156 6C148 10 144 20 148 28C152 20 155 12 156 6ZM156 6C162 12 164 22 160 30C158 22 156 14 156 6ZM156 6C150 14 150 24 156 32"
+        stroke={color}
+        strokeWidth="0.9"
+        fill={color}
+        fillOpacity="0.12"
+      />
+      {/* Base tie */}
+      <path
+        d="M104 46H136"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <circle cx="112" cy="46" r="1.8" fill={color} />
+      <circle cx="120" cy="46" r="1.8" fill={color} />
+      <circle cx="128" cy="46" r="1.8" fill={color} />
+    </svg>
+  );
+}

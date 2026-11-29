@@ -241,6 +241,27 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
       ],
     },
   },
+  {
+    slug: "boho-rustic",
+    name: "Boho Rustic",
+    subtitle: "Terracotta & Pampas Grass",
+    description:
+      "Nuansa bohemian yang bebas dan hangat dengan dreamcatcher, rumput pampas, dan palet terracotta — cocok untuk pernikahan outdoor dan taman.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#B4663A",
+    is_active: true,
+    sort_order: 10,
+    config: {
+      palette: ["#FBF6EE", "#F1E6D6", "#B4663A", "#3E2F23"],
+      style: "boho-rustic",
+      highlights: [
+        "Dreamcatcher & Pampas Grass Opening",
+        "Palet Terracotta Hangat di Linen Krem",
+        "Nuansa Rustic Bebas & Outdoor",
+      ],
+    },
+  },
 ];
 
 export const TEMPLATE_SLUGS: TemplateSlug[] = TEMPLATE_REGISTRY.map(
