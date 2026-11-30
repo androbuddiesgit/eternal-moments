@@ -262,6 +262,27 @@ export const TEMPLATE_REGISTRY: TemplateDefinition[] = [
       ],
     },
   },
+  {
+    slug: "batak-adat",
+    name: "Batak Adat",
+    subtitle: "Ulos Merah & Gorga Emas",
+    description:
+      "Kemegahan adat Batak Toba dengan kain Ulos merah-hitam, ukiran Gorga emas, dan nuansa rumah adat Bolon yang hangat dan berwibawa.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#8B1E1E",
+    is_active: true,
+    sort_order: 11,
+    config: {
+      palette: ["#FBF5EC", "#F3E6D3", "#8B1E1E", "#1A1210"],
+      style: "batak-heritage",
+      highlights: [
+        "Ukiran Gorga Emas & Pita Ulos",
+        "Palet Merah Marun, Hitam & Emas",
+        "Nuansa Adat Batak Toba yang Berwibawa",
+      ],
+    },
+  },
 ];
 
 export const TEMPLATE_SLUGS: TemplateSlug[] = TEMPLATE_REGISTRY.map(

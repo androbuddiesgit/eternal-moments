@@ -7,7 +7,7 @@ import type { PublicInvitationData, TemplateSlug } from "@/types/database";
 import { TEMPLATE_CATALOG } from "@/lib/demo-data";
 import { cn } from "@/lib/utils";
 
-// Templates are loaded on demand: statically importing all 10 shipped
+// Templates are loaded on demand: statically importing all 11 shipped
 // every template (plus Framer Motion) into every invitation page
 // (~187 kB First Load JS). Only the selected template is fetched now.
 const TEMPLATE_COMPONENTS: Record<
@@ -57,6 +57,9 @@ const TEMPLATE_COMPONENTS: Record<
   ),
   "boho-rustic": dynamic(() =>
     import("./templates/BohoRusticTemplate").then((m) => m.BohoRusticTemplate)
+  ),
+  "batak-adat": dynamic(() =>
+    import("./templates/BatakAdatTemplate").then((m) => m.BatakAdatTemplate)
   ),
 };
 

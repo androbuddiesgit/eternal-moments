@@ -8,7 +8,8 @@ export type TemplateSlug =
   | "sundanese"
   | "beach-tropical"
   | "dark-luxury"
-  | "boho-rustic";
+  | "boho-rustic"
+  | "batak-adat";
 
 export type InvitationStatus = "draft" | "published" | "archived";
 export type EventType = "akad" | "resepsi" | "other";

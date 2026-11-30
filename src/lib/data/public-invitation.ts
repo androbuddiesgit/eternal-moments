@@ -27,6 +27,7 @@ const VALID_TEMPLATES = new Set<TemplateSlug>([
   "beach-tropical",
   "dark-luxury",
   "boho-rustic",
+  "batak-adat",
 ]);
 
 function normalizeTemplateSlug(slug: string | null | undefined): TemplateSlug {

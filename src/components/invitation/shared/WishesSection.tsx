@@ -127,7 +127,9 @@ export function WishesSection({
           variant === "luxury" &&
             "border border-[#C6A15B]/35 bg-[#17171B]/95 text-[#F2EDE3]",
           variant === "boho" &&
-            "rounded-3xl border border-[#B4663A]/30 bg-white/90 shadow-card text-[#3E2F23]"
+            "rounded-3xl border border-[#B4663A]/30 bg-white/90 shadow-card text-[#3E2F23]",
+          variant === "batak" &&
+            "rounded-3xl border border-[#8B1E1E]/30 bg-white/90 shadow-card text-[#1A1210]"
         )}
       >
         <div className="hidden" aria-hidden="true">
@@ -207,6 +209,8 @@ export function WishesSection({
               "rounded-full bg-[#1F5F6B] text-white hover:bg-[#2E6E7E]",
             variant === "boho" &&
               "rounded-full bg-[#B4663A] text-white hover:bg-[#8F4B2A]",
+            variant === "batak" &&
+              "rounded-full bg-[#8B1E1E] text-white hover:bg-[#5E1414]",
             variant === "luxury" &&
               "bg-[#C6A15B] text-[#0D0D0F] hover:bg-[#D9BC7E] uppercase tracking-[0.18em] text-xs font-semibold"
           )}
@@ -260,7 +264,9 @@ export function WishesSection({
                   variant === "luxury" &&
                     "border border-[#C6A15B]/30 bg-[#17171B]/85 text-[#F2EDE3]",
                   variant === "boho" &&
-                    "rounded-2xl border border-[#B4663A]/25 bg-white/90 text-[#3E2F23]"
+                    "rounded-2xl border border-[#B4663A]/25 bg-white/90 text-[#3E2F23]",
+                  variant === "batak" &&
+                    "rounded-2xl border border-[#8B1E1E]/25 bg-white/90 text-[#1A1210]"
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -281,7 +287,9 @@ export function WishesSection({
                         variant === "luxury" &&
                           "bg-[#C6A15B]/15 text-[#C6A15B]",
                         variant === "boho" &&
-                          "bg-[#B4663A]/15 text-[#B4663A]"
+                          "bg-[#B4663A]/15 text-[#B4663A]",
+                        variant === "batak" &&
+                          "bg-[#8B1E1E]/15 text-[#8B1E1E]"
                       )}
                     >
                       {wish.sender_name.slice(0, 1).toUpperCase()}

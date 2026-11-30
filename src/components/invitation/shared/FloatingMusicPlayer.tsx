@@ -160,7 +160,9 @@ export function FloatingMusicPlayer({
           variant === "luxury" &&
             "border-[#C6A15B]/50 bg-[#17171B]/95 text-[#F2EDE3]",
           variant === "boho" &&
-            "border-[#B4663A]/45 bg-[#FBF6EE]/95 text-[#3E2F23]"
+            "border-[#B4663A]/45 bg-[#FBF6EE]/95 text-[#3E2F23]",
+          variant === "batak" &&
+            "border-[#8B1E1E]/45 bg-[#FBF5EC]/95 text-[#1A1210]"
         )}
       >
         <button
@@ -178,7 +180,8 @@ export function FloatingMusicPlayer({
             variant === "sundanese" && "bg-[#C9A227] text-[#2E0D0D]",
             variant === "beach" && "bg-[#1F5F6B] text-white",
             variant === "luxury" && "bg-[#C6A15B] text-[#0D0D0F]",
-            variant === "boho" && "bg-[#B4663A] text-white"
+            variant === "boho" && "bg-[#B4663A] text-white",
+            variant === "batak" && "bg-[#8B1E1E] text-white"
           )}
         >
           {isPlaying ? (

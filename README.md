@@ -5,7 +5,7 @@ Platform undangan pernikahan digital **multi-tenant** bergaya **Luxury Editorial
 ## Fitur Utama
 
 ### 1. Public Wedding Invitation
-- **9 Template Eksklusif Berkarakter Berbeda** (bukan sekadar ganti warna):
+- **11 Template Eksklusif Berkarakter Berbeda** (bukan sekadar ganti warna):
   - **Eternal Classic** (`/demo/eternal-classic`) — Ivory & Soft Gold, wax-seal envelope opening, arch portrait hero, alternating love timeline.
   - **Romantic Blossom** (`/demo/romantic-blossom`) — Dusty Rose & Botanical Floral, petal veil opening, organic editorial cards.
   - **Modern Minimalist** (`/demo/modern-minimalist`) — Clean White & High-Fashion Typography, split-curtain lookbook cover, Swiss gallery grid.
@@ -25,7 +25,7 @@ Platform undangan pernikahan digital **multi-tenant** bergaya **Luxury Editorial
 - **Guest Management**: Tambah/edit/hapus tamu, **Import CSV**, **Export CSV**, **Kirim WhatsApp 1-klik**, generate personal URL (`domain.com/slug/guest-token`), dan **QR Code PNG downloadable**.
 - **RSVP Management**: Filter, pencarian, dan **Export CSV**.
 - **Wedding Wishes Moderation**: Tampilkan/sembunyikan ucapan, tandai favorit, dan hapus.
-- **Template Settings**: Pratinjau dan terapkan 10 tema secara instan.
+- **Template Settings**: Pratinjau dan terapkan 11 tema secara instan.
 - **Account Settings & White-Label**: Pembaruan profil, kata sandi, dan custom brand footer khusus Partner Jasa.
 - **Super Admin Panel (`/dashboard/admin`)**: Aktivasi 1-klik untuk Paket Mempelai (limit 1), Paket VIP Terima Beres, dan perpanjangan bulanan (+30 hari) untuk Paket Partner Jasa.
 

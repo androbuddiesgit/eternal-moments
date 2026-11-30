@@ -114,7 +114,9 @@ export function RsvpForm({
           variant === "luxury" &&
             "border border-[#C6A15B]/35 bg-[#17171B] text-[#F2EDE3]",
           variant === "boho" &&
-            "rounded-3xl border border-[#B4663A]/30 bg-white/90 shadow-card text-[#3E2F23]"
+            "rounded-3xl border border-[#B4663A]/30 bg-white/90 shadow-card text-[#3E2F23]",
+          variant === "batak" &&
+            "rounded-3xl border border-[#8B1E1E]/30 bg-white/90 shadow-card text-[#1A1210]"
         )}
       >
         <div
@@ -126,7 +128,8 @@ export function RsvpForm({
             variant === "sundanese" && "bg-[#C9A227]/20 text-[#C9A227]",
             variant === "beach" && "bg-[#1F5F6B]/10 text-[#1F5F6B]",
             variant === "luxury" && "bg-[#C6A15B]/15 text-[#C6A15B]",
-            variant === "boho" && "bg-[#B4663A]/15 text-[#B4663A]"
+            variant === "boho" && "bg-[#B4663A]/15 text-[#B4663A]",
+            variant === "batak" && "bg-[#8B1E1E]/15 text-[#8B1E1E]"
           )}
         >
           <CheckCircle2 className="h-6 w-6" />
@@ -165,7 +168,9 @@ export function RsvpForm({
         variant === "luxury" &&
           "border border-[#C6A15B]/35 bg-[#17171B]/95 text-[#F2EDE3]",
         variant === "boho" &&
-          "rounded-3xl border border-[#B4663A]/30 bg-white/90 shadow-card text-[#3E2F23]"
+          "rounded-3xl border border-[#B4663A]/30 bg-white/90 shadow-card text-[#3E2F23]",
+        variant === "batak" &&
+          "rounded-3xl border border-[#8B1E1E]/30 bg-white/90 shadow-card text-[#1A1210]"
       )}
     >
       {/* Honeypot anti-spam field */}
@@ -233,6 +238,8 @@ export function RsvpForm({
                     "border-[#1F5F6B] bg-[#1F5F6B] text-white",
                   active && variant === "boho" &&
                     "border-[#B4663A] bg-[#B4663A] text-white",
+                  active && variant === "batak" &&
+                    "border-[#8B1E1E] bg-[#8B1E1E] text-white",
                   active && variant === "luxury" &&
                     "border-[#C6A15B] bg-[#C6A15B] text-[#0D0D0F]",
                   !active &&
@@ -320,6 +327,8 @@ export function RsvpForm({
             "rounded-full bg-[#1F5F6B] text-white hover:bg-[#2E6E7E]",
           variant === "boho" &&
             "rounded-full bg-[#B4663A] text-white hover:bg-[#8F4B2A]",
+          variant === "batak" &&
+            "rounded-full bg-[#8B1E1E] text-white hover:bg-[#5E1414]",
           variant === "luxury" &&
             "bg-[#C6A15B] text-[#0D0D0F] hover:bg-[#D9BC7E] uppercase tracking-[0.18em] text-xs font-semibold"
         )}

@@ -112,6 +112,7 @@ export const createInvitationSchema = z.object({
     "beach-tropical",
     "dark-luxury",
     "boho-rustic",
+    "batak-adat",
   ]),
   weddingDate: z.string().optional().nullable(),
   groomName: z

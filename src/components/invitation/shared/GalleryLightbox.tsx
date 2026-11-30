@@ -92,6 +92,11 @@ export function GalleryLightbox({
                 cn(
                   "rounded-[2rem] border-4 border-white bg-white shadow-card",
                   idx % 2 === 0 ? "aspect-[4/5]" : "aspect-square"
+                ),
+              variant === "batak" &&
+                cn(
+                  "rounded-[2rem] border-4 border-[#C9A227]/60 bg-white shadow-card",
+                  idx % 2 === 0 ? "aspect-[4/5]" : "aspect-square"
                 )
             )}
           >

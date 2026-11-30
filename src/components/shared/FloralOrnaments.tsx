@@ -819,3 +819,94 @@ export function PampasOrnament({
     </svg>
   );
 }
+
+/**
+ * Batak Gorga carving — concentric spiral motif from Rumah Bolon woodwork
+ */
+export function GorgaOrnament({
+  className,
+  color = "#8B1E1E",
+}: {
+  className?: string;
+  color?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+    >
+      {/* Outer ring */}
+      <circle cx="60" cy="60" r="54" stroke={color} strokeWidth="1.6" />
+      <circle
+        cx="60"
+        cy="60"
+        r="48"
+        stroke={color}
+        strokeWidth="0.9"
+        opacity="0.55"
+      />
+      {/* Gorga spiral — three curling arms */}
+      <path
+        d="M60 60C60 44 74 38 82 46C88 52 84 62 76 62C70 62 68 54 74 52"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M60 60C48 50 34 54 32 66C30 76 40 82 48 76C54 72 52 62 44 64"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M60 60C70 72 68 88 56 92C46 95 38 86 44 78C49 72 58 76 56 84"
+        stroke={color}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      {/* Center dot */}
+      <circle cx="60" cy="60" r="4" fill={color} />
+      {/* Ring beads */}
+      <circle cx="60" cy="6" r="2" fill={color} opacity="0.8" />
+      <circle cx="60" cy="114" r="2" fill={color} opacity="0.8" />
+      <circle cx="6" cy="60" r="2" fill={color} opacity="0.8" />
+      <circle cx="114" cy="60" r="2" fill={color} opacity="0.8" />
+    </svg>
+  );
+}
+
+/**
+ * Ulos woven band — red/black/white geometric stripes with diamond zigzag,
+ * echoing the woven edge of a Batak Ulos cloth
+ */
+export function UlosBandOrnament({
+  className,
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 240 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("select-none", className)}
+      aria-hidden="true"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      {/* Woven stripes */}
+      <rect x="0" y="4" width="240" height="5" fill="#8B1E1E" />
+      <rect x="0" y="9" width="240" height="3" fill="#1A1210" />
+      <rect x="0" y="20" width="240" height="3" fill="#1A1210" />
+      <rect x="0" y="23" width="240" height="5" fill="#8B1E1E" />
+      {/* Diamond zigzag row */}
+      <path
+        d="M12 16L20 10L28 16L20 22ZM36 16L44 10L52 16L44 22ZM60 16L68 10L76 16L68 22ZM84 16L92 10L100 16L92 22ZM108 16L116 10L124 16L116 22ZM132 16L140 10L148 16L140 22ZM156 16L164 10L172 16L164 22ZM180 16L188 10L196 16L188 22ZM204 16L212 10L220 16L212 22ZM228 16L236 10L244 16L236 22Z"
+        fill="#C9A227"
+        fillOpacity="0.9"
+      />
+    </svg>
+  );
+}

@@ -6,6 +6,17 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ---
 
+## [1.6.5] — 2026-11-30
+
+Template undangan baru: **Batak Adat** (template ke-11).
+
+### Added
+- **Template Batak Adat** (`batak-adat`, aksen merah marun `#8B1E1E`): kemegahan adat Batak Toba — ornamen SVG baru `GorgaOrnament` + `UlosBandOrnament` di `FloralOrnaments.tsx`, palet krem + merah marun + hitam + emas, opening Gorga di latar marun gelap, sapaan "Horas!", label acara "Pemberkatan Nikah" (bukan "Akad Nikah"), 12 section lengkap (hero, salam, mempelai, kisah cinta, acara, galeri, RSVP, ucapan, hadiah, penutup) + pemutar musik mengambang. Varian tema `batak` ditambahkan ke seluruh komponen interaktif (CountdownTimer, FloatingMusicPlayer, GalleryLightbox, RsvpForm, WishesSection, GiftSection).
+- **Wiring template baru**: entry `TEMPLATE_REGISTRY` (sort_order 11, auto-seed tanpa migrasi SQL) + katalog & data demo per-template (pasangan Josua & Marta, venue HKBP Sudirman & Santika Premiere Dyandra Medan) + `TemplateSlug` + validasi zod + `VALID_TEMPLATES` + sitemap demo `/demo/batak-adat` + `InvitationRenderer` (dynamic import).
+- **Catatan foto**: foto preview/hero Unsplash template ini belum diverifikasi keaslian temanya secara visual (sama seperti catatan foto Royal Javanese & Boho sebelumnya) — ganti dengan foto adat Batak autentik bila tersedia.
+
+---
+
 ## [1.6.4] — 2026-11-29
 
 Template undangan baru: **Boho Rustic** (template ke-10).

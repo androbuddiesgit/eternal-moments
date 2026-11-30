@@ -225,6 +225,28 @@ export const TEMPLATE_CATALOG: InvitationTemplate[] = [
     sort_order: 10,
     created_at: "2026-01-01T00:00:00Z",
   },
+  {
+    id: "tpl-batak-adat",
+    slug: "batak-adat",
+    name: "Batak Adat",
+    subtitle: "Ulos Merah & Gorga Emas",
+    description:
+      "Kemegahan adat Batak Toba dengan kain Ulos merah-hitam, ukiran Gorga emas, dan nuansa rumah adat Bolon yang hangat dan berwibawa.",
+    preview_image_url:
+      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    accent_color: "#8B1E1E",
+    is_active: true,
+    config: {
+      palette: ["#FBF5EC", "#F3E6D3", "#8B1E1E", "#1A1210"],
+      highlights: [
+        "Ukiran Gorga Emas & Pita Ulos",
+        "Palet Merah Marun, Hitam & Emas",
+        "Nuansa Adat Batak Toba yang Berwibawa",
+      ],
+    },
+    sort_order: 11,
+    created_at: "2026-01-01T00:00:00Z",
+  },
 ];
 /**
  * Per-template demo overrides — distinct date, venues, love-story beats,
@@ -1085,6 +1107,85 @@ const TEMPLATE_OVERRIDES: Record<TemplateSlug, DemoTemplateOverrides> = {
       },
     ],
   },
+  "batak-adat": {
+    dateOffsetDays: 105,
+    groomParents: "Putra Kedua dari Bapak Drs. Mangara Simanjuntak & Ibu Tiurma br. Sitorus",
+    groomBio:
+      "Pengusaha kopi asal Balige yang merantau ke Medan, dan akhirnya menemukan tempat pulang terbaiknya di samping Marta.",
+    groomInstagram: "@josuasimanjuntak",
+    brideParents: "Putri Pertama dari Bapak Ir. Hotman Sihombing & Ibu Rosma br. Nababan",
+    brideBio:
+      "Guru dan penenun Ulos yang menjaga warisan leluhur, dan menemukan pasangan untuk menari Tortor seumur hidup.",
+    brideInstagram: "@martasihombing",
+    akad: {
+      venue_name: "Gereja HKBP Sudirman, Medan",
+      venue_address: "Jl. Jend. Sudirman No. 23, Medan 20152",
+      maps_url: "https://maps.google.com/?q=HKBP+Sudirman+Medan",
+      dress_code: "Ulos / Adat Batak",
+    },
+    resepsi: {
+      venue_name: "Santika Premiere Dyandra Hotel & Convention",
+      venue_address: "Jl. Kapten Maulana Lubis No. 8, Medan 20112",
+      maps_url: "https://maps.google.com/?q=Santika+Premiere+Dyandra+Medan",
+      dress_code: "Formal / Ulos",
+    },
+    stories: [
+      {
+        stage_label: "First Meeting",
+        title: "Bertemu di Pesta Adat Balige",
+        story_date: "Maret 2021",
+        description:
+          "Di tengah alunan gondang dan aroma kopi dari dapur opung, Josua pertama kali melihat Marta menari Tortor — dan sejak itu, setiap pulang ke Balige terasa seperti pulang kepadanya.",
+        photo_url:
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stage_label: "First Date",
+        title: "Menari Tortor di Tepi Danau Toba",
+        story_date: "Juni 2021",
+        description:
+          "Perahu kecil, angin danau, dan selembar Ulos yang kami pakai berdua. Marta mengajari Josua langkah Tortor; Josua mengajari Marta bahwa cinta juga bisa sesederhana tertawa bersama.",
+        photo_url:
+          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stage_label: "Relationship",
+        title: "Tiga Tahun Merantau Bersama",
+        story_date: "2022 — 2024",
+        description:
+          "Dari kedai kopi di Medan hingga pasar tradisional di Tarutung, kami belajar bahwa adat bukan sekadar upacara — melainkan cara kami saling menjaga, hari demi hari.",
+        photo_url:
+          "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        stage_label: "Wedding Day",
+        title: "Janji di Hadapan Keluarga Besar",
+        story_date: "Hari Bahagia Kami",
+        description:
+          "Dengan Ulos disematkan di pundak kami dan doa seluruh marga, kami mengucap janji — Horas, sampai maut memisahkan.",
+        photo_url:
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+      },
+    ],
+    wishes: [
+      {
+        sender_name: "Keluarga Besar Simanjuntak",
+        message:
+          "Horas! Selamat Josua & Marta! Semoga rumah tangga kalian diberkati Tuhan dan dipenuhi anak cucu yang saleh.",
+        minutesAgo: 65,
+      },
+      {
+        sender_name: "Opung & Keluarga Sihombing",
+        message: "Turut berbahagia! Semoga menjadi keluarga yang rukun, diberkati, dan selalu ingat asal-usul.",
+        minutesAgo: 170,
+      },
+      {
+        sender_name: "Parhobas & Sahabat Medan",
+        message: "Horas ma dihamu! Sampai jumpa di resepsi — gondang sudah disiapkan, Tortor jangan lupa!",
+        minutesAgo: 290,
+      },
+    ],
+  },
 };
 
 export function getDemoInvitationData(
@@ -1220,6 +1321,17 @@ export function getDemoInvitationData(
       closing:
         "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
     },
+    "batak-adat": {
+      groom: "Josua",
+      groomFull: "Josua Raja Simanjuntak, S.T.",
+      bride: "Marta",
+      brideFull: "Marta Boru Sihombing, S.E.",
+      hero: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85",
+      cover:
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85",
+      closing:
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85",
+    },
   };
 
   const c = coupleMap[templateSlug];
@@ -1266,6 +1378,7 @@ export function getDemoInvitationData(
     "beach-tropical": "8",
     "dark-luxury": "9",
     "boho-rustic": "10",
+    "batak-adat": "11",
   };
 
   return {
